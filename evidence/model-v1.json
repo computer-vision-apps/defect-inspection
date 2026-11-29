@@ -1,0 +1,362 @@
+{
+  "datasetSha256": "02fe7cf899244ea76b80a77ad1e50044446053e49c80aed4589d3e1deb998988",
+  "features": [
+    "mean_abs",
+    "changed_fraction",
+    "dark_fraction",
+    "bright_fraction",
+    "mean_signed",
+    "p90_abs",
+    "horizontal_edges",
+    "vertical_edges",
+    "largest_fraction"
+  ],
+  "models": {
+    "reference-v1": {
+      "thresholds": [
+        0.13529411764705881,
+        0.5947058823529412
+      ],
+      "tradeoffs": [
+        {
+          "acceptable": 32,
+          "defective": 16,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.0,
+          "falseRejects": 0,
+          "high": 0.5947058823529412,
+          "low": 0.13529411764705881,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 12,
+              "REVIEW_REQUIRED": 20
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 8,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 8
+            }
+          },
+          "policy": "selected",
+          "precision": 1.0,
+          "recall": 0.5,
+          "reviewRate": 0.5833333333333334,
+          "reviewRequired": 28,
+          "total": 48,
+          "unusableViews": 0
+        },
+        {
+          "acceptable": 32,
+          "defective": 16,
+          "falseAcceptRate": 0.1875,
+          "falseAccepts": 3,
+          "falseRejectRate": 0.3125,
+          "falseRejects": 10,
+          "high": 0.21941176470588236,
+          "low": 0.21941176470588236,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 10,
+              "PASS_CANDIDATE": 22,
+              "REVIEW_REQUIRED": 0
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 8,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 5,
+              "PASS_CANDIDATE": 3,
+              "REVIEW_REQUIRED": 0
+            }
+          },
+          "policy": "review_light",
+          "precision": 0.5652173913043478,
+          "recall": 0.8125,
+          "reviewRate": 0.0,
+          "reviewRequired": 0,
+          "total": 48,
+          "unusableViews": 0
+        },
+        {
+          "acceptable": 32,
+          "defective": 16,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.0,
+          "falseRejects": 0,
+          "high": 0.5947058823529412,
+          "low": 0.13529411764705881,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 12,
+              "REVIEW_REQUIRED": 20
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 8,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 8
+            }
+          },
+          "policy": "review_first",
+          "precision": 1.0,
+          "recall": 0.5,
+          "reviewRate": 0.5833333333333334,
+          "reviewRequired": 28,
+          "total": 48,
+          "unusableViews": 0
+        },
+        {
+          "acceptable": 32,
+          "defective": 16,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.625,
+          "falseRejects": 20,
+          "high": 0.15,
+          "low": 0.15,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 20,
+              "PASS_CANDIDATE": 12,
+              "REVIEW_REQUIRED": 0
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 8,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 8,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            }
+          },
+          "policy": "single_cut",
+          "precision": 0.4444444444444444,
+          "recall": 1.0,
+          "reviewRate": 0.0,
+          "reviewRequired": 0,
+          "total": 48,
+          "unusableViews": 0
+        }
+      ]
+    },
+    "regional-logistic-v1": {
+      "bias": -1.1926048521352632,
+      "mean": [
+        0.04059805582316282,
+        0.10793014705882359,
+        0.06068137254901962,
+        0.04724877450980394,
+        0.002614088438718909,
+        0.0784793621035836,
+        0.013704968075520204,
+        0.019908549164635286,
+        0.06021874999999999
+      ],
+      "positiveRegions": 32,
+      "scale": [
+        0.05833321596320564,
+        0.15173594506141522,
+        0.14460381774058334,
+        0.07102018953200939,
+        0.06527771466579133,
+        0.08862984507624937,
+        0.003137273754838165,
+        0.0028320544489712223,
+        0.15773282396962934
+      ],
+      "thresholds": [
+        0.3499325519584777,
+        0.9253577962169693
+      ],
+      "tradeoffs": [
+        {
+          "acceptable": 32,
+          "defective": 16,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.0,
+          "falseRejects": 0,
+          "high": 0.9253577962169693,
+          "low": 0.3499325519584777,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 22,
+              "REVIEW_REQUIRED": 10
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 8,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 1,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 7
+            }
+          },
+          "policy": "selected",
+          "precision": 1.0,
+          "recall": 0.5625,
+          "reviewRate": 0.3541666666666667,
+          "reviewRequired": 17,
+          "total": 48,
+          "unusableViews": 0
+        },
+        {
+          "acceptable": 32,
+          "defective": 16,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.3125,
+          "falseRejects": 10,
+          "high": 0.3499325519584777,
+          "low": 0.3499325519584777,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 10,
+              "PASS_CANDIDATE": 22,
+              "REVIEW_REQUIRED": 0
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 8,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 8,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            }
+          },
+          "policy": "review_light",
+          "precision": 0.6153846153846154,
+          "recall": 1.0,
+          "reviewRate": 0.0,
+          "reviewRequired": 0,
+          "total": 48,
+          "unusableViews": 0
+        },
+        {
+          "acceptable": 32,
+          "defective": 16,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.0,
+          "falseRejects": 0,
+          "high": 0.9253577962169693,
+          "low": 0.3499325519584777,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 22,
+              "REVIEW_REQUIRED": 10
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 8,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 1,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 7
+            }
+          },
+          "policy": "review_first",
+          "precision": 1.0,
+          "recall": 0.5625,
+          "reviewRate": 0.3541666666666667,
+          "reviewRequired": 17,
+          "total": 48,
+          "unusableViews": 0
+        },
+        {
+          "acceptable": 32,
+          "defective": 16,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.9375,
+          "falseRejects": 30,
+          "high": 0.15,
+          "low": 0.15,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 30,
+              "PASS_CANDIDATE": 2,
+              "REVIEW_REQUIRED": 0
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 8,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 8,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            }
+          },
+          "policy": "single_cut",
+          "precision": 0.34782608695652173,
+          "recall": 1.0,
+          "reviewRate": 0.0,
+          "reviewRequired": 0,
+          "total": 48,
+          "unusableViews": 0
+        }
+      ],
+      "trainingRegions": 384,
+      "weights": [
+        -0.0656767239504486,
+        0.022340662561201277,
+        0.3333706960537248,
+        -0.6310430051018506,
+        -0.30335263592854905,
+        -0.35147646323890386,
+        -0.34339890603224693,
+        1.9725572828765874,
+        0.10612611702976209
+      ]
+    }
+  },
+  "numpy": "2.2.6",
+  "opencv": "4.12.0",
+  "schemaVersion": 1,
+  "seed": 6081,
+  "sourceSha256": {
+    "backend/inspection/fixtures.py": "ef4f3b5b6adb2d3b8ca7eb1b88140dee7104d304b17b34e44fed5ce085687633",
+    "backend/inspection/metrics.py": "63f4d0215292f4444b342a0c8b3e282055533ce487327dfe2765a2d8470f3fbd",
+    "backend/inspection/models.py": "7254e74e56bc22e906fbdb3af02b42310d19d866d1b50ef15d619d12c142bc6e",
+    "backend/inspection/vision.py": "0de0d61bf9a20cb4fdd688c86626a3e0325b87afba9cccbcc0034d864e9f6f58",
+    "tools/experiment.py": "8efbf7cc36d87310eade654c098dc9b0f54fef2af4a0b0cea3acaada1350a3da",
+    "tools/resources.py": "51274f8439922b42a5694580a42a31bb3d28d0e4312f4d7ae9dbd1f643d7b81a"
+  },
+  "trainBatches": [
+    "B01",
+    "B02",
+    "B03",
+    "B04"
+  ],
+  "validationBatches": [
+    "B05",
+    "B06"
+  ]
+}

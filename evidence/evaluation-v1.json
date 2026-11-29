@@ -1,0 +1,1122 @@
+{
+  "datasetSha256": "02fe7cf899244ea76b80a77ad1e50044446053e49c80aed4589d3e1deb998988",
+  "environment": {
+    "cpu": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics",
+    "device": "CPU",
+    "numpy": "2.2.6",
+    "opencv": "4.12.0",
+    "opencvThreads": 1,
+    "peakWorkingSetMiB": 48.03515625,
+    "processCpuPercentOfOneCore": 93.25780723651552,
+    "python": "3.13.15",
+    "system": "Windows"
+  },
+  "evaluatedAt": "2026-11-28T05:29:08.538507+00:00",
+  "models": {
+    "reference-v1": {
+      "byBatch": {
+        "B07": {
+          "acceptable": 16,
+          "defective": 8,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.0,
+          "falseRejects": 0,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 5,
+              "REVIEW_REQUIRED": 11
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 4,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 4
+            }
+          },
+          "precision": 1.0,
+          "recall": 0.5,
+          "reviewRate": 0.625,
+          "reviewRequired": 15,
+          "total": 24,
+          "unusableViews": 2
+        },
+        "B08": {
+          "acceptable": 16,
+          "defective": 8,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.625,
+          "falseRejects": 10,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 10,
+              "PASS_CANDIDATE": 6,
+              "REVIEW_REQUIRED": 0
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 3,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 1
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 4
+            }
+          },
+          "precision": 0.23076923076923078,
+          "recall": 0.375,
+          "reviewRate": 0.20833333333333334,
+          "reviewRequired": 5,
+          "total": 24,
+          "unusableViews": 1
+        }
+      },
+      "byCondition": {
+        "glare": {
+          "acceptable": 10,
+          "defective": 4,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.0,
+          "falseRejects": 0,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 10
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 4
+            }
+          },
+          "precision": null,
+          "recall": 0.0,
+          "reviewRate": 1.0,
+          "reviewRequired": 14,
+          "total": 14,
+          "unusableViews": 1
+        },
+        "ordinary": {
+          "acceptable": 12,
+          "defective": 8,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.0,
+          "falseRejects": 0,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 11,
+              "REVIEW_REQUIRED": 1
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 7,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 1
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            }
+          },
+          "precision": 1.0,
+          "recall": 0.875,
+          "reviewRate": 0.1,
+          "reviewRequired": 2,
+          "total": 20,
+          "unusableViews": 2
+        },
+        "pattern": {
+          "acceptable": 10,
+          "defective": 4,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 1.0,
+          "falseRejects": 10,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 10,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 4
+            }
+          },
+          "precision": 0.0,
+          "recall": 0.0,
+          "reviewRate": 0.2857142857142857,
+          "reviewRequired": 4,
+          "total": 14,
+          "unusableViews": 0
+        }
+      },
+      "examples": [
+        {
+          "batch": "B07",
+          "box": [
+            189,
+            132,
+            36,
+            21
+          ],
+          "candidate": "REVIEW_REQUIRED",
+          "condition": "glare",
+          "id": "B07-P04-V2",
+          "kind": "unusable",
+          "label": "surface_damage",
+          "predictedBox": null,
+          "reason": "alignment_unavailable",
+          "score": null,
+          "topRegion": null
+        },
+        {
+          "batch": "B07",
+          "box": null,
+          "candidate": "REVIEW_REQUIRED",
+          "condition": "ordinary",
+          "id": "B07-P07-V2",
+          "kind": "unusable",
+          "label": "acceptable",
+          "predictedBox": null,
+          "reason": "alignment_unavailable",
+          "score": null,
+          "topRegion": null
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P01-V1",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            64,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.64,
+          "topRegion": "NE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P01-V2",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            64,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.6477647058823529,
+          "topRegion": "NE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P03-V1",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            124,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.6416470588235295,
+          "topRegion": "SE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P03-V2",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            124,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.6449411764705882,
+          "topRegion": "SE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P06-V1",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            74,
+            124,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.6557647058823529,
+          "topRegion": "SW"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P06-V2",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            74,
+            124,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.6432941176470588,
+          "topRegion": "SW"
+        },
+        {
+          "batch": "B08",
+          "box": [
+            71,
+            61,
+            75,
+            42
+          ],
+          "candidate": "REVIEW_REQUIRED",
+          "condition": "ordinary",
+          "id": "B08-P08-V2",
+          "kind": "unusable",
+          "label": "missing_insert",
+          "predictedBox": null,
+          "reason": "alignment_unavailable",
+          "score": null,
+          "topRegion": null
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P09-V1",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            64,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.6404705882352941,
+          "topRegion": "NE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P09-V2",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            64,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.6437647058823529,
+          "topRegion": "NE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P11-V1",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            124,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.6301176470588236,
+          "topRegion": "SE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P11-V2",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            124,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.6388235294117647,
+          "topRegion": "SE"
+        }
+      ],
+      "latency": {
+        "firstMs": 14.945400002034148,
+        "p50Ms": 5.535699998290511,
+        "p95Ms": 6.428910002432529,
+        "warmViews": 47,
+        "warmViewsPerSecond": 186.3327689142679
+      },
+      "localization": {
+        "annotatedDefectiveViews": 16,
+        "iouAtLeastHalf": 7,
+        "localizedViews": 14,
+        "meanIouIncludingMisses": 0.4375,
+        "meanIouWhenLocalized": 0.5
+      },
+      "modelSha256": "4d235f9667446d904432b04b95d707e458722bdd6f7bb1164ec3aa18867b6c2a",
+      "objects": {
+        "acceptable": 16,
+        "defective": 8,
+        "falseAcceptRate": 0.0,
+        "falseAccepts": 0,
+        "falseRejectRate": 0.3125,
+        "falseRejects": 5,
+        "matrix": {
+          "acceptable": {
+            "DEFECT_CANDIDATE": 5,
+            "PASS_CANDIDATE": 5,
+            "REVIEW_REQUIRED": 6
+          },
+          "missing_insert": {
+            "DEFECT_CANDIDATE": 4,
+            "PASS_CANDIDATE": 0,
+            "REVIEW_REQUIRED": 0
+          },
+          "surface_damage": {
+            "DEFECT_CANDIDATE": 0,
+            "PASS_CANDIDATE": 0,
+            "REVIEW_REQUIRED": 4
+          }
+        },
+        "precision": 0.4444444444444444,
+        "recall": 0.5,
+        "reviewRate": 0.4166666666666667,
+        "reviewRequired": 10,
+        "total": 24,
+        "unusableViews": 0
+      },
+      "objectsByBatch": {
+        "B07": {
+          "acceptable": 8,
+          "defective": 4,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.0,
+          "falseRejects": 0,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 2,
+              "REVIEW_REQUIRED": 6
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 2,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 2
+            }
+          },
+          "precision": 1.0,
+          "recall": 0.5,
+          "reviewRate": 0.6666666666666666,
+          "reviewRequired": 8,
+          "total": 12,
+          "unusableViews": 0
+        },
+        "B08": {
+          "acceptable": 8,
+          "defective": 4,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.625,
+          "falseRejects": 5,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 5,
+              "PASS_CANDIDATE": 3,
+              "REVIEW_REQUIRED": 0
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 2,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 2
+            }
+          },
+          "precision": 0.2857142857142857,
+          "recall": 0.5,
+          "reviewRate": 0.16666666666666666,
+          "reviewRequired": 2,
+          "total": 12,
+          "unusableViews": 0
+        }
+      },
+      "thresholds": [
+        0.13529411764705881,
+        0.5947058823529412
+      ],
+      "views": {
+        "acceptable": 32,
+        "defective": 16,
+        "falseAcceptRate": 0.0,
+        "falseAccepts": 0,
+        "falseRejectRate": 0.3125,
+        "falseRejects": 10,
+        "matrix": {
+          "acceptable": {
+            "DEFECT_CANDIDATE": 10,
+            "PASS_CANDIDATE": 11,
+            "REVIEW_REQUIRED": 11
+          },
+          "missing_insert": {
+            "DEFECT_CANDIDATE": 7,
+            "PASS_CANDIDATE": 0,
+            "REVIEW_REQUIRED": 1
+          },
+          "surface_damage": {
+            "DEFECT_CANDIDATE": 0,
+            "PASS_CANDIDATE": 0,
+            "REVIEW_REQUIRED": 8
+          }
+        },
+        "precision": 0.4117647058823529,
+        "recall": 0.4375,
+        "reviewRate": 0.4166666666666667,
+        "reviewRequired": 20,
+        "total": 48,
+        "unusableViews": 3
+      }
+    },
+    "regional-logistic-v1": {
+      "byBatch": {
+        "B07": {
+          "acceptable": 16,
+          "defective": 8,
+          "falseAcceptRate": 0.125,
+          "falseAccepts": 1,
+          "falseRejectRate": 0.0,
+          "falseRejects": 0,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 14,
+              "REVIEW_REQUIRED": 2
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 4,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 1,
+              "REVIEW_REQUIRED": 3
+            }
+          },
+          "precision": 1.0,
+          "recall": 0.5,
+          "reviewRate": 0.20833333333333334,
+          "reviewRequired": 5,
+          "total": 24,
+          "unusableViews": 2
+        },
+        "B08": {
+          "acceptable": 16,
+          "defective": 8,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.625,
+          "falseRejects": 10,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 10,
+              "PASS_CANDIDATE": 5,
+              "REVIEW_REQUIRED": 1
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 3,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 1
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 1,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 3
+            }
+          },
+          "precision": 0.2857142857142857,
+          "recall": 0.5,
+          "reviewRate": 0.20833333333333334,
+          "reviewRequired": 5,
+          "total": 24,
+          "unusableViews": 1
+        }
+      },
+      "byCondition": {
+        "glare": {
+          "acceptable": 10,
+          "defective": 4,
+          "falseAcceptRate": 0.25,
+          "falseAccepts": 1,
+          "falseRejectRate": 0.0,
+          "falseRejects": 0,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 9,
+              "REVIEW_REQUIRED": 1
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 1,
+              "REVIEW_REQUIRED": 3
+            }
+          },
+          "precision": null,
+          "recall": 0.0,
+          "reviewRate": 0.2857142857142857,
+          "reviewRequired": 4,
+          "total": 14,
+          "unusableViews": 1
+        },
+        "ordinary": {
+          "acceptable": 12,
+          "defective": 8,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.0,
+          "falseRejects": 0,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 10,
+              "REVIEW_REQUIRED": 2
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 7,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 1
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            }
+          },
+          "precision": 1.0,
+          "recall": 0.875,
+          "reviewRate": 0.15,
+          "reviewRequired": 3,
+          "total": 20,
+          "unusableViews": 2
+        },
+        "pattern": {
+          "acceptable": 10,
+          "defective": 4,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 1.0,
+          "falseRejects": 10,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 10,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 1,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 3
+            }
+          },
+          "precision": 0.09090909090909091,
+          "recall": 0.25,
+          "reviewRate": 0.21428571428571427,
+          "reviewRequired": 3,
+          "total": 14,
+          "unusableViews": 0
+        }
+      },
+      "examples": [
+        {
+          "batch": "B07",
+          "box": [
+            189,
+            132,
+            36,
+            21
+          ],
+          "candidate": "REVIEW_REQUIRED",
+          "condition": "glare",
+          "id": "B07-P04-V2",
+          "kind": "unusable",
+          "label": "surface_damage",
+          "predictedBox": null,
+          "reason": "alignment_unavailable",
+          "score": null,
+          "topRegion": null
+        },
+        {
+          "batch": "B07",
+          "box": null,
+          "candidate": "REVIEW_REQUIRED",
+          "condition": "ordinary",
+          "id": "B07-P07-V2",
+          "kind": "unusable",
+          "label": "acceptable",
+          "predictedBox": null,
+          "reason": "alignment_unavailable",
+          "score": null,
+          "topRegion": null
+        },
+        {
+          "batch": "B07",
+          "box": [
+            189,
+            72,
+            36,
+            21
+          ],
+          "candidate": "PASS_CANDIDATE",
+          "condition": "glare",
+          "id": "B07-P10-V2",
+          "kind": "false_accept",
+          "label": "surface_damage",
+          "predictedBox": null,
+          "reason": null,
+          "score": 0.32385723208315176,
+          "topRegion": "NE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P01-V1",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            64,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.9846884620642032,
+          "topRegion": "NE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P01-V2",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            64,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.9910311431916459,
+          "topRegion": "NE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P03-V1",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            124,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.990473414400701,
+          "topRegion": "SE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P03-V2",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            124,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.9852279108750236,
+          "topRegion": "SE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P06-V1",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            74,
+            124,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.9934044152305899,
+          "topRegion": "SW"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P06-V2",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            74,
+            124,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.9906440809029301,
+          "topRegion": "SW"
+        },
+        {
+          "batch": "B08",
+          "box": [
+            71,
+            61,
+            75,
+            42
+          ],
+          "candidate": "REVIEW_REQUIRED",
+          "condition": "ordinary",
+          "id": "B08-P08-V2",
+          "kind": "unusable",
+          "label": "missing_insert",
+          "predictedBox": null,
+          "reason": "alignment_unavailable",
+          "score": null,
+          "topRegion": null
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P09-V1",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            64,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.9883762747156077,
+          "topRegion": "NE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P09-V2",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            64,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.9898003066398294,
+          "topRegion": "NE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P11-V1",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            124,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.9817907135463294,
+          "topRegion": "SE"
+        },
+        {
+          "batch": "B08",
+          "box": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "condition": "pattern",
+          "id": "B08-P11-V2",
+          "kind": "false_reject",
+          "label": "acceptable",
+          "predictedBox": [
+            177,
+            124,
+            69,
+            36
+          ],
+          "reason": null,
+          "score": 0.9903070761995771,
+          "topRegion": "SE"
+        }
+      ],
+      "latency": {
+        "firstMs": 4.987799999071285,
+        "p50Ms": 5.742199999076547,
+        "p95Ms": 9.987560000809022,
+        "warmViews": 47,
+        "warmViewsPerSecond": 159.57183142189652
+      },
+      "localization": {
+        "annotatedDefectiveViews": 16,
+        "iouAtLeastHalf": 8,
+        "localizedViews": 13,
+        "meanIouIncludingMisses": 0.49090608465608465,
+        "meanIouWhenLocalized": 0.6041921041921042
+      },
+      "modelSha256": "4d235f9667446d904432b04b95d707e458722bdd6f7bb1164ec3aa18867b6c2a",
+      "objects": {
+        "acceptable": 16,
+        "defective": 8,
+        "falseAcceptRate": 0.0,
+        "falseAccepts": 0,
+        "falseRejectRate": 0.3125,
+        "falseRejects": 5,
+        "matrix": {
+          "acceptable": {
+            "DEFECT_CANDIDATE": 5,
+            "PASS_CANDIDATE": 8,
+            "REVIEW_REQUIRED": 3
+          },
+          "missing_insert": {
+            "DEFECT_CANDIDATE": 4,
+            "PASS_CANDIDATE": 0,
+            "REVIEW_REQUIRED": 0
+          },
+          "surface_damage": {
+            "DEFECT_CANDIDATE": 1,
+            "PASS_CANDIDATE": 0,
+            "REVIEW_REQUIRED": 3
+          }
+        },
+        "precision": 0.5,
+        "recall": 0.625,
+        "reviewRate": 0.25,
+        "reviewRequired": 6,
+        "total": 24,
+        "unusableViews": 0
+      },
+      "objectsByBatch": {
+        "B07": {
+          "acceptable": 8,
+          "defective": 4,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.0,
+          "falseRejects": 0,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 6,
+              "REVIEW_REQUIRED": 2
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 2,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 0,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 2
+            }
+          },
+          "precision": 1.0,
+          "recall": 0.5,
+          "reviewRate": 0.3333333333333333,
+          "reviewRequired": 4,
+          "total": 12,
+          "unusableViews": 0
+        },
+        "B08": {
+          "acceptable": 8,
+          "defective": 4,
+          "falseAcceptRate": 0.0,
+          "falseAccepts": 0,
+          "falseRejectRate": 0.625,
+          "falseRejects": 5,
+          "matrix": {
+            "acceptable": {
+              "DEFECT_CANDIDATE": 5,
+              "PASS_CANDIDATE": 2,
+              "REVIEW_REQUIRED": 1
+            },
+            "missing_insert": {
+              "DEFECT_CANDIDATE": 2,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 0
+            },
+            "surface_damage": {
+              "DEFECT_CANDIDATE": 1,
+              "PASS_CANDIDATE": 0,
+              "REVIEW_REQUIRED": 1
+            }
+          },
+          "precision": 0.375,
+          "recall": 0.75,
+          "reviewRate": 0.16666666666666666,
+          "reviewRequired": 2,
+          "total": 12,
+          "unusableViews": 0
+        }
+      },
+      "thresholds": [
+        0.3499325519584777,
+        0.9253577962169693
+      ],
+      "views": {
+        "acceptable": 32,
+        "defective": 16,
+        "falseAcceptRate": 0.0625,
+        "falseAccepts": 1,
+        "falseRejectRate": 0.3125,
+        "falseRejects": 10,
+        "matrix": {
+          "acceptable": {
+            "DEFECT_CANDIDATE": 10,
+            "PASS_CANDIDATE": 19,
+            "REVIEW_REQUIRED": 3
+          },
+          "missing_insert": {
+            "DEFECT_CANDIDATE": 7,
+            "PASS_CANDIDATE": 0,
+            "REVIEW_REQUIRED": 1
+          },
+          "surface_damage": {
+            "DEFECT_CANDIDATE": 1,
+            "PASS_CANDIDATE": 1,
+            "REVIEW_REQUIRED": 6
+          }
+        },
+        "precision": 0.4444444444444444,
+        "recall": 0.5,
+        "reviewRate": 0.20833333333333334,
+        "reviewRequired": 10,
+        "total": 48,
+        "unusableViews": 3
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "sourceSha256": {
+    "backend/inspection/fixtures.py": "ef4f3b5b6adb2d3b8ca7eb1b88140dee7104d304b17b34e44fed5ce085687633",
+    "backend/inspection/metrics.py": "63f4d0215292f4444b342a0c8b3e282055533ce487327dfe2765a2d8470f3fbd",
+    "backend/inspection/models.py": "7254e74e56bc22e906fbdb3af02b42310d19d866d1b50ef15d619d12c142bc6e",
+    "backend/inspection/vision.py": "0de0d61bf9a20cb4fdd688c86626a3e0325b87afba9cccbcc0034d864e9f6f58",
+    "tools/experiment.py": "8efbf7cc36d87310eade654c098dc9b0f54fef2af4a0b0cea3acaada1350a3da",
+    "tools/resources.py": "51274f8439922b42a5694580a42a31bb3d28d0e4312f4d7ae9dbd1f643d7b81a"
+  },
+  "testBatches": [
+    "B07",
+    "B08"
+  ]
+}
