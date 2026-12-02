@@ -52,7 +52,7 @@ def encoded(image: np.ndarray, extension: str = ".png") -> bytes:
     return bytes(data)
 
 
-def build_dataset(data_root: Path) -> str:
+def build_dataset(data_root: Path, license_text: str = "CC BY 4.0") -> str:
     """A prepared dataset with one good and one damaged test photo and one training photo. Returns its hash."""
     folder = data_root / "prepared" / "visa" / "board"
     (folder / "images").mkdir(parents=True, exist_ok=True)
@@ -65,19 +65,19 @@ def build_dataset(data_root: Path) -> str:
         items.append({"id": name, "split": split, "label": label, "defectTypes": [] if label == "good" else ["hole"],
                       "primaryDefect": None if label == "good" else "hole", "image": f"images/{name}.png",
                       "mask": None, "sha256": digest(raw), "width": 640, "height": 480})
-    manifest = json_bytes({"schemaVersion": 1, "dataset": "visa", "category": "board", "license": "CC BY 4.0",
+    manifest = json_bytes({"schemaVersion": 1, "dataset": "visa", "category": "board", "license": license_text,
                            "items": items})
     (folder / "manifest.json").write_bytes(manifest)
     return digest(manifest)
 
 
-def build_artifacts(root: Path, data_hash: str) -> Path:
+def build_artifacts(root: Path, data_hash: str, license_text: str = "CC BY 4.0") -> Path:
     folder = root / CATEGORY
     model_hash = save_arrays(folder / "ref.npz", golden_to_arrays(make_golden(board())), {})
     zero = "0" * 64
     manifest = {
         "schemaVersion": 1, "category": CATEGORY, "dataset": "visa", "datasetCategory": "board",
-        "license": "CC BY 4.0", "dataManifestSha256": data_hash, "trainImages": 1,
+        "license": license_text, "dataManifestSha256": data_hash, "trainImages": 1,
         "backbone": {"file": "none.onnx", "sha256": zero},
         "models": {MODEL: {"family": "reference", "file": "ref.npz", "sha256": model_hash, "config": {}}},
     }

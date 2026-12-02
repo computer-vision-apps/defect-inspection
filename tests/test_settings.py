@@ -50,3 +50,9 @@ def test_demo_limits_can_be_tightened_but_not_loosened_past_their_ceilings():
                               "DEFECT_REQUESTS_PER_MINUTE": "10", "DEFECT_TRUSTED_PROXIES": "10.0.0.2"})
     assert (settings.ttl_minutes, settings.items_per_job, settings.requests_per_minute) == (5, 3, 10)
     assert settings.trusted_proxies == ("10.0.0.2",)
+
+
+def test_the_database_folder_can_be_moved_off_the_application_folder(tmp_path: Path):
+    assert load_settings({}).state_dir == ROOT / ".local"
+    assert load_settings({"DEFECT_STATE_DIR": str(tmp_path / "state")}).state_dir == tmp_path / "state"
+    assert load_settings({**DEMO, "DEFECT_STATE_DIR": str(tmp_path / "state")}).state_dir == tmp_path / "state"

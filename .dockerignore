@@ -1,0 +1,17 @@
+.git
+.github
+.venv
+.local
+.mypy_cache
+.ruff_cache
+node_modules
+dist
+artifacts
+test-results
+playwright-report
+tests
+docs
+**/__pycache__
+*.onnx
+*.npz
+.coverage

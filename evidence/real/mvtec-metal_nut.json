@@ -1,0 +1,801 @@
+{
+  "category": "mvtec-metal_nut",
+  "dataManifestSha256": "55ca0925748041ce8ff63d2b94669149ee9c4382ef83c4e68b4e28c6d1eeab64",
+  "dataset": "mvtec",
+  "datasetCategory": "metal_nut",
+  "environment": {
+    "cpu": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics",
+    "numpy": "2.2.6",
+    "onnxThreads": 0,
+    "onnxruntime": "1.32.0",
+    "opencv": "4.12.0",
+    "peakWorkingSetMiB": 546.98828125,
+    "python": "3.13.15"
+  },
+  "evaluatedAt": "2026-12-02T03:06:34+00:00",
+  "license": "CC BY-NC-SA 4.0",
+  "models": {
+    "padim-r18-v1": {
+      "artifactSha256": "d0e95b32983556ed2f65d862839cd54cd1b4d5c38cd36cb85d891fb8d9b7a443",
+      "byDefect": {
+        "bent": {
+          "caughtRecall": 1.0,
+          "flagged": 15,
+          "flaggedRecall": 0.8823529411764706,
+          "images": 17,
+          "passed": 0,
+          "review": 2
+        },
+        "color": {
+          "caughtRecall": 1.0,
+          "flagged": 15,
+          "flaggedRecall": 1.0,
+          "images": 15,
+          "passed": 0,
+          "review": 0
+        },
+        "flip": {
+          "caughtRecall": 1.0,
+          "flagged": 16,
+          "flaggedRecall": 1.0,
+          "images": 16,
+          "passed": 0,
+          "review": 0
+        },
+        "scratch": {
+          "caughtRecall": 1.0,
+          "flagged": 12,
+          "flaggedRecall": 0.75,
+          "images": 16,
+          "passed": 0,
+          "review": 4
+        }
+      },
+      "family": "padim",
+      "imageAuroc": 0.978125,
+      "images": [
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-001",
+          "label": "defect",
+          "reason": null,
+          "score": 23.909244537353516
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-002",
+          "label": "defect",
+          "reason": null,
+          "score": 14.410187721252441
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-005",
+          "label": "defect",
+          "reason": null,
+          "score": 14.40013313293457
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-006",
+          "label": "defect",
+          "reason": null,
+          "score": 15.009440422058105
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "bent",
+          "id": "metal_nut-bent-007",
+          "label": "defect",
+          "reason": null,
+          "score": 12.507706642150879
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-009",
+          "label": "defect",
+          "reason": null,
+          "score": 14.420760154724121
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-011",
+          "label": "defect",
+          "reason": null,
+          "score": 15.909427642822266
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-012",
+          "label": "defect",
+          "reason": null,
+          "score": 32.996028900146484
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-013",
+          "label": "defect",
+          "reason": null,
+          "score": 17.48686981201172
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-014",
+          "label": "defect",
+          "reason": null,
+          "score": 20.46047592163086
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-015",
+          "label": "defect",
+          "reason": null,
+          "score": 16.03537368774414
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-018",
+          "label": "defect",
+          "reason": null,
+          "score": 16.755624771118164
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-019",
+          "label": "defect",
+          "reason": null,
+          "score": 24.08507537841797
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-020",
+          "label": "defect",
+          "reason": null,
+          "score": 15.870813369750977
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-021",
+          "label": "defect",
+          "reason": null,
+          "score": 16.003887176513672
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "bent",
+          "id": "metal_nut-bent-022",
+          "label": "defect",
+          "reason": null,
+          "score": 12.640128135681152
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "bent",
+          "id": "metal_nut-bent-023",
+          "label": "defect",
+          "reason": null,
+          "score": 19.55207061767578
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-001",
+          "label": "defect",
+          "reason": null,
+          "score": 16.1383056640625
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-002",
+          "label": "defect",
+          "reason": null,
+          "score": 15.573060035705566
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-004",
+          "label": "defect",
+          "reason": null,
+          "score": 18.222976684570312
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-005",
+          "label": "defect",
+          "reason": null,
+          "score": 18.263952255249023
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-007",
+          "label": "defect",
+          "reason": null,
+          "score": 21.255985260009766
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-008",
+          "label": "defect",
+          "reason": null,
+          "score": 14.637480735778809
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-009",
+          "label": "defect",
+          "reason": null,
+          "score": 23.128345489501953
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-010",
+          "label": "defect",
+          "reason": null,
+          "score": 18.393754959106445
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-011",
+          "label": "defect",
+          "reason": null,
+          "score": 20.474262237548828
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-014",
+          "label": "defect",
+          "reason": null,
+          "score": 16.43992042541504
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-015",
+          "label": "defect",
+          "reason": null,
+          "score": 16.321977615356445
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-016",
+          "label": "defect",
+          "reason": null,
+          "score": 19.558876037597656
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-018",
+          "label": "defect",
+          "reason": null,
+          "score": 18.507038116455078
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-019",
+          "label": "defect",
+          "reason": null,
+          "score": 15.837875366210938
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "metal_nut-color-022",
+          "label": "defect",
+          "reason": null,
+          "score": 16.463586807250977
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-003",
+          "label": "defect",
+          "reason": null,
+          "score": 19.86960792541504
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-005",
+          "label": "defect",
+          "reason": null,
+          "score": 21.213760375976562
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-006",
+          "label": "defect",
+          "reason": null,
+          "score": 22.664621353149414
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-007",
+          "label": "defect",
+          "reason": null,
+          "score": 17.210405349731445
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-008",
+          "label": "defect",
+          "reason": null,
+          "score": 23.15716552734375
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-010",
+          "label": "defect",
+          "reason": null,
+          "score": 20.913415908813477
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-011",
+          "label": "defect",
+          "reason": null,
+          "score": 17.537616729736328
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-012",
+          "label": "defect",
+          "reason": null,
+          "score": 19.203569412231445
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-014",
+          "label": "defect",
+          "reason": null,
+          "score": 20.86688804626465
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-015",
+          "label": "defect",
+          "reason": null,
+          "score": 18.823457717895508
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-016",
+          "label": "defect",
+          "reason": null,
+          "score": 21.034053802490234
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-017",
+          "label": "defect",
+          "reason": null,
+          "score": 17.14801025390625
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-018",
+          "label": "defect",
+          "reason": null,
+          "score": 22.129798889160156
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-019",
+          "label": "defect",
+          "reason": null,
+          "score": 18.722013473510742
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-020",
+          "label": "defect",
+          "reason": null,
+          "score": 22.853336334228516
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "flip",
+          "id": "metal_nut-flip-021",
+          "label": "defect",
+          "reason": null,
+          "score": 18.764312744140625
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "metal_nut-good-011",
+          "label": "good",
+          "reason": null,
+          "score": 12.91067886352539
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "metal_nut-good-014",
+          "label": "good",
+          "reason": null,
+          "score": 15.13901138305664
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "metal_nut-good-028",
+          "label": "good",
+          "reason": null,
+          "score": 10.483379364013672
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "metal_nut-good-045",
+          "label": "good",
+          "reason": null,
+          "score": 11.72022819519043
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "metal_nut-good-079",
+          "label": "good",
+          "reason": null,
+          "score": 9.95808219909668
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "metal_nut-good-113",
+          "label": "good",
+          "reason": null,
+          "score": 11.353747367858887
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "metal_nut-good-124",
+          "label": "good",
+          "reason": null,
+          "score": 14.062976837158203
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "metal_nut-good-147",
+          "label": "good",
+          "reason": null,
+          "score": 10.353337287902832
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "metal_nut-good-159",
+          "label": "good",
+          "reason": null,
+          "score": 11.502279281616211
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "metal_nut-good-203",
+          "label": "good",
+          "reason": null,
+          "score": 10.001171112060547
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "metal_nut-good-230",
+          "label": "good",
+          "reason": null,
+          "score": 10.517840385437012
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "metal_nut-good-231",
+          "label": "good",
+          "reason": null,
+          "score": 9.755345344543457
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "metal_nut-good-232",
+          "label": "good",
+          "reason": null,
+          "score": 9.573022842407227
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "metal_nut-good-233",
+          "label": "good",
+          "reason": null,
+          "score": 10.318431854248047
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "metal_nut-good-240",
+          "label": "good",
+          "reason": null,
+          "score": 9.70676326751709
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-003",
+          "label": "defect",
+          "reason": null,
+          "score": 21.027189254760742
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-004",
+          "label": "defect",
+          "reason": null,
+          "score": 21.012174606323242
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-005",
+          "label": "defect",
+          "reason": null,
+          "score": 13.586199760437012
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-006",
+          "label": "defect",
+          "reason": null,
+          "score": 16.456941604614258
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-007",
+          "label": "defect",
+          "reason": null,
+          "score": 11.949810981750488
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-009",
+          "label": "defect",
+          "reason": null,
+          "score": 15.675946235656738
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-010",
+          "label": "defect",
+          "reason": null,
+          "score": 15.23292350769043
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-011",
+          "label": "defect",
+          "reason": null,
+          "score": 12.480501174926758
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-012",
+          "label": "defect",
+          "reason": null,
+          "score": 15.246455192565918
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-013",
+          "label": "defect",
+          "reason": null,
+          "score": 14.121512413024902
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-014",
+          "label": "defect",
+          "reason": null,
+          "score": 15.306571960449219
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-015",
+          "label": "defect",
+          "reason": null,
+          "score": 14.985483169555664
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-016",
+          "label": "defect",
+          "reason": null,
+          "score": 19.114713668823242
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-018",
+          "label": "defect",
+          "reason": null,
+          "score": 24.814481735229492
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-020",
+          "label": "defect",
+          "reason": null,
+          "score": 15.299459457397461
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch",
+          "id": "metal_nut-scratch-022",
+          "label": "defect",
+          "reason": null,
+          "score": 18.425579071044922
+        }
+      ],
+      "latency": {
+        "images": 79,
+        "inputSize": 256,
+        "p50Ms": 27.720799999997325,
+        "p95Ms": 30.815180000081455
+      },
+      "operatingPoint": {
+        "defective": 64,
+        "falseAcceptRate": 0.0,
+        "falseAccepts": 0,
+        "falseRejectRate": 0.06666666666666667,
+        "falseRejects": 1,
+        "good": 15,
+        "reviewRate": 0.13924050632911392,
+        "reviewRequired": 11,
+        "total": 79,
+        "unscored": 0
+      },
+      "pixelAuroc": 0.9731679964890644,
+      "policy": {
+        "high": 14.386054515838623,
+        "low": 11.215304374694824,
+        "source": "validation split",
+        "version": 1
+      },
+      "unscored": 0
+    }
+  },
+  "schemaVersion": 1,
+  "testImages": 79,
+  "trainImages": 220,
+  "validationImages": 36
+}

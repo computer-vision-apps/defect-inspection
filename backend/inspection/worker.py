@@ -6,7 +6,7 @@ from time import monotonic, perf_counter
 
 from .common import png
 from .real import RealInspector
-from .store import Store
+from .store import Store, minutes_ago
 from .synthetic.models import Model
 from .synthetic.pipeline import heatmap, observe, predict
 from .synthetic.tray import Asset, read_photo
@@ -26,9 +26,11 @@ def inspect(asset: Asset, model: Model) -> tuple[str, dict, bytes, bytes]:
 
 class Worker:
     def __init__(self, store: Store, assets: dict[str, Asset], models: dict[str, Model],
-                 process: Callable = inspect, *, real: RealInspector | None = None, job_seconds: float = 20):
+                 process: Callable = inspect, *, real: RealInspector | None = None, job_seconds: float = 20,
+                 ttl_minutes: int | None = None):
         self.store, self.assets, self.models, self.process = store, assets, models, process
-        self.real, self.job_seconds = real, job_seconds
+        self.real, self.job_seconds, self.ttl_minutes = real, job_seconds, ttl_minutes
+        self.last_purge = 0.0
         self.stop, self.wake = Event(), Event()
         self.thread = Thread(target=self.run, name="inspection-worker")
 
@@ -42,7 +44,18 @@ class Worker:
                     continue
             except Exception:
                 log.exception("Inspection worker storage operation failed")
+            self.expire()
             self.wake.wait(.25)
+
+    def expire(self) -> None:
+        """In the public demo, delete photos, batches and decisions that are older than the retention time."""
+        if self.ttl_minutes is None or monotonic() - self.last_purge < 30:
+            return
+        self.last_purge = monotonic()
+        try:
+            self.store.purge_before(minutes_ago(self.ttl_minutes))
+        except Exception:
+            log.exception("Deleting expired demo data failed")
 
     def execute(self, job: dict) -> None:
         deadline = monotonic() + self.job_seconds

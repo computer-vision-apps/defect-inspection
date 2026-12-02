@@ -18,6 +18,7 @@ class Settings:
     mode: str = LOCAL
     artifacts_dir: Path = ROOT / "artifacts"
     data_root: Path = ROOT / ".local" / "data"
+    state_dir: Path = ROOT / ".local"  # where the database lives
     allowed_hosts: tuple[str, ...] = ()
     trusted_proxies: tuple[str, ...] = ()
     max_upload_bytes: int = 12 * 1024 * 1024
@@ -62,14 +63,15 @@ def load_settings(env: Mapping[str, str]) -> Settings:
     base = Settings(mode=mode)
     artifacts = _path(env, "DEFECT_ARTIFACTS_DIR", base.artifacts_dir)
     data = _path(env, "DEFECT_DATA_ROOT", base.data_root)
+    state = _path(env, "DEFECT_STATE_DIR", base.state_dir)
     if mode == LOCAL:
-        return Settings(mode=LOCAL, artifacts_dir=artifacts, data_root=data,
+        return Settings(mode=LOCAL, artifacts_dir=artifacts, data_root=data, state_dir=state,
                         onnx_threads=_int(env, "DEFECT_ONNX_THREADS", 0, 0, 64) or 0)
     hosts = _list(env, "DEFECT_ALLOWED_HOSTS")
     if not hosts:
         raise ValueError("DEFECT_ALLOWED_HOSTS is required in demo mode (comma-separated host names)")
     return Settings(
-        mode=DEMO, artifacts_dir=artifacts, data_root=data, allowed_hosts=hosts,
+        mode=DEMO, artifacts_dir=artifacts, data_root=data, state_dir=state, allowed_hosts=hosts,
         trusted_proxies=_list(env, "DEFECT_TRUSTED_PROXIES"),
         max_upload_bytes=_int(env, "DEFECT_MAX_UPLOAD_BYTES", 6 * 1024 * 1024, 64 * 1024, 12 * 1024 * 1024) or 0,
         items_per_job=_int(env, "DEFECT_ITEMS_PER_JOB", 6, 1, 24) or 0,

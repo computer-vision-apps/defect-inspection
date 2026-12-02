@@ -379,7 +379,8 @@
       "removeAction": "Remove",
       "showMore": "Show more",
       "demoLabel": "Public demo",
-      "familyHelp_tray": "Lines the photo up with four marker dots on a synthetic tray and measures the change in each pocket."
+      "familyHelp_tray": "Lines the photo up with four marker dots on a synthetic tray and measures the change in each pocket.",
+      "busy": "The demo is busy with other visitors' photos. Try again in a moment."
     }
   }
 }

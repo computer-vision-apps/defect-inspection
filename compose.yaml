@@ -1,0 +1,50 @@
+# Public demo: the app behind Caddy, which gets and renews the HTTPS certificate.
+# Usage (see docs/deploy.md):  DOMAIN=bench.example.org docker compose up -d --build
+name: quality-bench
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DEFECT_MODE: demo
+      DEFECT_ALLOWED_HOSTS: ${DOMAIN:?Set DOMAIN to the public host name, for example bench.example.org}
+      DEFECT_TRUSTED_PROXIES: 172.30.0.2   # Caddy's fixed address below: only it may set X-Forwarded-For
+    volumes:
+      - ./artifacts:/app/artifacts:ro      # fitted models, made with tools/pipeline (not in the image)
+      - ./.local/data:/app/.local/data:ro  # optional: dataset photos for the sample picker
+    tmpfs:
+      - /state:uid=1000,gid=1000,size=512m   # the database lives in memory, so a restart forgets everything
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    cpus: 2
+    networks: [edge]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      edge:
+        ipv4_address: 172.30.0.2
+
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  caddy-data:
+  caddy-config:

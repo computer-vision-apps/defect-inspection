@@ -1,0 +1,1417 @@
+{
+  "category": "mvtec-bottle",
+  "dataManifestSha256": "93dccbd057825ff1f4b3b1302c1e87d8e6d63de4838821b5a5de6e576a56a091",
+  "dataset": "mvtec",
+  "datasetCategory": "bottle",
+  "environment": {
+    "cpu": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics",
+    "numpy": "2.2.6",
+    "onnxThreads": 0,
+    "onnxruntime": "1.32.0",
+    "opencv": "4.12.0",
+    "peakWorkingSetMiB": 446.40625,
+    "python": "3.13.15"
+  },
+  "evaluatedAt": "2026-12-02T03:06:12+00:00",
+  "license": "CC BY-NC-SA 4.0",
+  "models": {
+    "padim-r18-v1": {
+      "artifactSha256": "95c22ec0f8b9106493be128251205ade5e223c9fb53de853497d02a2c8d06fd1",
+      "byDefect": {
+        "broken_large": {
+          "caughtRecall": 1.0,
+          "flagged": 14,
+          "flaggedRecall": 1.0,
+          "images": 14,
+          "passed": 0,
+          "review": 0
+        },
+        "broken_small": {
+          "caughtRecall": 1.0,
+          "flagged": 15,
+          "flaggedRecall": 1.0,
+          "images": 15,
+          "passed": 0,
+          "review": 0
+        },
+        "contamination": {
+          "caughtRecall": 1.0,
+          "flagged": 15,
+          "flaggedRecall": 1.0,
+          "images": 15,
+          "passed": 0,
+          "review": 0
+        }
+      },
+      "family": "padim",
+      "imageAuroc": 0.9951298701298701,
+      "images": [
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-001",
+          "label": "defect",
+          "reason": null,
+          "score": 30.89331817626953
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-002",
+          "label": "defect",
+          "reason": null,
+          "score": 24.4680118560791
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-003",
+          "label": "defect",
+          "reason": null,
+          "score": 30.83233642578125
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-005",
+          "label": "defect",
+          "reason": null,
+          "score": 31.151540756225586
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-008",
+          "label": "defect",
+          "reason": null,
+          "score": 28.410221099853516
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-009",
+          "label": "defect",
+          "reason": null,
+          "score": 24.781951904296875
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-010",
+          "label": "defect",
+          "reason": null,
+          "score": 27.94998550415039
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-011",
+          "label": "defect",
+          "reason": null,
+          "score": 30.757692337036133
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-013",
+          "label": "defect",
+          "reason": null,
+          "score": 29.495386123657227
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-014",
+          "label": "defect",
+          "reason": null,
+          "score": 27.983015060424805
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-015",
+          "label": "defect",
+          "reason": null,
+          "score": 26.211957931518555
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-017",
+          "label": "defect",
+          "reason": null,
+          "score": 33.086997985839844
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-019",
+          "label": "defect",
+          "reason": null,
+          "score": 26.607900619506836
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-020",
+          "label": "defect",
+          "reason": null,
+          "score": 33.430015563964844
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-002",
+          "label": "defect",
+          "reason": null,
+          "score": 27.787813186645508
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-003",
+          "label": "defect",
+          "reason": null,
+          "score": 25.117849349975586
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-004",
+          "label": "defect",
+          "reason": null,
+          "score": 34.41215133666992
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-006",
+          "label": "defect",
+          "reason": null,
+          "score": 20.999277114868164
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-009",
+          "label": "defect",
+          "reason": null,
+          "score": 24.576234817504883
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-011",
+          "label": "defect",
+          "reason": null,
+          "score": 30.14133071899414
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-012",
+          "label": "defect",
+          "reason": null,
+          "score": 35.360206604003906
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-013",
+          "label": "defect",
+          "reason": null,
+          "score": 31.484737396240234
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-016",
+          "label": "defect",
+          "reason": null,
+          "score": 26.671648025512695
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-017",
+          "label": "defect",
+          "reason": null,
+          "score": 27.338808059692383
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-018",
+          "label": "defect",
+          "reason": null,
+          "score": 24.79520606994629
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-019",
+          "label": "defect",
+          "reason": null,
+          "score": 33.15443420410156
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-020",
+          "label": "defect",
+          "reason": null,
+          "score": 30.301759719848633
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-021",
+          "label": "defect",
+          "reason": null,
+          "score": 32.086463928222656
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-022",
+          "label": "defect",
+          "reason": null,
+          "score": 24.172101974487305
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-001",
+          "label": "defect",
+          "reason": null,
+          "score": 16.671682357788086
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-004",
+          "label": "defect",
+          "reason": null,
+          "score": 21.746000289916992
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-005",
+          "label": "defect",
+          "reason": null,
+          "score": 20.501371383666992
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-006",
+          "label": "defect",
+          "reason": null,
+          "score": 30.819957733154297
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-007",
+          "label": "defect",
+          "reason": null,
+          "score": 40.023109436035156
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-010",
+          "label": "defect",
+          "reason": null,
+          "score": 43.417232513427734
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-011",
+          "label": "defect",
+          "reason": null,
+          "score": 17.198205947875977
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-012",
+          "label": "defect",
+          "reason": null,
+          "score": 20.675064086914062
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-013",
+          "label": "defect",
+          "reason": null,
+          "score": 31.815326690673828
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-014",
+          "label": "defect",
+          "reason": null,
+          "score": 22.450294494628906
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-016",
+          "label": "defect",
+          "reason": null,
+          "score": 34.35194396972656
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-018",
+          "label": "defect",
+          "reason": null,
+          "score": 27.108760833740234
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-019",
+          "label": "defect",
+          "reason": null,
+          "score": 16.14524269104004
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-020",
+          "label": "defect",
+          "reason": null,
+          "score": 23.424034118652344
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "contamination",
+          "id": "bottle-contamination-021",
+          "label": "defect",
+          "reason": null,
+          "score": 23.40687370300293
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-019",
+          "label": "good",
+          "reason": null,
+          "score": 9.273749351501465
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-025",
+          "label": "good",
+          "reason": null,
+          "score": 7.899330139160156
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-027",
+          "label": "good",
+          "reason": null,
+          "score": 14.105513572692871
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-043",
+          "label": "good",
+          "reason": null,
+          "score": 10.511274337768555
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-068",
+          "label": "good",
+          "reason": null,
+          "score": 11.256412506103516
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-090",
+          "label": "good",
+          "reason": null,
+          "score": 10.896395683288574
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-108",
+          "label": "good",
+          "reason": null,
+          "score": 9.488663673400879
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-145",
+          "label": "good",
+          "reason": null,
+          "score": 9.68217945098877
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-148",
+          "label": "good",
+          "reason": null,
+          "score": 10.587508201599121
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-150",
+          "label": "good",
+          "reason": null,
+          "score": 8.86845874786377
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-162",
+          "label": "good",
+          "reason": null,
+          "score": 9.629385948181152
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-165",
+          "label": "good",
+          "reason": null,
+          "score": 10.50098705291748
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-181",
+          "label": "good",
+          "reason": null,
+          "score": 8.303777694702148
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-183",
+          "label": "good",
+          "reason": null,
+          "score": 18.455142974853516
+        }
+      ],
+      "latency": {
+        "images": 58,
+        "inputSize": 256,
+        "p50Ms": 29.187999999976455,
+        "p95Ms": 31.474550000064028
+      },
+      "operatingPoint": {
+        "defective": 44,
+        "falseAcceptRate": 0.0,
+        "falseAccepts": 0,
+        "falseRejectRate": 0.14285714285714285,
+        "falseRejects": 2,
+        "good": 14,
+        "reviewRate": 0.0,
+        "reviewRequired": 0,
+        "total": 58,
+        "unscored": 0
+      },
+      "pixelAuroc": 0.9818936027731139,
+      "policy": {
+        "high": 13.751574039459229,
+        "low": 13.751574039459229,
+        "source": "validation split",
+        "version": 1
+      },
+      "unscored": 0
+    },
+    "reference-orb-v1": {
+      "artifactSha256": "8ec348bf3626850d49ce21fee3f53e054b9d8a02c0689be4f65155d49b2f4a3b",
+      "byDefect": {
+        "broken_large": {
+          "caughtRecall": 1.0,
+          "flagged": 0,
+          "flaggedRecall": 0.0,
+          "images": 14,
+          "passed": 0,
+          "review": 14
+        },
+        "broken_small": {
+          "caughtRecall": 0.9333333333333333,
+          "flagged": 0,
+          "flaggedRecall": 0.0,
+          "images": 15,
+          "passed": 1,
+          "review": 14
+        },
+        "contamination": {
+          "caughtRecall": 1.0,
+          "flagged": 0,
+          "flaggedRecall": 0.0,
+          "images": 15,
+          "passed": 0,
+          "review": 15
+        }
+      },
+      "family": "reference",
+      "imageAuroc": 0.5,
+      "images": [
+        {
+          "alignment": {
+            "inliers": 2,
+            "matches": 30,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-001",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 5,
+            "matches": 28,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-002",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 41,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-003",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 26,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-005",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 17,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-008",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 28,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-009",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 5,
+            "matches": 20,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-010",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 57,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-011",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 43,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-013",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 26,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-014",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 6,
+            "matches": 28,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-015",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 28,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-017",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 33,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-019",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 45,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_large",
+          "id": "bottle-broken_large-020",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 5,
+            "matches": 46,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-002",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 15,
+            "matches": 76,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-003",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 46,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-004",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 52,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-006",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 65,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-009",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 52,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-011",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 14,
+            "matches": 90,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-012",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 35,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-013",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 48,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-016",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 18,
+            "matches": 72,
+            "status": "ok"
+          },
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-017",
+          "label": "defect",
+          "reason": null,
+          "score": 0.6351841688156128
+        },
+        {
+          "alignment": {
+            "inliers": 4,
+            "matches": 41,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-018",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 47,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-019",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 53,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-020",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 43,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-021",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 63,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "broken_small",
+          "id": "bottle-broken_small-022",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 88,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-001",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 87,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-004",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 41,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-005",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 34,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-006",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 54,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-007",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 35,
+            "matches": 123,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-010",
+          "label": "defect",
+          "reason": null,
+          "score": 0.7233681678771973
+        },
+        {
+          "alignment": {
+            "inliers": 21,
+            "matches": 87,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-011",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 71,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-012",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 77,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-013",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 30,
+            "matches": 98,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-014",
+          "label": "defect",
+          "reason": null,
+          "score": 0.7450409531593323
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 46,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-016",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 15,
+            "matches": 67,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-018",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 20,
+            "matches": 76,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-019",
+          "label": "defect",
+          "reason": null,
+          "score": 0.7274375557899475
+        },
+        {
+          "alignment": {
+            "inliers": 16,
+            "matches": 78,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-020",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 27,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "contamination",
+          "id": "bottle-contamination-021",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 77,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "bottle-good-019",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 1,
+            "matches": 79,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "bottle-good-025",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 19,
+            "matches": 80,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "bottle-good-027",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 18,
+            "matches": 97,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "bottle-good-043",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 19,
+            "matches": 82,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "bottle-good-068",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 17,
+            "matches": 76,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "bottle-good-090",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 6,
+            "matches": 99,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "bottle-good-108",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 73,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "bottle-good-145",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 22,
+            "matches": 97,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "bottle-good-148",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 15,
+            "matches": 77,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "bottle-good-150",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 27,
+            "matches": 94,
+            "status": "ok"
+          },
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "bottle-good-162",
+          "label": "good",
+          "reason": null,
+          "score": 0.6201710104942322
+        },
+        {
+          "alignment": {
+            "inliers": 18,
+            "matches": 67,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "bottle-good-165",
+          "label": "good",
+          "reason": null,
+          "score": 0.7612801790237427
+        },
+        {
+          "alignment": {
+            "inliers": 23,
+            "matches": 109,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "bottle-good-181",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 89,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "bottle-good-183",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        }
+      ],
+      "latency": {
+        "images": 58,
+        "inputSize": 256,
+        "p50Ms": 71.61429999996471,
+        "p95Ms": 86.58200500011617
+      },
+      "operatingPoint": {
+        "defective": 44,
+        "falseAcceptRate": 0.022727272727272728,
+        "falseAccepts": 1,
+        "falseRejectRate": 0.0,
+        "falseRejects": 0,
+        "good": 14,
+        "reviewRate": 0.9655172413793104,
+        "reviewRequired": 56,
+        "total": 58,
+        "unscored": 52
+      },
+      "pixelAuroc": 0.5458735577320756,
+      "policy": {
+        "high": 0.7768373058305511,
+        "low": 0.6778674101829528,
+        "source": "validation split",
+        "version": 1
+      },
+      "unscored": 52
+    }
+  },
+  "schemaVersion": 1,
+  "testImages": 58,
+  "trainImages": 209,
+  "validationImages": 25
+}

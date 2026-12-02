@@ -5,14 +5,10 @@ tests need no downloads.
 """
 import json
 import time
-from pathlib import Path
 
 import numpy as np
-import pytest
 from fastapi.testclient import TestClient
 
-from backend.app import create_app
-from backend.settings import Settings
 from tools.demo_category import (
     BAD_SCORES,
     CATEGORY,
@@ -21,8 +17,6 @@ from tools.demo_category import (
     LOW,
     MODEL,
     board,
-    build_artifacts,
-    build_dataset,
     encoded,
     moved,
     scratched,
@@ -30,30 +24,6 @@ from tools.demo_category import (
 
 BASE = "http://127.0.0.1:8060"
 API = "/api/v1"
-
-
-@pytest.fixture
-def make_client(tmp_path: Path):
-    stack: list[TestClient] = []
-
-    def build(**overrides) -> TestClient:
-        data_hash = build_dataset(tmp_path / "data")
-        settings = Settings(artifacts_dir=build_artifacts(tmp_path / "artifacts", data_hash),
-                            data_root=tmp_path / "data", **overrides)
-        client = TestClient(create_app(tmp_path / "db.sqlite3", settings=settings), base_url=BASE)
-        client.__enter__()
-        stack.append(client)
-        assert client.post(API + "/session").status_code == 204
-        return client
-
-    yield build
-    for client in stack:
-        client.__exit__(None, None, None)
-
-
-@pytest.fixture
-def client(make_client) -> TestClient:
-    return make_client()
 
 
 def upload(client: TestClient, image: np.ndarray, name: str = "photo.png") -> str:

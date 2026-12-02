@@ -81,7 +81,10 @@ def catalog_asset(request: Request, asset_id: str):
 def session(request: Request):
     response = Response(status_code=204)
     if cookie(request) is None:
-        response.set_cookie(COOKIE, secrets.token_urlsafe(32), httponly=True, samesite="strict", max_age=30*86400)
+        settings = request.app.state.settings
+        lifetime = (settings.ttl_minutes or 30 * 24 * 60) * 60  # the demo forgets people when it deletes their data
+        response.set_cookie(COOKIE, secrets.token_urlsafe(32), httponly=True, samesite="strict", max_age=lifetime,
+                            secure=settings.demo)
     return response
 
 

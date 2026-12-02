@@ -2,7 +2,7 @@
 import json
 import sqlite3
 from contextlib import contextmanager
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from uuid import uuid4
 
@@ -13,6 +13,10 @@ MAX_ATTEMPTS = 5
 
 def now() -> str:
     return datetime.now(UTC).isoformat(timespec="milliseconds")
+
+
+def minutes_ago(minutes: int) -> str:
+    return (datetime.now(UTC) - timedelta(minutes=minutes)).isoformat(timespec="milliseconds")
 
 
 class Denied(Exception):
@@ -91,6 +95,23 @@ class Store:
                           VALUES (?,?,?,?,?,?,'queued',1,?,?,NULL,?,?)""",
                        (job_id, owner, key, payload, *model, stamp, stamp, category, rule))
             return job_id
+
+    def purge_before(self, cutoff: str) -> int:
+        """Delete everything created before `cutoff` (an ISO timestamp) and return how many rows went.
+
+        Jobs that are queued or running stay, so a batch is never pulled away while it is being worked on.
+        Reviews and findings go with their job, in dependency order.
+        """
+        with self.connection(write=True) as db:
+            old = "SELECT id FROM jobs WHERE created_at < ? AND status NOT IN ('queued','running')"
+            removed = 0
+            for table in ("review_events", "findings"):
+                removed += db.execute(f"DELETE FROM {table} WHERE job_id IN ({old})", (cutoff,)).rowcount
+            removed += db.execute("DELETE FROM jobs WHERE created_at < ? AND status NOT IN ('queued','running')",
+                                  (cutoff,)).rowcount
+            for table in ("uploads", "policies", "annotations"):
+                removed += db.execute(f"DELETE FROM {table} WHERE created_at < ?", (cutoff,)).rowcount
+            return removed
 
     def list_jobs(self, owner: str) -> list[dict]:
         with self.connection() as db:

@@ -92,8 +92,12 @@ def evaluate(dataset: str, category: str, args: argparse.Namespace) -> dict:
         raise SystemExit("validation.json was calibrated on different data; run tools.calibrate again")
     models = {}
     for version, entry in record.models.items():
+        default = validation["models"][version]["default"]
+        if default is None:
+            print(f"{record.id} {version}: skipped, it has no policy because no validation photo could be scored")
+            continue
         scored = score_samples(library.detector(record.id, version), data, test, keep_maps=True)
-        result = evaluate_model(version, scored, validation["models"][version]["default"])
+        result = evaluate_model(version, scored, default)
         result.update({"family": entry.family, "artifactSha256": entry.sha256})
         models[version] = result
         op = result["operatingPoint"]

@@ -14,7 +14,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .inspection.boundary import LocalBoundary
+from .inspection.boundary import BoundaryConfig, LocalBoundary
 from .inspection.categories import Artifacts
 from .inspection.common import ROOT
 from .inspection.policies import PolicyStore
@@ -32,10 +32,10 @@ LOG = logging.getLogger(__name__)
 DIST = ROOT / "dist"
 
 
-def local_db() -> Path:
+def local_db(state_dir: Path = ROOT / ".local") -> Path:
     tag = os.environ.get("CV06_TEST_RUN")
     if tag is None:
-        return ROOT / ".local" / "inspection.sqlite3"
+        return state_dir / "inspection.sqlite3"
     if not re.fullmatch(r"[a-z0-9-]{1,50}", tag):
         raise ValueError("Invalid isolated test run name")
     return ROOT / ".local" / "test-runs" / tag / "inspection.sqlite3"
@@ -87,14 +87,15 @@ def create_app(database: Path | None = None, process=inspect, settings: Settings
         assets, dataset_hash = load_dataset()
         models, calibration = load_models(dataset_hash)
         report = read_report(dataset_hash, models)
-        store = Store(database if database is not None else local_db())
+        store = Store(database if database is not None else local_db(config.state_dir))
         library = Artifacts(config.artifacts_dir, config.onnx_threads)
         with worker_lock(store.path):
             store.setup()
             uploads = UploadStore(store)
             samples = Samples(config.data_root, library, allow_non_commercial=not config.demo)
             real = RealInspector(library, uploads, samples)
-            worker = Worker(store, assets, models, process, real=real, job_seconds=config.job_seconds)
+            worker = Worker(store, assets, models, process, real=real, job_seconds=config.job_seconds,
+                            ttl_minutes=config.ttl_minutes)
             app.state.assets, app.state.dataset_hash = assets, dataset_hash
             app.state.models, app.state.calibration, app.state.report = models, calibration, report
             app.state.store, app.state.worker, app.state.settings = store, worker, config
@@ -108,7 +109,9 @@ def create_app(database: Path | None = None, process=inspect, settings: Settings
 
     app = FastAPI(title="Visual Quality & Defect Inspection", version="0.1.0",
                   docs_url=None, redoc_url=None, lifespan=lifespan)
-    app.add_middleware(LocalBoundary, upload_bytes=config.max_upload_bytes)
+    app.add_middleware(LocalBoundary, config=BoundaryConfig(
+        upload_bytes=config.max_upload_bytes, allowed_hosts=config.allowed_hosts,
+        trusted_proxies=config.trusted_proxies, requests_per_minute=config.requests_per_minute, public=config.demo))
     app.include_router(router)
     app.include_router(real_router)
     install_error_handlers(app)

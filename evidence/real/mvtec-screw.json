@@ -1,0 +1,2637 @@
+{
+  "category": "mvtec-screw",
+  "dataManifestSha256": "a723a867cb3dd74ba922c06c5d1b2cf9f1fe22e16c83ce1f9f2d057a93f66407",
+  "dataset": "mvtec",
+  "datasetCategory": "screw",
+  "environment": {
+    "cpu": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics",
+    "numpy": "2.2.6",
+    "onnxThreads": 0,
+    "onnxruntime": "1.32.0",
+    "opencv": "4.12.0",
+    "peakWorkingSetMiB": 693.90625,
+    "python": "3.13.15"
+  },
+  "evaluatedAt": "2026-12-02T03:06:28+00:00",
+  "license": "CC BY-NC-SA 4.0",
+  "models": {
+    "padim-r18-v1": {
+      "artifactSha256": "879cec0f2b71100914de5e944fe8d772be0f2165e904ee5aeea110965df7b6b6",
+      "byDefect": {
+        "manipulated_front": {
+          "caughtRecall": 1.0,
+          "flagged": 17,
+          "flaggedRecall": 1.0,
+          "images": 17,
+          "passed": 0,
+          "review": 0
+        },
+        "scratch_head": {
+          "caughtRecall": 1.0,
+          "flagged": 14,
+          "flaggedRecall": 0.8235294117647058,
+          "images": 17,
+          "passed": 0,
+          "review": 3
+        },
+        "scratch_neck": {
+          "caughtRecall": 0.9411764705882353,
+          "flagged": 10,
+          "flaggedRecall": 0.5882352941176471,
+          "images": 17,
+          "passed": 1,
+          "review": 6
+        },
+        "thread_side": {
+          "caughtRecall": 1.0,
+          "flagged": 9,
+          "flaggedRecall": 0.5625,
+          "images": 16,
+          "passed": 0,
+          "review": 7
+        },
+        "thread_top": {
+          "caughtRecall": 1.0,
+          "flagged": 11,
+          "flaggedRecall": 0.6875,
+          "images": 16,
+          "passed": 0,
+          "review": 5
+        }
+      },
+      "family": "padim",
+      "imageAuroc": 0.7386788533444121,
+      "images": [
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-004",
+          "label": "good",
+          "reason": null,
+          "score": 12.608842849731445
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-022",
+          "label": "good",
+          "reason": null,
+          "score": 14.61767578125
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-023",
+          "label": "good",
+          "reason": null,
+          "score": 15.601044654846191
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-034",
+          "label": "good",
+          "reason": null,
+          "score": 13.970882415771484
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-043",
+          "label": "good",
+          "reason": null,
+          "score": 11.443543434143066
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-046",
+          "label": "good",
+          "reason": null,
+          "score": 14.046175003051758
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-116",
+          "label": "good",
+          "reason": null,
+          "score": 12.401002883911133
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-126",
+          "label": "good",
+          "reason": null,
+          "score": 13.988718032836914
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-129",
+          "label": "good",
+          "reason": null,
+          "score": 11.293469429016113
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-137",
+          "label": "good",
+          "reason": null,
+          "score": 13.278983116149902
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-147",
+          "label": "good",
+          "reason": null,
+          "score": 16.945114135742188
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-187",
+          "label": "good",
+          "reason": null,
+          "score": 12.298656463623047
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-189",
+          "label": "good",
+          "reason": null,
+          "score": 12.722454071044922
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-209",
+          "label": "good",
+          "reason": null,
+          "score": 17.74422264099121
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-211",
+          "label": "good",
+          "reason": null,
+          "score": 14.905943870544434
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-222",
+          "label": "good",
+          "reason": null,
+          "score": 13.593464851379395
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-228",
+          "label": "good",
+          "reason": null,
+          "score": 12.760503768920898
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-235",
+          "label": "good",
+          "reason": null,
+          "score": 13.117486000061035
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-237",
+          "label": "good",
+          "reason": null,
+          "score": 17.254287719726562
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-257",
+          "label": "good",
+          "reason": null,
+          "score": 12.317075729370117
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-260",
+          "label": "good",
+          "reason": null,
+          "score": 14.466647148132324
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-274",
+          "label": "good",
+          "reason": null,
+          "score": 11.310276985168457
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-276",
+          "label": "good",
+          "reason": null,
+          "score": 15.049817085266113
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-279",
+          "label": "good",
+          "reason": null,
+          "score": 10.351534843444824
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-303",
+          "label": "good",
+          "reason": null,
+          "score": 12.897117614746094
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-309",
+          "label": "good",
+          "reason": null,
+          "score": 14.905335426330566
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-325",
+          "label": "good",
+          "reason": null,
+          "score": 13.672900199890137
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-326",
+          "label": "good",
+          "reason": null,
+          "score": 11.255573272705078
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-344",
+          "label": "good",
+          "reason": null,
+          "score": 14.213940620422363
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-001",
+          "label": "defect",
+          "reason": null,
+          "score": 16.29887580871582
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-002",
+          "label": "defect",
+          "reason": null,
+          "score": 17.514638900756836
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-003",
+          "label": "defect",
+          "reason": null,
+          "score": 18.821958541870117
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-006",
+          "label": "defect",
+          "reason": null,
+          "score": 16.888795852661133
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-007",
+          "label": "defect",
+          "reason": null,
+          "score": 16.320720672607422
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-008",
+          "label": "defect",
+          "reason": null,
+          "score": 18.522987365722656
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-010",
+          "label": "defect",
+          "reason": null,
+          "score": 19.793922424316406
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-011",
+          "label": "defect",
+          "reason": null,
+          "score": 14.926783561706543
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-013",
+          "label": "defect",
+          "reason": null,
+          "score": 20.709102630615234
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-014",
+          "label": "defect",
+          "reason": null,
+          "score": 15.5239896774292
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-016",
+          "label": "defect",
+          "reason": null,
+          "score": 13.793912887573242
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-018",
+          "label": "defect",
+          "reason": null,
+          "score": 17.31951904296875
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-019",
+          "label": "defect",
+          "reason": null,
+          "score": 15.719893455505371
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-020",
+          "label": "defect",
+          "reason": null,
+          "score": 19.398029327392578
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-021",
+          "label": "defect",
+          "reason": null,
+          "score": 25.897098541259766
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-022",
+          "label": "defect",
+          "reason": null,
+          "score": 18.418718338012695
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-023",
+          "label": "defect",
+          "reason": null,
+          "score": 14.461822509765625
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-001",
+          "label": "defect",
+          "reason": null,
+          "score": 15.607266426086426
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-003",
+          "label": "defect",
+          "reason": null,
+          "score": 12.628594398498535
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-006",
+          "label": "defect",
+          "reason": null,
+          "score": 14.106897354125977
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-007",
+          "label": "defect",
+          "reason": null,
+          "score": 15.350545883178711
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-008",
+          "label": "defect",
+          "reason": null,
+          "score": 13.312764167785645
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-009",
+          "label": "defect",
+          "reason": null,
+          "score": 14.407279968261719
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-010",
+          "label": "defect",
+          "reason": null,
+          "score": 16.114809036254883
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-011",
+          "label": "defect",
+          "reason": null,
+          "score": 15.71347427368164
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-012",
+          "label": "defect",
+          "reason": null,
+          "score": 13.742271423339844
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-014",
+          "label": "defect",
+          "reason": null,
+          "score": 15.453361511230469
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-015",
+          "label": "defect",
+          "reason": null,
+          "score": 15.270408630371094
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-016",
+          "label": "defect",
+          "reason": null,
+          "score": 16.232391357421875
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-019",
+          "label": "defect",
+          "reason": null,
+          "score": 18.13888168334961
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-021",
+          "label": "defect",
+          "reason": null,
+          "score": 21.15180206298828
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-022",
+          "label": "defect",
+          "reason": null,
+          "score": 18.330873489379883
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-023",
+          "label": "defect",
+          "reason": null,
+          "score": 16.324586868286133
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-024",
+          "label": "defect",
+          "reason": null,
+          "score": 16.630754470825195
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-001",
+          "label": "defect",
+          "reason": null,
+          "score": 10.53195571899414
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-002",
+          "label": "defect",
+          "reason": null,
+          "score": 17.44270133972168
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-005",
+          "label": "defect",
+          "reason": null,
+          "score": 16.10787582397461
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-006",
+          "label": "defect",
+          "reason": null,
+          "score": 13.868033409118652
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-009",
+          "label": "defect",
+          "reason": null,
+          "score": 18.130512237548828
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-010",
+          "label": "defect",
+          "reason": null,
+          "score": 12.824013710021973
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-011",
+          "label": "defect",
+          "reason": null,
+          "score": 12.808772087097168
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-012",
+          "label": "defect",
+          "reason": null,
+          "score": 21.096349716186523
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-015",
+          "label": "defect",
+          "reason": null,
+          "score": 14.3250093460083
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-016",
+          "label": "defect",
+          "reason": null,
+          "score": 13.403846740722656
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-019",
+          "label": "defect",
+          "reason": null,
+          "score": 16.569320678710938
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-020",
+          "label": "defect",
+          "reason": null,
+          "score": 12.859210014343262
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-021",
+          "label": "defect",
+          "reason": null,
+          "score": 17.76751136779785
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-022",
+          "label": "defect",
+          "reason": null,
+          "score": 16.89926528930664
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-023",
+          "label": "defect",
+          "reason": null,
+          "score": 19.970794677734375
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-024",
+          "label": "defect",
+          "reason": null,
+          "score": 12.382229804992676
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-025",
+          "label": "defect",
+          "reason": null,
+          "score": 12.638382911682129
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-001",
+          "label": "defect",
+          "reason": null,
+          "score": 14.613768577575684
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-002",
+          "label": "defect",
+          "reason": null,
+          "score": 14.502741813659668
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-003",
+          "label": "defect",
+          "reason": null,
+          "score": 16.18275260925293
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-004",
+          "label": "defect",
+          "reason": null,
+          "score": 17.825790405273438
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-007",
+          "label": "defect",
+          "reason": null,
+          "score": 12.315144538879395
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-009",
+          "label": "defect",
+          "reason": null,
+          "score": 11.542481422424316
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-011",
+          "label": "defect",
+          "reason": null,
+          "score": 13.779294967651367
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-012",
+          "label": "defect",
+          "reason": null,
+          "score": 12.573945045471191
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-013",
+          "label": "defect",
+          "reason": null,
+          "score": 12.689955711364746
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-014",
+          "label": "defect",
+          "reason": null,
+          "score": 17.852313995361328
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-015",
+          "label": "defect",
+          "reason": null,
+          "score": 14.588221549987793
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-016",
+          "label": "defect",
+          "reason": null,
+          "score": 13.563608169555664
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-017",
+          "label": "defect",
+          "reason": null,
+          "score": 17.227502822875977
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-021",
+          "label": "defect",
+          "reason": null,
+          "score": 17.050134658813477
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-022",
+          "label": "defect",
+          "reason": null,
+          "score": 13.599481582641602
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-023",
+          "label": "defect",
+          "reason": null,
+          "score": 16.183155059814453
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-001",
+          "label": "defect",
+          "reason": null,
+          "score": 13.346290588378906
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-003",
+          "label": "defect",
+          "reason": null,
+          "score": 17.3388671875
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-004",
+          "label": "defect",
+          "reason": null,
+          "score": 11.925262451171875
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-005",
+          "label": "defect",
+          "reason": null,
+          "score": 12.766818046569824
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-006",
+          "label": "defect",
+          "reason": null,
+          "score": 13.966926574707031
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-008",
+          "label": "defect",
+          "reason": null,
+          "score": 14.595879554748535
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-009",
+          "label": "defect",
+          "reason": null,
+          "score": 14.808347702026367
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-010",
+          "label": "defect",
+          "reason": null,
+          "score": 18.69332504272461
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-011",
+          "label": "defect",
+          "reason": null,
+          "score": 11.951995849609375
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-013",
+          "label": "defect",
+          "reason": null,
+          "score": 15.60445785522461
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-014",
+          "label": "defect",
+          "reason": null,
+          "score": 17.116071701049805
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-015",
+          "label": "defect",
+          "reason": null,
+          "score": 15.48217487335205
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-019",
+          "label": "defect",
+          "reason": null,
+          "score": 14.027976036071777
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-021",
+          "label": "defect",
+          "reason": null,
+          "score": 13.642004013061523
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-022",
+          "label": "defect",
+          "reason": null,
+          "score": 14.921499252319336
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-023",
+          "label": "defect",
+          "reason": null,
+          "score": 16.156124114990234
+        }
+      ],
+      "latency": {
+        "images": 112,
+        "inputSize": 256,
+        "p50Ms": 27.618399999937537,
+        "p95Ms": 30.212060000008023
+      },
+      "operatingPoint": {
+        "defective": 83,
+        "falseAcceptRate": 0.012048192771084338,
+        "falseAccepts": 1,
+        "falseRejectRate": 0.4482758620689655,
+        "falseRejects": 13,
+        "good": 29,
+        "reviewRate": 0.2857142857142857,
+        "reviewRequired": 32,
+        "total": 112,
+        "unscored": 0
+      },
+      "pixelAuroc": 0.975502943610364,
+      "policy": {
+        "high": 13.78390121459961,
+        "low": 11.492914199829102,
+        "source": "validation split",
+        "version": 1
+      },
+      "unscored": 0
+    },
+    "reference-orb-v1": {
+      "artifactSha256": "ef15eefeb8ad1bffba6420f74438e7da54d30ba6e025d9f243e10988faa10df9",
+      "byDefect": {
+        "manipulated_front": {
+          "caughtRecall": 1.0,
+          "flagged": 7,
+          "flaggedRecall": 0.4117647058823529,
+          "images": 17,
+          "passed": 0,
+          "review": 10
+        },
+        "scratch_head": {
+          "caughtRecall": 0.9411764705882353,
+          "flagged": 7,
+          "flaggedRecall": 0.4117647058823529,
+          "images": 17,
+          "passed": 1,
+          "review": 9
+        },
+        "scratch_neck": {
+          "caughtRecall": 0.9411764705882353,
+          "flagged": 4,
+          "flaggedRecall": 0.23529411764705882,
+          "images": 17,
+          "passed": 1,
+          "review": 12
+        },
+        "thread_side": {
+          "caughtRecall": 1.0,
+          "flagged": 7,
+          "flaggedRecall": 0.4375,
+          "images": 16,
+          "passed": 0,
+          "review": 9
+        },
+        "thread_top": {
+          "caughtRecall": 0.9375,
+          "flagged": 8,
+          "flaggedRecall": 0.5,
+          "images": 16,
+          "passed": 1,
+          "review": 7
+        }
+      },
+      "family": "reference",
+      "imageAuroc": 0.6212121212121212,
+      "images": [
+        {
+          "alignment": {
+            "inliers": 23,
+            "matches": 91,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-004",
+          "label": "good",
+          "reason": null,
+          "score": 0.28837600350379944
+        },
+        {
+          "alignment": {
+            "inliers": 57,
+            "matches": 144,
+            "status": "ok"
+          },
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-022",
+          "label": "good",
+          "reason": null,
+          "score": 0.19388441741466522
+        },
+        {
+          "alignment": {
+            "inliers": 36,
+            "matches": 100,
+            "status": "ok"
+          },
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-023",
+          "label": "good",
+          "reason": null,
+          "score": 0.22272714972496033
+        },
+        {
+          "alignment": {
+            "inliers": 45,
+            "matches": 100,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-034",
+          "label": "good",
+          "reason": null,
+          "score": 0.3285248875617981
+        },
+        {
+          "alignment": {
+            "inliers": 91,
+            "matches": 134,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-043",
+          "label": "good",
+          "reason": null,
+          "score": 0.3605306148529053
+        },
+        {
+          "alignment": {
+            "inliers": 31,
+            "matches": 104,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-046",
+          "label": "good",
+          "reason": null,
+          "score": 0.3408140540122986
+        },
+        {
+          "alignment": {
+            "inliers": 21,
+            "matches": 56,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-116",
+          "label": "good",
+          "reason": null,
+          "score": 0.45503222942352295
+        },
+        {
+          "alignment": {
+            "inliers": 44,
+            "matches": 133,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-126",
+          "label": "good",
+          "reason": null,
+          "score": 0.2875661253929138
+        },
+        {
+          "alignment": {
+            "inliers": 21,
+            "matches": 72,
+            "status": "ok"
+          },
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-129",
+          "label": "good",
+          "reason": null,
+          "score": 0.23478971421718597
+        },
+        {
+          "alignment": {
+            "inliers": 40,
+            "matches": 87,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-137",
+          "label": "good",
+          "reason": null,
+          "score": 0.2949094772338867
+        },
+        {
+          "alignment": {
+            "inliers": 14,
+            "matches": 82,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-147",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 15,
+            "matches": 45,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-187",
+          "label": "good",
+          "reason": null,
+          "score": 0.37207716703414917
+        },
+        {
+          "alignment": {
+            "inliers": 6,
+            "matches": 44,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-189",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 36,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-209",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 27,
+            "matches": 70,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-211",
+          "label": "good",
+          "reason": null,
+          "score": 0.3240731954574585
+        },
+        {
+          "alignment": {
+            "inliers": 16,
+            "matches": 39,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-222",
+          "label": "good",
+          "reason": null,
+          "score": 0.44237568974494934
+        },
+        {
+          "alignment": {
+            "inliers": 35,
+            "matches": 72,
+            "status": "ok"
+          },
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-228",
+          "label": "good",
+          "reason": null,
+          "score": 0.21400019526481628
+        },
+        {
+          "alignment": {
+            "inliers": 21,
+            "matches": 86,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-235",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 30,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-237",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 77,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-257",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 18,
+            "matches": 67,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-260",
+          "label": "good",
+          "reason": null,
+          "score": 0.5761386156082153
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 63,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-274",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 47,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-276",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 88,
+            "matches": 172,
+            "status": "ok"
+          },
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-279",
+          "label": "good",
+          "reason": null,
+          "score": 0.18092021346092224
+        },
+        {
+          "alignment": {
+            "inliers": 69,
+            "matches": 199,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-303",
+          "label": "good",
+          "reason": null,
+          "score": 0.28406453132629395
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 41,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-309",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 15,
+            "matches": 50,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-325",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 43,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "screw-good-326",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 17,
+            "matches": 58,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "screw-good-344",
+          "label": "good",
+          "reason": null,
+          "score": 0.5488688945770264
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 44,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-001",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 114,
+            "matches": 197,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-002",
+          "label": "defect",
+          "reason": null,
+          "score": 0.384431928396225
+        },
+        {
+          "alignment": {
+            "inliers": 24,
+            "matches": 89,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-003",
+          "label": "defect",
+          "reason": null,
+          "score": 0.2888302505016327
+        },
+        {
+          "alignment": {
+            "inliers": 6,
+            "matches": 61,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-006",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 31,
+            "matches": 83,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-007",
+          "label": "defect",
+          "reason": null,
+          "score": 0.3053935170173645
+        },
+        {
+          "alignment": {
+            "inliers": 22,
+            "matches": 55,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-008",
+          "label": "defect",
+          "reason": null,
+          "score": 0.41549086570739746
+        },
+        {
+          "alignment": {
+            "inliers": 49,
+            "matches": 107,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-010",
+          "label": "defect",
+          "reason": null,
+          "score": 0.33655375242233276
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 47,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-011",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 19,
+            "matches": 56,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-013",
+          "label": "defect",
+          "reason": null,
+          "score": 0.425517737865448
+        },
+        {
+          "alignment": {
+            "inliers": 27,
+            "matches": 71,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-014",
+          "label": "defect",
+          "reason": null,
+          "score": 0.3250221312046051
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 46,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-016",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 50,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-018",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 54,
+            "matches": 131,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-019",
+          "label": "defect",
+          "reason": null,
+          "score": 0.31042981147766113
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 51,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-020",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 34,
+            "matches": 85,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-021",
+          "label": "defect",
+          "reason": null,
+          "score": 0.37797611951828003
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 33,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-022",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 24,
+            "matches": 70,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "manipulated_front",
+          "id": "screw-manipulated_front-023",
+          "label": "defect",
+          "reason": null,
+          "score": 0.5821645855903625
+        },
+        {
+          "alignment": {
+            "inliers": 6,
+            "matches": 34,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-001",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 37,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-003",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 37,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-006",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 63,
+            "matches": 151,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-007",
+          "label": "defect",
+          "reason": null,
+          "score": 0.3136775493621826
+        },
+        {
+          "alignment": {
+            "inliers": 29,
+            "matches": 86,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-008",
+          "label": "defect",
+          "reason": null,
+          "score": 0.3441115617752075
+        },
+        {
+          "alignment": {
+            "inliers": 16,
+            "matches": 70,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-009",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 75,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-010",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 46,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-011",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 39,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-012",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 45,
+            "matches": 105,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-014",
+          "label": "defect",
+          "reason": null,
+          "score": 0.3319133222103119
+        },
+        {
+          "alignment": {
+            "inliers": 42,
+            "matches": 103,
+            "status": "ok"
+          },
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-015",
+          "label": "defect",
+          "reason": null,
+          "score": 0.2397306114435196
+        },
+        {
+          "alignment": {
+            "inliers": 39,
+            "matches": 67,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-016",
+          "label": "defect",
+          "reason": null,
+          "score": 0.35895323753356934
+        },
+        {
+          "alignment": {
+            "inliers": 52,
+            "matches": 111,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-019",
+          "label": "defect",
+          "reason": null,
+          "score": 0.3333835005760193
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 47,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-021",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 26,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-022",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 22,
+            "matches": 62,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-023",
+          "label": "defect",
+          "reason": null,
+          "score": 0.47398918867111206
+        },
+        {
+          "alignment": {
+            "inliers": 44,
+            "matches": 81,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_head",
+          "id": "screw-scratch_head-024",
+          "label": "defect",
+          "reason": null,
+          "score": 0.3618836998939514
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 44,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-001",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 39,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-002",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 56,
+            "matches": 94,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-005",
+          "label": "defect",
+          "reason": null,
+          "score": 0.3195108473300934
+        },
+        {
+          "alignment": {
+            "inliers": 29,
+            "matches": 76,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-006",
+          "label": "defect",
+          "reason": null,
+          "score": 0.34861084818840027
+        },
+        {
+          "alignment": {
+            "inliers": 24,
+            "matches": 91,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-009",
+          "label": "defect",
+          "reason": null,
+          "score": 0.32091522216796875
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 43,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-010",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 16,
+            "matches": 48,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-011",
+          "label": "defect",
+          "reason": null,
+          "score": 0.27803346514701843
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 36,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-012",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 42,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-015",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 54,
+            "matches": 125,
+            "status": "ok"
+          },
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-016",
+          "label": "defect",
+          "reason": null,
+          "score": 0.19444707036018372
+        },
+        {
+          "alignment": {
+            "inliers": 22,
+            "matches": 82,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-019",
+          "label": "defect",
+          "reason": null,
+          "score": 0.26827722787857056
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 44,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-020",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 18,
+            "matches": 41,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-021",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 23,
+            "matches": 50,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-022",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 29,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-023",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 18,
+            "matches": 68,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-024",
+          "label": "defect",
+          "reason": null,
+          "score": 0.41319042444229126
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 35,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "scratch_neck",
+          "id": "screw-scratch_neck-025",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 24,
+            "matches": 89,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-001",
+          "label": "defect",
+          "reason": null,
+          "score": 0.4370904862880707
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 29,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-002",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 34,
+            "matches": 102,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-003",
+          "label": "defect",
+          "reason": null,
+          "score": 0.25136658549308777
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 36,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-004",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 58,
+            "matches": 126,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-007",
+          "label": "defect",
+          "reason": null,
+          "score": 0.28283268213272095
+        },
+        {
+          "alignment": {
+            "inliers": 38,
+            "matches": 71,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-009",
+          "label": "defect",
+          "reason": null,
+          "score": 0.44296029210090637
+        },
+        {
+          "alignment": {
+            "inliers": 30,
+            "matches": 92,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-011",
+          "label": "defect",
+          "reason": null,
+          "score": 0.3560006320476532
+        },
+        {
+          "alignment": {
+            "inliers": 16,
+            "matches": 43,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-012",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 23,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-013",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 19,
+            "matches": 36,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-014",
+          "label": "defect",
+          "reason": null,
+          "score": 0.3270309567451477
+        },
+        {
+          "alignment": {
+            "inliers": 29,
+            "matches": 93,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-015",
+          "label": "defect",
+          "reason": null,
+          "score": 0.42229214310646057
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 30,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-016",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 20,
+            "matches": 51,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-017",
+          "label": "defect",
+          "reason": null,
+          "score": 0.38661491870880127
+        },
+        {
+          "alignment": {
+            "inliers": 15,
+            "matches": 65,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-021",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 34,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-022",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 17,
+            "matches": 45,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_side",
+          "id": "screw-thread_side-023",
+          "label": "defect",
+          "reason": null,
+          "score": 0.3963227868080139
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 28,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-001",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 18,
+            "matches": 48,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-003",
+          "label": "defect",
+          "reason": null,
+          "score": 0.47853612899780273
+        },
+        {
+          "alignment": {
+            "inliers": 45,
+            "matches": 97,
+            "status": "ok"
+          },
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-004",
+          "label": "defect",
+          "reason": null,
+          "score": 0.21260139346122742
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 32,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-005",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 22,
+            "matches": 44,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-006",
+          "label": "defect",
+          "reason": null,
+          "score": 0.3791782855987549
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 24,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-008",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 33,
+            "matches": 71,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-009",
+          "label": "defect",
+          "reason": null,
+          "score": 0.31605878472328186
+        },
+        {
+          "alignment": {
+            "inliers": 23,
+            "matches": 66,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-010",
+          "label": "defect",
+          "reason": null,
+          "score": 0.4924167990684509
+        },
+        {
+          "alignment": {
+            "inliers": 3,
+            "matches": 29,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-011",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 56,
+            "matches": 105,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-013",
+          "label": "defect",
+          "reason": null,
+          "score": 0.30200639367103577
+        },
+        {
+          "alignment": {
+            "inliers": 37,
+            "matches": 65,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-014",
+          "label": "defect",
+          "reason": null,
+          "score": 0.4274479150772095
+        },
+        {
+          "alignment": {
+            "inliers": 19,
+            "matches": 60,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-015",
+          "label": "defect",
+          "reason": null,
+          "score": 0.4042820930480957
+        },
+        {
+          "alignment": {
+            "inliers": 16,
+            "matches": 48,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-019",
+          "label": "defect",
+          "reason": null,
+          "score": 0.44702816009521484
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 43,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-021",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 28,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-022",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 16,
+            "matches": 48,
+            "status": "ok"
+          },
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread_top",
+          "id": "screw-thread_top-023",
+          "label": "defect",
+          "reason": null,
+          "score": 0.4407680928707123
+        }
+      ],
+      "latency": {
+        "images": 112,
+        "inputSize": 256,
+        "p50Ms": 46.06039999998757,
+        "p95Ms": 81.16709499994386
+      },
+      "operatingPoint": {
+        "defective": 83,
+        "falseAcceptRate": 0.03614457831325301,
+        "falseAccepts": 3,
+        "falseRejectRate": 0.3103448275862069,
+        "falseRejects": 9,
+        "good": 29,
+        "reviewRate": 0.5535714285714286,
+        "reviewRequired": 62,
+        "total": 112,
+        "unscored": 50
+      },
+      "pixelAuroc": 0.7058397858898922,
+      "policy": {
+        "high": 0.31106312572956085,
+        "low": 0.24200206995010376,
+        "source": "validation split",
+        "version": 1
+      },
+      "unscored": 50
+    }
+  },
+  "schemaVersion": 1,
+  "testImages": 112,
+  "trainImages": 320,
+  "validationImages": 48
+}
