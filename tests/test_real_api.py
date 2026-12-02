@@ -189,3 +189,9 @@ def test_a_url_encoded_file_name_is_decoded_and_made_safe(client):
         "Content-Type": "image/png", "X-File-Name": "caf%C3%A9%20..%2F..%2Fboard%3F.png"})
     assert response.status_code == 201
     assert response.json()["name"] == "board_.png"  # the folder part is dropped, the "?" is replaced
+
+
+def test_the_health_endpoints_name_the_app_plainly(client):
+    assert client.get("/health/live").json() == {"project": "quality-bench", "status": "ok"}
+    ready = client.get("/health/ready").json()
+    assert ready["project"] == "quality-bench" and ready["status"] == "ready"

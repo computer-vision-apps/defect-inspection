@@ -45,11 +45,12 @@ models"), or copy an `artifacts/` folder you already have.
    DOMAIN=bench.example.org docker compose up -d --build
    ```
 
-5. Check it. The first command should print `ready`, and the second should show the page title:
+5. Check it. Both commands should print JSON with `"status":"ready"`. The first asks the container, the second goes
+   through Caddy over HTTPS:
 
    ```sh
    docker compose exec app python -c "import urllib.request as u; print(u.urlopen('http://127.0.0.1:8060/health/ready').read())"
-   curl -s https://bench.example.org/ | grep -o '<title>[^<]*'
+   curl -s https://bench.example.org/health/ready
    ```
 
 Caddy gets and renews the certificate on its own. The app listens only inside the Compose network, and only Caddy's

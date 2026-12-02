@@ -1,4 +1,4 @@
-"""Local API and same-origin review workspace for CV-06."""
+"""The Quality Bench service: the API and the same-origin web app."""
 import json
 import logging
 import os
@@ -33,7 +33,7 @@ DIST = ROOT / "dist"
 
 
 def local_db(state_dir: Path = ROOT / ".local") -> Path:
-    tag = os.environ.get("CV06_TEST_RUN")
+    tag = os.environ.get("DEFECT_TEST_RUN")
     if tag is None:
         return state_dir / "inspection.sqlite3"
     if not re.fullmatch(r"[a-z0-9-]{1,50}", tag):
@@ -139,13 +139,13 @@ def install_error_handlers(app: FastAPI) -> None:
 def install_pages(app: FastAPI) -> None:
     @app.get("/health/live")
     def liveness() -> dict[str, str]:
-        return {"project": "CV-06", "status": "ok"}
+        return {"project": "quality-bench", "status": "ok"}
 
     @app.get("/health/ready")
     def readiness():
         if not app.state.worker.thread.is_alive():
-            return JSONResponse({"project": "CV-06", "status": "unavailable"}, status_code=503)
-        return {"project": "CV-06", "status": "ready", "evaluation": app.state.report is not None}
+            return JSONResponse({"project": "quality-bench", "status": "unavailable"}, status_code=503)
+        return {"project": "quality-bench", "status": "ready", "evaluation": app.state.report is not None}
 
     @app.get("/favicon.ico", include_in_schema=False)
     def favicon():

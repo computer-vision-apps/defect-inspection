@@ -25,7 +25,7 @@ export default defineConfig({
       ' --limit-concurrency 32 --timeout-keep-alive 5',
     url: 'http://127.0.0.1:' + port + '/health/ready',
     env: {
-      CV06_TEST_RUN: 'edge-' + process.pid + '-' + Date.now(),
+      DEFECT_TEST_RUN: 'edge-' + process.pid + '-' + Date.now(),
       DEFECT_ARTIFACTS_DIR: resolve(fixture, 'artifacts'),
       DEFECT_DATA_ROOT: resolve(fixture, 'data'),
     },
