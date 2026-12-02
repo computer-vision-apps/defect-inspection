@@ -9,6 +9,7 @@ import cv2 as cv
 import numpy as np
 
 from ..common import Box, rect
+from ..detection import Inference
 from ..vision import classify
 from .tray import TRAY, TrayGeometry, reference
 
@@ -139,3 +140,28 @@ def heatmap(observation: Observation, finding: dict, geometry: TrayGeometry = TR
     rect(overlay, top.roi, (255, 255, 255), 1)
     rect(overlay, top.box, (255, 246, 141), 1)
     return overlay
+
+
+class TrayDetector:
+    """The anchor-based tray pipeline behind the common detector interface, one adapter per model."""
+    family = "tray"
+
+    def __init__(self, adapter: Adapter, geometry: TrayGeometry = TRAY):
+        self.adapter, self.geometry = adapter, geometry
+
+    def infer(self, image: np.ndarray) -> Inference:
+        observation = observe(image, self.geometry)
+        scored = [(self.adapter.score(region), region) for region in observation.regions]
+        if not scored:
+            return Inference(None, None, observation.aligned, observation.reason)
+        score, top = max(scored, key=lambda pair: pair[0])
+        regions = [{"name": r.name, "roi": r.roi, "box": r.box, "score": value, "changedFraction": r.features[1],
+                    "hasComponent": r.features[8] > 0} for value, r in scored]
+        overlay = heatmap(observation, {"topRegion": top.name}, self.geometry)
+        width, height = self.geometry.size
+        deltas = np.zeros((height, width), np.float32)
+        for region in observation.regions:
+            x, y, w, h = region.roi
+            deltas[y:y+h, x:x+w] = region.delta / 255.0
+        return Inference(score, deltas, observation.aligned, None, None, regions, overlay, top.box, top.name,
+                         {"pixelGate": PIXEL_GATE, "hasComponent": top.features[8] > 0})

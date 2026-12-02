@@ -1,0 +1,7 @@
+# Offline fitting and ONNX export only. The running app and CI do not need these packages.
+# Install CPU wheels (no GPU needed):
+#   python -m pip install -r tools/requirements-fit.txt --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+# Not hash-locked: PyTorch publishes different wheels per platform.
+torch==2.15.0
+torchvision==0.29.2
+safetensors==0.8.0

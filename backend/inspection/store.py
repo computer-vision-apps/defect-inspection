@@ -48,11 +48,11 @@ class Store:
         with self.connection() as db:
             db.execute("PRAGMA journal_mode=WAL")
             version = db.execute("PRAGMA user_version").fetchone()[0]
-            if version == 0:
-                script = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
-                db.executescript("BEGIN IMMEDIATE;\n" + script + "\nCOMMIT;")
-            elif version != 1:
-                raise ValueError("Unsupported database schema")
+            scripts = sorted((Path(__file__).parent / "migrations").glob("[0-9][0-9][0-9]_*.sql"))
+            if version > len(scripts):
+                raise ValueError("The database was written by a newer version of this app")
+            for script in scripts[version:]:
+                db.executescript("BEGIN IMMEDIATE;\n" + script.read_text(encoding="utf-8") + "\nCOMMIT;")
         with self.connection(write=True) as db:
             db.execute("UPDATE jobs SET status='failed', error='worker_interrupted', updated_at=? "
                        "WHERE status='running'", (now(),))
@@ -65,31 +65,36 @@ class Store:
         return row
 
     @staticmethod
-    def capacity(db: sqlite3.Connection) -> None:
+    def capacity(db: sqlite3.Connection, limit: int = MAX_ACTIVE) -> None:
         count = db.execute("SELECT count(*) FROM jobs WHERE status IN ('queued','running')").fetchone()[0]
-        if count >= MAX_ACTIVE:
+        if count >= limit:
             raise Denied(429, "queue_full")
 
-    def submit(self, owner: str, key: str, assets: list[str], model: tuple[str, str]) -> str:
-        payload = json.dumps(assets)
+    def submit(self, owner: str, key: str, assets: list[str], model: tuple[str, str], *,
+               category: str = "synthetic-tray", policy: dict | None = None, capacity: int = MAX_ACTIVE) -> str:
+        """Queue a job once per (owner, key). Repeating the same request returns the same job."""
+        payload, rule = json.dumps(assets), json.dumps(policy or {}, sort_keys=True)
         with self.connection(write=True) as db:
-            existing = db.execute("SELECT id, assets, model FROM jobs WHERE owner=? AND request_key=?",
-                                  (owner, key)).fetchone()
+            existing = db.execute("""SELECT id, assets, model, category, policy FROM jobs
+                                     WHERE owner=? AND request_key=?""", (owner, key)).fetchone()
             if existing:
-                if existing["assets"] != payload or existing["model"] != model[0]:
+                same = (existing["assets"], existing["model"], existing["category"], existing["policy"])
+                if same != (payload, model[0], category, rule):
                     raise Denied(409, "request_key_conflict")
                 return existing["id"]
-            self.capacity(db)
+            self.capacity(db, capacity)
             if db.execute("SELECT count(*) FROM jobs").fetchone()[0] >= MAX_JOBS:
                 raise Denied(429, "local_history_full")
             job_id, stamp = uuid4().hex, now()
-            db.execute("""INSERT INTO jobs VALUES (?,?,?,?,?,?,'queued',1,?,?,NULL)""",
-                       (job_id, owner, key, payload, *model, stamp, stamp))
+            db.execute("""INSERT INTO jobs (id, owner, request_key, assets, model, model_hash, status, attempt,
+                          created_at, updated_at, error, category, policy)
+                          VALUES (?,?,?,?,?,?,'queued',1,?,?,NULL,?,?)""",
+                       (job_id, owner, key, payload, *model, stamp, stamp, category, rule))
             return job_id
 
     def list_jobs(self, owner: str) -> list[dict]:
         with self.connection() as db:
-            rows = db.execute("""SELECT id,model,status,attempt,created_at AS createdAt,
+            rows = db.execute("""SELECT id,model,category,status,attempt,created_at AS createdAt,
                               json_array_length(assets) AS total FROM jobs WHERE owner=?
                               ORDER BY created_at DESC, id DESC LIMIT 30""", (owner,))
             return [dict(row) for row in rows]
@@ -108,7 +113,8 @@ class Store:
             results = {row["asset_id"]: {**json.loads(row["result"]), "assetId": row["asset_id"],
                                          "reviews": reviews.get(row["asset_id"], [])} for row in findings}
             assets = json.loads(job["assets"])
-            return {"id": job_id, "modelVersion": job["model"], "modelSha256": job["model_hash"],
+            return {"id": job_id, "category": job["category"], "policy": json.loads(job["policy"]),
+                    "modelVersion": job["model"], "modelSha256": job["model_hash"],
                     "status": job["status"], "attempt": job["attempt"], "assets": assets, "error": job["error"],
                     "createdAt": job["created_at"], "updatedAt": job["updated_at"],
                     "findings": [results[a] for a in assets if a in results]}
