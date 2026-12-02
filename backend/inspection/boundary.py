@@ -6,12 +6,34 @@ from starlette.responses import JSONResponse
 
 HOST = re.compile(r"(?:127\.0\.0\.1|localhost)(?::[0-9]{1,5})?")
 MAX_BODY = 8192
+UPLOAD_PATH = "/api/v1/uploads"
+IMAGE_TYPES = frozenset({b"image/png", b"image/jpeg"})
+JSON_TYPES = frozenset({b"application/json"})
 WRITE_METHODS = {"POST", "PATCH"}
 
 
+class BodyRule:
+    """What a write request may carry: the largest body, the accepted content types and how long to wait for it."""
+
+    def __init__(self, limit: int, kinds: frozenset[bytes], code: str, seconds: float):
+        self.limit, self.kinds, self.code, self.seconds = limit, kinds, code, seconds
+
+
+def check_declared(length: bytes, content_type: bytes, rule: BodyRule) -> None:
+    """Refuse on the headers alone, before a single byte of the body is read. The type is checked first."""
+    if not length.isdigit() or int(length) == 0:
+        return
+    if content_type not in rule.kinds:
+        raise BoundaryError(415, rule.code)
+    if int(length) > rule.limit:
+        raise BoundaryError(413, "body_too_large")
+
+
 class LocalBoundary:
-    def __init__(self, app):
+    def __init__(self, app, upload_bytes: int = 12 * 1024 * 1024):
         self.app = app
+        self.json_rule = BodyRule(MAX_BODY, JSON_TYPES, "json_required", 4)
+        self.upload_rule = BodyRule(upload_bytes, IMAGE_TYPES, "image_required", 15)
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -30,7 +52,8 @@ class LocalBoundary:
             return
         if scope["method"] in WRITE_METHODS:
             try:
-                receive = await self.read_body(fields, receive)
+                rule = self.upload_rule if scope["path"] == UPLOAD_PATH else self.json_rule
+                receive = await self.read_body(fields, receive, rule)
             except BoundaryError as exc:
                 await self.error(exc.status, exc.code, scope, receive, send)
                 return
@@ -58,24 +81,25 @@ class LocalBoundary:
         await response(scope, receive, send)
 
     @staticmethod
-    async def read_body(fields, receive):
+    async def read_body(fields, receive, rule: BodyRule):
         if fields.get(b"content-encoding") not in (None, b"identity"):
             raise BoundaryError(415, "unsupported_encoding")
         content_type = fields.get(b"content-type", b"").split(b";")[0].strip().lower()
+        check_declared(fields.get(b"content-length", b"0"), content_type, rule)
         buffer = bytearray()
-        async with asyncio.timeout(4):
+        async with asyncio.timeout(rule.seconds):
             while True:
                 message = await receive()
                 if message["type"] != "http.request":
                     raise BoundaryError(400, "invalid_request")
                 packet = message.get("body", b"")
-                if len(buffer) + len(packet) > MAX_BODY:
+                if len(buffer) + len(packet) > rule.limit:
                     raise BoundaryError(413, "body_too_large")
                 buffer.extend(packet)
                 if not message.get("more_body"):
                     break
-        if buffer and content_type != b"application/json":
-            raise BoundaryError(415, "json_required")
+        if buffer and content_type not in rule.kinds:
+            raise BoundaryError(415, rule.code)
         consumed = False
 
         async def replay():

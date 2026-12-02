@@ -5,11 +5,13 @@ from threading import Event, Thread
 from time import monotonic, perf_counter
 
 from .common import png
+from .real import RealInspector
 from .store import Store
 from .synthetic.models import Model
 from .synthetic.pipeline import heatmap, observe, predict
 from .synthetic.tray import Asset, read_photo
 
+SYNTHETIC = "synthetic-tray"
 log = logging.getLogger(__name__)
 
 
@@ -24,8 +26,9 @@ def inspect(asset: Asset, model: Model) -> tuple[str, dict, bytes, bytes]:
 
 class Worker:
     def __init__(self, store: Store, assets: dict[str, Asset], models: dict[str, Model],
-                 process: Callable = inspect):
+                 process: Callable = inspect, *, real: RealInspector | None = None, job_seconds: float = 20):
         self.store, self.assets, self.models, self.process = store, assets, models, process
+        self.real, self.job_seconds = real, job_seconds
         self.stop, self.wake = Event(), Event()
         self.thread = Thread(target=self.run, name="inspection-worker")
 
@@ -42,10 +45,10 @@ class Worker:
             self.wake.wait(.25)
 
     def execute(self, job: dict) -> None:
-        deadline = monotonic() + 20
+        deadline = monotonic() + self.job_seconds
         try:
-            model = self.models.get(job["model"])
-            if model is None or job["model_hash"] != model.artifact_hash:
+            run = self.runner(job)
+            if run is None:
                 self.store.fail(job, "model_changed")
                 return
             remaining = self.store.remaining(job)
@@ -55,7 +58,7 @@ class Worker:
                     return
                 if not self.store.active(job):
                     return
-                result = self.process(self.assets[asset], model)
+                result = run(asset)
                 if monotonic() > deadline:
                     self.store.fail(job, "interrupted_or_timed_out")
                     return
@@ -64,6 +67,20 @@ class Worker:
         except Exception:
             log.error("Inspection item failed for job %s", job["id"])
             self.store.fail(job, "inspection_failed")
+
+    def runner(self, job: dict) -> Callable[[str], tuple[str, dict, bytes, bytes]] | None:
+        """A function that inspects one photo of this job, or None if the job's model is no longer the current file."""
+        if job["category"] == SYNTHETIC:
+            model = self.models.get(job["model"])
+            if model is None or job["model_hash"] != model.artifact_hash:
+                return None
+            return lambda asset: self.process(self.assets[asset], model)
+        record = self.real.library.categories.get(job["category"]) if self.real else None
+        entry = record.models.get(job["model"]) if record else None
+        if self.real is None or entry is None or entry.sha256 != job["model_hash"]:
+            return None
+        inspector = self.real
+        return lambda asset: inspector.inspect(job, asset)
 
     def close(self) -> None:
         self.stop.set()

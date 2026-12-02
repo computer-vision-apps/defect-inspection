@@ -17,6 +17,7 @@ from .detection.detectors import FAMILIES, load_detector
 
 ARTIFACTS = ROOT / "artifacts"
 MAX_MANIFEST_BYTES = 256 * 1024
+MAX_VALIDATION_BYTES = 2 * 1024 * 1024
 NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,63}")
 HASH = re.compile(r"[0-9a-f]{64}")
 
@@ -74,6 +75,7 @@ class Artifacts:
         self._records: dict[str, CategoryRecord] = {}
         self._detectors: dict[tuple[str, str], Detector] = {}
         self._backbones: dict[str, OnnxBackbone] = {}
+        self._validation: dict[str, dict[str, Any] | None] = {}
         self._lock = Lock()
         self.refresh()
 
@@ -85,6 +87,7 @@ class Artifacts:
                     record = read_category(folder)
                     records[record.id] = record
         self._records = records
+        self._validation = {}
 
     @property
     def categories(self) -> dict[str, CategoryRecord]:
@@ -105,3 +108,32 @@ class Artifacts:
                 self._detectors[key] = load_detector(record.directory / entry.file, entry.sha256, entry.family,
                                                      backbone)
             return self._detectors[key]
+
+    def validation(self, category: str) -> dict[str, Any] | None:
+        """The validation scores and default thresholds written by `tools.calibrate`, or None if they are
+        missing or were calibrated on different data than the models were fitted on."""
+        with self._lock:
+            if category not in self._validation:
+                self._validation[category] = self._read_validation(self._records[category])
+            return self._validation[category]
+
+    @staticmethod
+    def _read_validation(record: CategoryRecord) -> dict[str, Any] | None:
+        path = record.directory / "validation.json"
+        if not path.is_file() or path.stat().st_size > MAX_VALIDATION_BYTES:
+            return None
+        body = json.loads(path.read_bytes())
+        if body.get("schemaVersion") != 1 or body.get("dataManifestSha256") != record.data_manifest_sha256:
+            return None
+        return body
+
+    def default_policy(self, category: str, version: str) -> dict[str, Any] | None:
+        """Policy 1 of a model: the thresholds chosen on the validation split. None if the model is not calibrated."""
+        body = self.validation(category)
+        entry = body["models"].get(version) if body else None
+        return entry["default"] if entry else None
+
+    def usable(self, category: str) -> list[ModelEntry]:
+        """The models of a category that can run: fitted and calibrated."""
+        record = self._records[category]
+        return [entry for entry in record.models.values() if self.default_policy(category, entry.version)]

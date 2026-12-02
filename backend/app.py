@@ -15,12 +15,18 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .inspection.boundary import LocalBoundary
+from .inspection.categories import Artifacts
 from .inspection.common import ROOT
+from .inspection.policies import PolicyStore
+from .inspection.real import RealInspector, Samples
 from .inspection.routes import router
+from .inspection.routes_real import router as real_router
 from .inspection.store import Denied, Store
 from .inspection.synthetic.models import EVIDENCE, load_models
 from .inspection.synthetic.tray import load_dataset
+from .inspection.uploads import UploadStore
 from .inspection.worker import Worker, inspect
+from .settings import Settings, load_settings
 
 LOG = logging.getLogger(__name__)
 DIST = ROOT / "dist"
@@ -72,7 +78,9 @@ def read_report(dataset_hash, models):
     return report
 
 
-def create_app(database: Path | None = None, process=inspect) -> FastAPI:
+def create_app(database: Path | None = None, process=inspect, settings: Settings | None = None) -> FastAPI:
+    config = settings if settings is not None else load_settings(os.environ)
+
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         cv.setNumThreads(1)
@@ -80,12 +88,18 @@ def create_app(database: Path | None = None, process=inspect) -> FastAPI:
         models, calibration = load_models(dataset_hash)
         report = read_report(dataset_hash, models)
         store = Store(database if database is not None else local_db())
+        library = Artifacts(config.artifacts_dir, config.onnx_threads)
         with worker_lock(store.path):
             store.setup()
-            worker = Worker(store, assets, models, process)
+            uploads = UploadStore(store)
+            samples = Samples(config.data_root, library, allow_non_commercial=not config.demo)
+            real = RealInspector(library, uploads, samples)
+            worker = Worker(store, assets, models, process, real=real, job_seconds=config.job_seconds)
             app.state.assets, app.state.dataset_hash = assets, dataset_hash
             app.state.models, app.state.calibration, app.state.report = models, calibration, report
-            app.state.store, app.state.worker = store, worker
+            app.state.store, app.state.worker, app.state.settings = store, worker, config
+            app.state.library, app.state.uploads, app.state.samples = library, uploads, samples
+            app.state.policies = PolicyStore(store)
             worker.thread.start()
             try:
                 yield
@@ -94,8 +108,9 @@ def create_app(database: Path | None = None, process=inspect) -> FastAPI:
 
     app = FastAPI(title="Visual Quality & Defect Inspection", version="0.1.0",
                   docs_url=None, redoc_url=None, lifespan=lifespan)
-    app.add_middleware(LocalBoundary)
+    app.add_middleware(LocalBoundary, upload_bytes=config.max_upload_bytes)
     app.include_router(router)
+    app.include_router(real_router)
     install_error_handlers(app)
     install_pages(app)
     return app
