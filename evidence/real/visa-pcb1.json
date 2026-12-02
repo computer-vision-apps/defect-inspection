@@ -9,10 +9,10 @@
     "onnxThreads": 0,
     "onnxruntime": "1.32.0",
     "opencv": "4.12.0",
-    "peakWorkingSetMiB": 1004.76953125,
+    "peakWorkingSetMiB": 1042.23046875,
     "python": "3.13.15"
   },
-  "evaluatedAt": "2026-12-02T03:06:59+00:00",
+  "evaluatedAt": "2026-12-02T04:35:28+00:00",
   "license": "CC BY 4.0",
   "models": {
     "padim-r18-v1": {
@@ -1327,8 +1327,8 @@
       "latency": {
         "images": 141,
         "inputSize": 256,
-        "p50Ms": 27.749500000027183,
-        "p95Ms": 32.666300000073534
+        "p50Ms": 27.01320000051055,
+        "p95Ms": 31.79889999955776
       },
       "operatingPoint": {
         "defective": 71,
@@ -1346,6 +1346,1342 @@
       "policy": {
         "high": 14.083024024963379,
         "low": 10.8721342086792,
+        "source": "validation split",
+        "version": 1
+      },
+      "unscored": 0
+    },
+    "patchcore-r18-v1": {
+      "artifactSha256": "161302674edd6b6b6fce60eb8b86c50860402b0fe48bca676053649e208a383f",
+      "byDefect": {
+        "Bent": {
+          "caughtRecall": 1.0,
+          "flagged": 11,
+          "flaggedRecall": 1.0,
+          "images": 11,
+          "passed": 0,
+          "review": 0
+        },
+        "Melt": {
+          "caughtRecall": 0.9714285714285714,
+          "flagged": 21,
+          "flaggedRecall": 0.6,
+          "images": 35,
+          "passed": 1,
+          "review": 13
+        },
+        "Missing": {
+          "caughtRecall": 1.0,
+          "flagged": 12,
+          "flaggedRecall": 0.8571428571428571,
+          "images": 14,
+          "passed": 0,
+          "review": 2
+        },
+        "Scratch": {
+          "caughtRecall": 0.9090909090909091,
+          "flagged": 6,
+          "flaggedRecall": 0.5454545454545454,
+          "images": 11,
+          "passed": 1,
+          "review": 4
+        }
+      },
+      "family": "patchcore",
+      "imageAuroc": 0.9162977867203219,
+      "images": [
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bent",
+          "id": "pcb1-a001",
+          "label": "defect",
+          "reason": null,
+          "score": 1.7908202409744263
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bent",
+          "id": "pcb1-a002",
+          "label": "defect",
+          "reason": null,
+          "score": 2.068802833557129
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bent",
+          "id": "pcb1-a003",
+          "label": "defect",
+          "reason": null,
+          "score": 2.3042092323303223
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bent",
+          "id": "pcb1-a004",
+          "label": "defect",
+          "reason": null,
+          "score": 2.319957733154297
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bent",
+          "id": "pcb1-a005",
+          "label": "defect",
+          "reason": null,
+          "score": 2.4735934734344482
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bent",
+          "id": "pcb1-a006",
+          "label": "defect",
+          "reason": null,
+          "score": 1.882416009902954
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bent",
+          "id": "pcb1-a008",
+          "label": "defect",
+          "reason": null,
+          "score": 2.4363481998443604
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bent",
+          "id": "pcb1-a009",
+          "label": "defect",
+          "reason": null,
+          "score": 2.58705472946167
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bent",
+          "id": "pcb1-a012",
+          "label": "defect",
+          "reason": null,
+          "score": 2.257155656814575
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bent",
+          "id": "pcb1-a013",
+          "label": "defect",
+          "reason": null,
+          "score": 2.298309564590454
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bent",
+          "id": "pcb1-a014",
+          "label": "defect",
+          "reason": null,
+          "score": 2.7674026489257812
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Melt",
+          "id": "pcb1-a015",
+          "label": "defect",
+          "reason": null,
+          "score": 1.5484699010849
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Melt",
+          "id": "pcb1-a017",
+          "label": "defect",
+          "reason": null,
+          "score": 1.506485939025879
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Melt",
+          "id": "pcb1-a018",
+          "label": "defect",
+          "reason": null,
+          "score": 1.593508005142212
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a019",
+          "label": "defect",
+          "reason": null,
+          "score": 1.7270671129226685
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a020",
+          "label": "defect",
+          "reason": null,
+          "score": 1.7548280954360962
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Melt",
+          "id": "pcb1-a022",
+          "label": "defect",
+          "reason": null,
+          "score": 1.5565476417541504
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Melt",
+          "id": "pcb1-a024",
+          "label": "defect",
+          "reason": null,
+          "score": 1.5258928537368774
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Melt",
+          "id": "pcb1-a025",
+          "label": "defect",
+          "reason": null,
+          "score": 1.5637462139129639
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Melt",
+          "id": "pcb1-a026",
+          "label": "defect",
+          "reason": null,
+          "score": 1.542688012123108
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Melt",
+          "id": "pcb1-a027",
+          "label": "defect",
+          "reason": null,
+          "score": 1.5615451335906982
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a028",
+          "label": "defect",
+          "reason": null,
+          "score": 1.8984191417694092
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Melt",
+          "id": "pcb1-a029",
+          "label": "defect",
+          "reason": null,
+          "score": 1.5791435241699219
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a031",
+          "label": "defect",
+          "reason": null,
+          "score": 1.7031854391098022
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a033",
+          "label": "defect",
+          "reason": null,
+          "score": 1.4539754390716553
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Melt",
+          "id": "pcb1-a037",
+          "label": "defect",
+          "reason": null,
+          "score": 1.565384864807129
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a038",
+          "label": "defect",
+          "reason": null,
+          "score": 2.076432704925537
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a039",
+          "label": "defect",
+          "reason": null,
+          "score": 1.942407250404358
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Missing",
+          "id": "pcb1-a040",
+          "label": "defect",
+          "reason": null,
+          "score": 3.017160415649414
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Missing",
+          "id": "pcb1-a041",
+          "label": "defect",
+          "reason": null,
+          "score": 3.7822296619415283
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Missing",
+          "id": "pcb1-a042",
+          "label": "defect",
+          "reason": null,
+          "score": 2.416464328765869
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Missing",
+          "id": "pcb1-a044",
+          "label": "defect",
+          "reason": null,
+          "score": 3.1847481727600098
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Missing",
+          "id": "pcb1-a045",
+          "label": "defect",
+          "reason": null,
+          "score": 3.2899270057678223
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Missing",
+          "id": "pcb1-a046",
+          "label": "defect",
+          "reason": null,
+          "score": 3.953655481338501
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Missing",
+          "id": "pcb1-a047",
+          "label": "defect",
+          "reason": null,
+          "score": 1.5102477073669434
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Missing",
+          "id": "pcb1-a048",
+          "label": "defect",
+          "reason": null,
+          "score": 1.6288132667541504
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Missing",
+          "id": "pcb1-a052",
+          "label": "defect",
+          "reason": null,
+          "score": 1.6349005699157715
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Missing",
+          "id": "pcb1-a053",
+          "label": "defect",
+          "reason": null,
+          "score": 2.687089443206787
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Missing",
+          "id": "pcb1-a054",
+          "label": "defect",
+          "reason": null,
+          "score": 3.1757826805114746
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Missing",
+          "id": "pcb1-a055",
+          "label": "defect",
+          "reason": null,
+          "score": 2.9147870540618896
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Missing",
+          "id": "pcb1-a057",
+          "label": "defect",
+          "reason": null,
+          "score": 1.7092989683151245
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Missing",
+          "id": "pcb1-a058",
+          "label": "defect",
+          "reason": null,
+          "score": 1.726606011390686
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Melt",
+          "id": "pcb1-a060",
+          "label": "defect",
+          "reason": null,
+          "score": 1.570570945739746
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a062",
+          "label": "defect",
+          "reason": null,
+          "score": 1.6876962184906006
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a064",
+          "label": "defect",
+          "reason": null,
+          "score": 1.8314411640167236
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a065",
+          "label": "defect",
+          "reason": null,
+          "score": 1.9696667194366455
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a066",
+          "label": "defect",
+          "reason": null,
+          "score": 1.787010669708252
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Melt",
+          "id": "pcb1-a067",
+          "label": "defect",
+          "reason": null,
+          "score": 1.528071641921997
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a068",
+          "label": "defect",
+          "reason": null,
+          "score": 2.243091583251953
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a069",
+          "label": "defect",
+          "reason": null,
+          "score": 1.651343584060669
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a070",
+          "label": "defect",
+          "reason": null,
+          "score": 2.2669737339019775
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a071",
+          "label": "defect",
+          "reason": null,
+          "score": 2.2784643173217773
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Melt",
+          "id": "pcb1-a074",
+          "label": "defect",
+          "reason": null,
+          "score": 1.5101372003555298
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a075",
+          "label": "defect",
+          "reason": null,
+          "score": 1.662339448928833
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a077",
+          "label": "defect",
+          "reason": null,
+          "score": 1.8926366567611694
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a078",
+          "label": "defect",
+          "reason": null,
+          "score": 2.155458688735962
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a080",
+          "label": "defect",
+          "reason": null,
+          "score": 2.0722670555114746
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a081",
+          "label": "defect",
+          "reason": null,
+          "score": 1.6554932594299316
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a083",
+          "label": "defect",
+          "reason": null,
+          "score": 1.6940282583236694
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Melt",
+          "id": "pcb1-a084",
+          "label": "defect",
+          "reason": null,
+          "score": 1.9116261005401611
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Scratch",
+          "id": "pcb1-a086",
+          "label": "defect",
+          "reason": null,
+          "score": 1.7208830118179321
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "pcb1-a087",
+          "label": "defect",
+          "reason": null,
+          "score": 1.6120697259902954
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "pcb1-a089",
+          "label": "defect",
+          "reason": null,
+          "score": 1.593214750289917
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Scratch",
+          "id": "pcb1-a090",
+          "label": "defect",
+          "reason": null,
+          "score": 1.654837965965271
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Scratch",
+          "id": "pcb1-a092",
+          "label": "defect",
+          "reason": null,
+          "score": 1.895878791809082
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Scratch",
+          "id": "pcb1-a093",
+          "label": "defect",
+          "reason": null,
+          "score": 1.9740222692489624
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "pcb1-a095",
+          "label": "defect",
+          "reason": null,
+          "score": 1.587080955505371
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "Scratch",
+          "id": "pcb1-a096",
+          "label": "defect",
+          "reason": null,
+          "score": 1.420819640159607
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "pcb1-a097",
+          "label": "defect",
+          "reason": null,
+          "score": 1.5388898849487305
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Scratch",
+          "id": "pcb1-a098",
+          "label": "defect",
+          "reason": null,
+          "score": 1.6462749242782593
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Scratch",
+          "id": "pcb1-a099",
+          "label": "defect",
+          "reason": null,
+          "score": 2.0575835704803467
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0013",
+          "label": "good",
+          "reason": null,
+          "score": 1.4321274757385254
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0016",
+          "label": "good",
+          "reason": null,
+          "score": 1.4077357053756714
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0024",
+          "label": "good",
+          "reason": null,
+          "score": 1.3352022171020508
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "pcb1-n0026",
+          "label": "good",
+          "reason": null,
+          "score": 1.5827182531356812
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0027",
+          "label": "good",
+          "reason": null,
+          "score": 1.4440741539001465
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0046",
+          "label": "good",
+          "reason": null,
+          "score": 1.2807799577713013
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0107",
+          "label": "good",
+          "reason": null,
+          "score": 1.4620568752288818
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0159",
+          "label": "good",
+          "reason": null,
+          "score": 1.3483587503433228
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0168",
+          "label": "good",
+          "reason": null,
+          "score": 1.3779551982879639
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0170",
+          "label": "good",
+          "reason": null,
+          "score": 1.3100478649139404
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "pcb1-n0172",
+          "label": "good",
+          "reason": null,
+          "score": 1.5087010860443115
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "pcb1-n0174",
+          "label": "good",
+          "reason": null,
+          "score": 1.6310102939605713
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0178",
+          "label": "good",
+          "reason": null,
+          "score": 1.3958055973052979
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0187",
+          "label": "good",
+          "reason": null,
+          "score": 1.3251185417175293
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0297",
+          "label": "good",
+          "reason": null,
+          "score": 1.2416369915008545
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0303",
+          "label": "good",
+          "reason": null,
+          "score": 1.3046462535858154
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0306",
+          "label": "good",
+          "reason": null,
+          "score": 2.2430014610290527
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0320",
+          "label": "good",
+          "reason": null,
+          "score": 1.3461978435516357
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0333",
+          "label": "good",
+          "reason": null,
+          "score": 1.4964264631271362
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0363",
+          "label": "good",
+          "reason": null,
+          "score": 1.4365346431732178
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0377",
+          "label": "good",
+          "reason": null,
+          "score": 1.4214239120483398
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0394",
+          "label": "good",
+          "reason": null,
+          "score": 1.4488025903701782
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0400",
+          "label": "good",
+          "reason": null,
+          "score": 1.4430327415466309
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0402",
+          "label": "good",
+          "reason": null,
+          "score": 1.4064877033233643
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0417",
+          "label": "good",
+          "reason": null,
+          "score": 1.3719980716705322
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "pcb1-n0423",
+          "label": "good",
+          "reason": null,
+          "score": 1.5821092128753662
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0469",
+          "label": "good",
+          "reason": null,
+          "score": 1.4604545831680298
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0483",
+          "label": "good",
+          "reason": null,
+          "score": 1.4669792652130127
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0484",
+          "label": "good",
+          "reason": null,
+          "score": 1.3488774299621582
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0488",
+          "label": "good",
+          "reason": null,
+          "score": 1.438101053237915
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0514",
+          "label": "good",
+          "reason": null,
+          "score": 1.4274334907531738
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0518",
+          "label": "good",
+          "reason": null,
+          "score": 1.4086716175079346
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0520",
+          "label": "good",
+          "reason": null,
+          "score": 1.3932838439941406
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0525",
+          "label": "good",
+          "reason": null,
+          "score": 1.4923354387283325
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0545",
+          "label": "good",
+          "reason": null,
+          "score": 1.41232430934906
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "pcb1-n0552",
+          "label": "good",
+          "reason": null,
+          "score": 1.5381865501403809
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0615",
+          "label": "good",
+          "reason": null,
+          "score": 1.7191230058670044
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0617",
+          "label": "good",
+          "reason": null,
+          "score": 1.4940311908721924
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0619",
+          "label": "good",
+          "reason": null,
+          "score": 1.4298313856124878
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "pcb1-n0629",
+          "label": "good",
+          "reason": null,
+          "score": 1.5823781490325928
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "pcb1-n0657",
+          "label": "good",
+          "reason": null,
+          "score": 1.5199614763259888
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0659",
+          "label": "good",
+          "reason": null,
+          "score": 1.3819879293441772
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "pcb1-n0674",
+          "label": "good",
+          "reason": null,
+          "score": 1.5416985750198364
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0685",
+          "label": "good",
+          "reason": null,
+          "score": 1.4824657440185547
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0690",
+          "label": "good",
+          "reason": null,
+          "score": 1.3842397928237915
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0694",
+          "label": "good",
+          "reason": null,
+          "score": 2.001093864440918
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0730",
+          "label": "good",
+          "reason": null,
+          "score": 1.6689335107803345
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0735",
+          "label": "good",
+          "reason": null,
+          "score": 1.466071605682373
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "pcb1-n0739",
+          "label": "good",
+          "reason": null,
+          "score": 1.529466152191162
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0751",
+          "label": "good",
+          "reason": null,
+          "score": 1.844449520111084
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "pcb1-n0779",
+          "label": "good",
+          "reason": null,
+          "score": 1.5444334745407104
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "pcb1-n0796",
+          "label": "good",
+          "reason": null,
+          "score": 1.5442512035369873
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "pcb1-n0797",
+          "label": "good",
+          "reason": null,
+          "score": 1.5689005851745605
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0804",
+          "label": "good",
+          "reason": null,
+          "score": 1.4023948907852173
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0811",
+          "label": "good",
+          "reason": null,
+          "score": 1.4975253343582153
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0844",
+          "label": "good",
+          "reason": null,
+          "score": 1.392122507095337
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0869",
+          "label": "good",
+          "reason": null,
+          "score": 1.4174076318740845
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0871",
+          "label": "good",
+          "reason": null,
+          "score": 1.3575361967086792
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0892",
+          "label": "good",
+          "reason": null,
+          "score": 1.3105523586273193
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "pcb1-n0900",
+          "label": "good",
+          "reason": null,
+          "score": 1.5232794284820557
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0920",
+          "label": "good",
+          "reason": null,
+          "score": 2.312709331512451
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0923",
+          "label": "good",
+          "reason": null,
+          "score": 1.364458680152893
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0935",
+          "label": "good",
+          "reason": null,
+          "score": 1.3710719347000122
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0952",
+          "label": "good",
+          "reason": null,
+          "score": 1.3370243310928345
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0957",
+          "label": "good",
+          "reason": null,
+          "score": 1.3987740278244019
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0964",
+          "label": "good",
+          "reason": null,
+          "score": 1.4274791479110718
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0971",
+          "label": "good",
+          "reason": null,
+          "score": 1.4319071769714355
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0974",
+          "label": "good",
+          "reason": null,
+          "score": 1.4497010707855225
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0989",
+          "label": "good",
+          "reason": null,
+          "score": 1.3661201000213623
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "pcb1-n0994",
+          "label": "good",
+          "reason": null,
+          "score": 1.415378212928772
+        }
+      ],
+      "latency": {
+        "images": 141,
+        "inputSize": 256,
+        "p50Ms": 105.56739999992715,
+        "p95Ms": 115.39210000046296
+      },
+      "operatingPoint": {
+        "defective": 71,
+        "falseAcceptRate": 0.028169014084507043,
+        "falseAccepts": 2,
+        "falseRejectRate": 0.08571428571428572,
+        "falseRejects": 6,
+        "good": 70,
+        "reviewRate": 0.22695035460992907,
+        "reviewRequired": 32,
+        "total": 141,
+        "unscored": 0
+      },
+      "pixelAuroc": 0.9955175609760404,
+      "policy": {
+        "high": 1.6321894526481628,
+        "low": 1.500436007976532,
         "source": "validation split",
         "version": 1
       },
@@ -3227,8 +4563,8 @@
       "latency": {
         "images": 141,
         "inputSize": 256,
-        "p50Ms": 42.13270000013836,
-        "p95Ms": 45.800999999983105
+        "p50Ms": 39.968400000361726,
+        "p95Ms": 43.05389999990439
       },
       "operatingPoint": {
         "defective": 71,

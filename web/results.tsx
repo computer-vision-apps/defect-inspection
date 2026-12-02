@@ -51,7 +51,8 @@ function Report({category, report, onInspect}: {
       {category.datasetCategory} <span className="muted">({datasetName(category.dataset)})</span></h2>
       <p>{t('datasetCredit', {dataset: datasetName(category.dataset), license: report.license})}
         {' '}{t('testPhotos', {count: report.testImages})}</p></div>
-      <span className="muted">{t('evaluatedOn', {date: date(report.evaluatedAt), cpu: report.environment.cpu})}</span>
+      <span className="muted">{t('evaluatedOn', {date: date(report.evaluatedAt), cpu: report.environment.cpu})}
+        {report.environment.peakWorkingSetMiB !== null && ' ' + t('peakMemory', {mib: Math.round(report.environment.peakWorkingSetMiB)})}</span>
     </div>
     <ScrollRegion label={t('resultsTitle')}><table>
       <thead><tr><th>{t('modelColumn')}</th><th>{t('imageAuroc')}</th><th>{t('pixelAuroc')}</th>

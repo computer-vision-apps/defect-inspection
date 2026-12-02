@@ -18,9 +18,9 @@ about 15 minutes, once the fitted models exist.
 
 | Item | Size or cost | Measured how |
 | --- | --- | --- |
-| Fitted models in `artifacts/` | 252 MB for six PaDiM categories and the backbone | file sizes, 2026-12-01 |
+| Fitted models in `artifacts/` | 432 MB for six parts with all models; about 160 MB for the two VisA parts (PaDiM 41 MB, PatchCore 31 MB, reference under 1 MB each) plus the 11 MB backbone | file sizes, 2026-12-01 |
 | Memory | 189 MiB in the container after one batch (peak 200 MiB); a bare server process used about 92 MiB idle and 176 MiB during a batch | container cgroup counters and a Windows process, 2026-12-01 |
-| Time per photo | 53 to 63 ms for PaDiM, plus a few hundred ms the first time a category loads | same runs, Ryzen 7 7840HS, CPU only |
+| Time per photo | 53 to 63 ms for PaDiM in the server, plus a few hundred ms the first time a category loads. In the evaluation tool the median was 20 to 28 ms for PaDiM and 94 to 106 ms for PatchCore | Ryzen 7 7840HS, CPU only |
 | Image | 642 MB, built in about 36 seconds once the base images were cached | Docker 29.1.3 in WSL, 2026-12-01 |
 | A Linux server | 2 vCPU and 2 GB RAM is enough for a handful of visitors | the compose file caps the app at 2 CPUs and 2 GB |
 | A domain name | one A record pointing at the server | needed for HTTPS |

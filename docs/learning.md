@@ -96,8 +96,10 @@ Worked example, in one dimension. Points 0, 1, 2, 10, 11 and 20, starting from 0
 Three picks (0, 20, 10) already cover the cloud within 2 units. PatchCore here keeps 10%: 20,480 vectors per part.
 To keep the search quick the distances are measured after a random projection to 128 dimensions.
 
-Fitting PatchCore took about 14 minutes per part on the development machine (while other jobs were running), against
-roughly 1 to 6 minutes for PaDiM. Scoring compares every patch with the whole bank.
+Fitting PatchCore took 13 to 15 minutes per part on the development machine (while other jobs were running), against
+roughly 1 to 6 minutes for PaDiM. Scoring compares every patch with the whole bank, so the median time per photo was
+94 to 106 ms against 20 to 28 ms for PaDiM. The extra time bought accuracy on some parts: `metal_nut` and `bottle` reach
+image AUROC 1.000, and `capsules` rises from 0.616 to 0.735.
 
 Code: [`detection/patchcore.py`](../backend/inspection/detection/patchcore.py). **Exercise 3.**
 

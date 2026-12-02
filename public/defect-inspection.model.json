@@ -267,7 +267,7 @@
       "noUploads": "No photos yet. Add your own, or use a sample photo below.",
       "uploadSize": "{width} × {height} px",
       "samplesTitle": "Sample photos",
-      "samplesHelp": "Photos from the {dataset} test set that the model has never seen, with their true label. Use them to see how the model handles known good and defective parts.",
+      "samplesHelp": "Photos from the {dataset} test set that the model has never seen, with their true label. Use them to see how the model handles known good and defective parts. Photos: {dataset}, {license}.",
       "sampleGood": "Good part",
       "sampleDefect": "Defect: {type}",
       "noSamples": "Sample photos are not available for this kind of part.",
@@ -382,7 +382,8 @@
       "familyHelp_tray": "Lines the photo up with four marker dots on a synthetic tray and measures the change in each pocket.",
       "busy": "The demo is busy with other visitors' photos. Try again in a moment.",
       "alignedPhoto": "Aligned photo",
-      "noModels": "No fitted models were found. Fit a model for one kind of part first (the README explains how), then reload this page."
+      "noModels": "No fitted models were found. Fit a model for one kind of part first (the README explains how), then reload this page.",
+      "peakMemory": "Peak memory while scoring: {mib} MiB."
     }
   }
 }

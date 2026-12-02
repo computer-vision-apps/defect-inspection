@@ -9,10 +9,10 @@
     "onnxThreads": 0,
     "onnxruntime": "1.32.0",
     "opencv": "4.12.0",
-    "peakWorkingSetMiB": 535.203125,
+    "peakWorkingSetMiB": 566.78515625,
     "python": "3.13.15"
   },
-  "evaluatedAt": "2026-12-02T03:06:40+00:00",
+  "evaluatedAt": "2026-12-02T04:34:53+00:00",
   "license": "CC BY-NC-SA 4.0",
   "models": {
     "padim-r18-v1": {
@@ -804,8 +804,8 @@
       "latency": {
         "images": 82,
         "inputSize": 256,
-        "p50Ms": 22.68095000010817,
-        "p95Ms": 26.09612499998093
+        "p50Ms": 20.274150000204827,
+        "p95Ms": 24.334870000393494
       },
       "operatingPoint": {
         "defective": 62,
@@ -823,6 +823,819 @@
       "policy": {
         "high": 10.92076826095581,
         "low": 8.832898616790771,
+        "source": "validation split",
+        "version": 1
+      },
+      "unscored": 0
+    },
+    "patchcore-r18-v1": {
+      "artifactSha256": "79870b7e8678cf49b953b40b3115152ef2a10c7068992266c65d108b8600c070",
+      "byDefect": {
+        "color": {
+          "caughtRecall": 1.0,
+          "flagged": 13,
+          "flaggedRecall": 1.0,
+          "images": 13,
+          "passed": 0,
+          "review": 0
+        },
+        "cut": {
+          "caughtRecall": 1.0,
+          "flagged": 12,
+          "flaggedRecall": 1.0,
+          "images": 12,
+          "passed": 0,
+          "review": 0
+        },
+        "hole": {
+          "caughtRecall": 1.0,
+          "flagged": 12,
+          "flaggedRecall": 1.0,
+          "images": 12,
+          "passed": 0,
+          "review": 0
+        },
+        "metal_contamination": {
+          "caughtRecall": 0.8333333333333334,
+          "flagged": 10,
+          "flaggedRecall": 0.8333333333333334,
+          "images": 12,
+          "passed": 2,
+          "review": 0
+        },
+        "thread": {
+          "caughtRecall": 0.8461538461538461,
+          "flagged": 11,
+          "flaggedRecall": 0.8461538461538461,
+          "images": 13,
+          "passed": 2,
+          "review": 0
+        }
+      },
+      "family": "patchcore",
+      "imageAuroc": 0.9758064516129032,
+      "images": [
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "carpet-color-001",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1549642086029053
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "carpet-color-004",
+          "label": "defect",
+          "reason": null,
+          "score": 2.0424599647521973
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "carpet-color-005",
+          "label": "defect",
+          "reason": null,
+          "score": 1.7517402172088623
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "carpet-color-006",
+          "label": "defect",
+          "reason": null,
+          "score": 1.9346652030944824
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "carpet-color-008",
+          "label": "defect",
+          "reason": null,
+          "score": 1.3890200853347778
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "carpet-color-009",
+          "label": "defect",
+          "reason": null,
+          "score": 1.6455682516098022
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "carpet-color-010",
+          "label": "defect",
+          "reason": null,
+          "score": 1.3591127395629883
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "carpet-color-012",
+          "label": "defect",
+          "reason": null,
+          "score": 1.8000690937042236
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "carpet-color-013",
+          "label": "defect",
+          "reason": null,
+          "score": 1.721628189086914
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "carpet-color-014",
+          "label": "defect",
+          "reason": null,
+          "score": 1.398574709892273
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "carpet-color-015",
+          "label": "defect",
+          "reason": null,
+          "score": 1.692516803741455
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "carpet-color-016",
+          "label": "defect",
+          "reason": null,
+          "score": 1.587850570678711
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "color",
+          "id": "carpet-color-017",
+          "label": "defect",
+          "reason": null,
+          "score": 1.8240526914596558
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "cut",
+          "id": "carpet-cut-002",
+          "label": "defect",
+          "reason": null,
+          "score": 1.8968150615692139
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "cut",
+          "id": "carpet-cut-003",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1504719257354736
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "cut",
+          "id": "carpet-cut-004",
+          "label": "defect",
+          "reason": null,
+          "score": 1.6790921688079834
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "cut",
+          "id": "carpet-cut-005",
+          "label": "defect",
+          "reason": null,
+          "score": 2.508770227432251
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "cut",
+          "id": "carpet-cut-006",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1138134002685547
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "cut",
+          "id": "carpet-cut-008",
+          "label": "defect",
+          "reason": null,
+          "score": 1.9124406576156616
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "cut",
+          "id": "carpet-cut-010",
+          "label": "defect",
+          "reason": null,
+          "score": 2.3026039600372314
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "cut",
+          "id": "carpet-cut-011",
+          "label": "defect",
+          "reason": null,
+          "score": 2.0683934688568115
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "cut",
+          "id": "carpet-cut-012",
+          "label": "defect",
+          "reason": null,
+          "score": 2.156568765640259
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "cut",
+          "id": "carpet-cut-014",
+          "label": "defect",
+          "reason": null,
+          "score": 2.4113428592681885
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "cut",
+          "id": "carpet-cut-015",
+          "label": "defect",
+          "reason": null,
+          "score": 1.8812793493270874
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "cut",
+          "id": "carpet-cut-017",
+          "label": "defect",
+          "reason": null,
+          "score": 1.9371589422225952
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-014",
+          "label": "good",
+          "reason": null,
+          "score": 1.1537326574325562
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-016",
+          "label": "good",
+          "reason": null,
+          "score": 1.0780293941497803
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-017",
+          "label": "good",
+          "reason": null,
+          "score": 1.2313218116760254
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-026",
+          "label": "good",
+          "reason": null,
+          "score": 1.1527608633041382
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-038",
+          "label": "good",
+          "reason": null,
+          "score": 1.0501959323883057
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-050",
+          "label": "good",
+          "reason": null,
+          "score": 1.1667566299438477
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-052",
+          "label": "good",
+          "reason": null,
+          "score": 1.2311420440673828
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-068",
+          "label": "good",
+          "reason": null,
+          "score": 1.170120358467102
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-102",
+          "label": "good",
+          "reason": null,
+          "score": 1.2277483940124512
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-103",
+          "label": "good",
+          "reason": null,
+          "score": 1.0621049404144287
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-106",
+          "label": "good",
+          "reason": null,
+          "score": 1.2626457214355469
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-114",
+          "label": "good",
+          "reason": null,
+          "score": 1.0249531269073486
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-129",
+          "label": "good",
+          "reason": null,
+          "score": 1.3005774021148682
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-164",
+          "label": "good",
+          "reason": null,
+          "score": 1.1511048078536987
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-191",
+          "label": "good",
+          "reason": null,
+          "score": 1.3223109245300293
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-194",
+          "label": "good",
+          "reason": null,
+          "score": 1.3080787658691406
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-199",
+          "label": "good",
+          "reason": null,
+          "score": 1.2736740112304688
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-202",
+          "label": "good",
+          "reason": null,
+          "score": 1.0895816087722778
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-230",
+          "label": "good",
+          "reason": null,
+          "score": 1.0450866222381592
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "carpet-good-294",
+          "label": "good",
+          "reason": null,
+          "score": 1.1849230527877808
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "hole",
+          "id": "carpet-hole-001",
+          "label": "defect",
+          "reason": null,
+          "score": 2.286736011505127
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "hole",
+          "id": "carpet-hole-003",
+          "label": "defect",
+          "reason": null,
+          "score": 2.749753713607788
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "hole",
+          "id": "carpet-hole-005",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1218976974487305
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "hole",
+          "id": "carpet-hole-006",
+          "label": "defect",
+          "reason": null,
+          "score": 2.2255747318267822
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "hole",
+          "id": "carpet-hole-007",
+          "label": "defect",
+          "reason": null,
+          "score": 2.4599766731262207
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "hole",
+          "id": "carpet-hole-008",
+          "label": "defect",
+          "reason": null,
+          "score": 2.322445869445801
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "hole",
+          "id": "carpet-hole-009",
+          "label": "defect",
+          "reason": null,
+          "score": 1.9967713356018066
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "hole",
+          "id": "carpet-hole-012",
+          "label": "defect",
+          "reason": null,
+          "score": 1.6537655591964722
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "hole",
+          "id": "carpet-hole-013",
+          "label": "defect",
+          "reason": null,
+          "score": 2.978670835494995
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "hole",
+          "id": "carpet-hole-015",
+          "label": "defect",
+          "reason": null,
+          "score": 2.129047393798828
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "hole",
+          "id": "carpet-hole-016",
+          "label": "defect",
+          "reason": null,
+          "score": 1.7681572437286377
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "hole",
+          "id": "carpet-hole-017",
+          "label": "defect",
+          "reason": null,
+          "score": 1.3906209468841553
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "metal_contamination",
+          "id": "carpet-metal_contamination-002",
+          "label": "defect",
+          "reason": null,
+          "score": 1.079530954360962
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "metal_contamination",
+          "id": "carpet-metal_contamination-004",
+          "label": "defect",
+          "reason": null,
+          "score": 1.7977274656295776
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "metal_contamination",
+          "id": "carpet-metal_contamination-006",
+          "label": "defect",
+          "reason": null,
+          "score": 1.2310540676116943
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "metal_contamination",
+          "id": "carpet-metal_contamination-007",
+          "label": "defect",
+          "reason": null,
+          "score": 2.0020995140075684
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "metal_contamination",
+          "id": "carpet-metal_contamination-008",
+          "label": "defect",
+          "reason": null,
+          "score": 2.4884181022644043
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "metal_contamination",
+          "id": "carpet-metal_contamination-009",
+          "label": "defect",
+          "reason": null,
+          "score": 1.6231415271759033
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "metal_contamination",
+          "id": "carpet-metal_contamination-010",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1755130290985107
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "metal_contamination",
+          "id": "carpet-metal_contamination-011",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1385550498962402
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "metal_contamination",
+          "id": "carpet-metal_contamination-012",
+          "label": "defect",
+          "reason": null,
+          "score": 2.040882110595703
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "metal_contamination",
+          "id": "carpet-metal_contamination-013",
+          "label": "defect",
+          "reason": null,
+          "score": 2.073371648788452
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "metal_contamination",
+          "id": "carpet-metal_contamination-015",
+          "label": "defect",
+          "reason": null,
+          "score": 2.4077277183532715
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "metal_contamination",
+          "id": "carpet-metal_contamination-017",
+          "label": "defect",
+          "reason": null,
+          "score": 1.5932613611221313
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread",
+          "id": "carpet-thread-002",
+          "label": "defect",
+          "reason": null,
+          "score": 2.280972719192505
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "thread",
+          "id": "carpet-thread-003",
+          "label": "defect",
+          "reason": null,
+          "score": 1.2888824939727783
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread",
+          "id": "carpet-thread-005",
+          "label": "defect",
+          "reason": null,
+          "score": 2.6260199546813965
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread",
+          "id": "carpet-thread-006",
+          "label": "defect",
+          "reason": null,
+          "score": 1.9908288717269897
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread",
+          "id": "carpet-thread-008",
+          "label": "defect",
+          "reason": null,
+          "score": 1.7221697568893433
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread",
+          "id": "carpet-thread-009",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1497786045074463
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread",
+          "id": "carpet-thread-010",
+          "label": "defect",
+          "reason": null,
+          "score": 2.664637327194214
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread",
+          "id": "carpet-thread-011",
+          "label": "defect",
+          "reason": null,
+          "score": 1.877585768699646
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "thread",
+          "id": "carpet-thread-012",
+          "label": "defect",
+          "reason": null,
+          "score": 1.2532135248184204
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread",
+          "id": "carpet-thread-013",
+          "label": "defect",
+          "reason": null,
+          "score": 2.658257007598877
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread",
+          "id": "carpet-thread-016",
+          "label": "defect",
+          "reason": null,
+          "score": 1.9338750839233398
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread",
+          "id": "carpet-thread-017",
+          "label": "defect",
+          "reason": null,
+          "score": 1.509662389755249
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "thread",
+          "id": "carpet-thread-018",
+          "label": "defect",
+          "reason": null,
+          "score": 1.8604137897491455
+        }
+      ],
+      "latency": {
+        "images": 82,
+        "inputSize": 256,
+        "p50Ms": 96.69565000012881,
+        "p95Ms": 109.67695500021365
+      },
+      "operatingPoint": {
+        "defective": 62,
+        "falseAcceptRate": 0.06451612903225806,
+        "falseAccepts": 4,
+        "falseRejectRate": 0.05,
+        "falseRejects": 1,
+        "good": 20,
+        "reviewRate": 0.0,
+        "reviewRequired": 0,
+        "total": 82,
+        "unscored": 0
+      },
+      "pixelAuroc": 0.9887718748521024,
+      "policy": {
+        "high": 1.3131436109542847,
+        "low": 1.3131436109542847,
         "source": "validation split",
         "version": 1
       },

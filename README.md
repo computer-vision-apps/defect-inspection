@@ -88,16 +88,22 @@ good photos called defect candidates, and *needs review* counts all photos in th
 <!-- results:start -->
 | Part | Model | Image AUROC | Pixel AUROC | Missed defects | Good flagged | Needs review | Median time |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| bottle (MVTec AD) | PaDiM | 0.995 | 0.982 | 0/44 | 2/14 | 0/58 | 29 ms |
-| bottle (MVTec AD) | Reference difference | 0.500 | 0.546 | 1/44 | 0/14 | 56/58 | 72 ms |
-| capsules (VisA) | PaDiM | 0.616 | 0.924 | 1/71 | 1/42 | 108/113 | 30 ms |
-| capsules (VisA) | Reference difference | 0.750 | 0.642 | 0/71 | 0/42 | 113/113 | 79 ms |
-| carpet (MVTec AD) | PaDiM | 0.965 | 0.988 | 2/62 | 1/20 | 15/82 | 23 ms |
-| metal_nut (MVTec AD) | PaDiM | 0.978 | 0.973 | 0/64 | 1/15 | 11/79 | 28 ms |
-| pcb1 (VisA) | PaDiM | 0.867 | 0.989 | 7/71 | 10/70 | 31/141 | 28 ms |
-| pcb1 (VisA) | Reference difference | 0.844 | 0.826 | 1/71 | 13/70 | 45/141 | 42 ms |
-| screw (MVTec AD) | PaDiM | 0.739 | 0.976 | 1/83 | 13/29 | 32/112 | 28 ms |
-| screw (MVTec AD) | Reference difference | 0.621 | 0.706 | 3/83 | 9/29 | 62/112 | 46 ms |
+| bottle (MVTec AD) | PaDiM | 0.995 | 0.982 | 0/44 | 2/14 | 0/58 | 22 ms |
+| bottle (MVTec AD) | PatchCore | 1.000 | 0.982 | 0/44 | 0/14 | 0/58 | 94 ms |
+| bottle (MVTec AD) | Reference difference | 0.500 | 0.546 | 1/44 | 0/14 | 56/58 | 59 ms |
+| capsules (VisA) | PaDiM | 0.616 | 0.924 | 1/71 | 1/42 | 108/113 | 28 ms |
+| capsules (VisA) | PatchCore | 0.735 | 0.966 | 3/71 | 4/42 | 67/113 | 105 ms |
+| capsules (VisA) | Reference difference | 0.750 | 0.642 | 0/71 | 0/42 | 113/113 | 73 ms |
+| carpet (MVTec AD) | PaDiM | 0.965 | 0.988 | 2/62 | 1/20 | 15/82 | 20 ms |
+| carpet (MVTec AD) | PatchCore | 0.976 | 0.989 | 4/62 | 1/20 | 0/82 | 97 ms |
+| metal_nut (MVTec AD) | PaDiM | 0.978 | 0.973 | 0/64 | 1/15 | 11/79 | 21 ms |
+| metal_nut (MVTec AD) | PatchCore | 1.000 | 0.984 | 0/64 | 1/15 | 2/79 | 95 ms |
+| pcb1 (VisA) | PaDiM | 0.867 | 0.989 | 7/71 | 10/70 | 31/141 | 27 ms |
+| pcb1 (VisA) | PatchCore | 0.916 | 0.996 | 2/71 | 6/70 | 32/141 | 106 ms |
+| pcb1 (VisA) | Reference difference | 0.844 | 0.826 | 1/71 | 13/70 | 45/141 | 40 ms |
+| screw (MVTec AD) | PaDiM | 0.739 | 0.976 | 1/83 | 13/29 | 32/112 | 21 ms |
+| screw (MVTec AD) | PatchCore | 0.961 | 0.991 | 1/83 | 5/29 | 10/112 | 95 ms |
+| screw (MVTec AD) | Reference difference | 0.621 | 0.706 | 3/83 | 9/29 | 62/112 | 39 ms |
 <!-- results:end -->
 
 AUROC is the chance that a random defective photo scores higher than a random good one (0.5 is chance, 1.0 is
@@ -111,9 +117,10 @@ perfect). Full per-part reports, with recall for each defect type, are in [`evid
 - The datasets are tidy: fixed cameras, steady light, centred parts. These results do not predict a factory floor.
 - Test sets are small (14 to 83 photos per class), so one photo moves a rate by 1 to 7 points.
 - Thresholds were tuned on 6 to 30 good validation photos. Some are extreme: `bottle` has no review band, while
-  `capsules` sends 108 of 113 photos to review.
-- PaDiM is weak on `capsules` and `screw`. The reference model needs a part that sits the same way every time, and
-  cannot align `metal_nut`, `carpet` or most `capsules` photos at all.
+  `capsules` sends 108 of 113 photos to review with PaDiM and 67 with PatchCore.
+- PaDiM is weak on `screw` (image AUROC 0.739) and `capsules` (0.616). PatchCore does much better on `screw` (0.961) but
+  takes about four times as long per photo, and is still only 0.735 on `capsules`. The reference model needs a part that
+  sits the same way every time, and cannot align `metal_nut`, `carpet` or most `capsules` photos at all.
 - Speed was measured on one laptop. Nothing was measured on a server or a GPU, and there are no field measurements.
 - It is a decision aid, not a certified inspection system.
 - Not done: a public demo is not deployed (the container was built and run locally, but not behind HTTPS), a
