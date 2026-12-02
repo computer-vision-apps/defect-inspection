@@ -8,8 +8,9 @@ from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-from .fixtures import DEMO_IDS, HEIGHT, RIGHTS, WIDTH, png, read_photo
+from .common import png
 from .store import Denied
+from .synthetic.tray import DEMO_IDS, HEIGHT, RIGHTS, WIDTH, read_photo
 
 router = APIRouter(prefix="/api/v1")
 COOKIE = "cv06_owner"
@@ -182,4 +183,5 @@ def evaluation(version: ModelVersion, request: Request, _owner: Owner):
     return {"version": version, "evaluatedAt": report["evaluatedAt"], "environment": report["environment"],
             "datasetSha256": report["datasetSha256"], "testBatches": report["testBatches"],
             "results": report["models"][version], "calibration": state.calibration["models"][version]["tradeoffs"],
-            "trainBatches": state.calibration["trainBatches"], "validationBatches": state.calibration["validationBatches"]}
+            "trainBatches": state.calibration["trainBatches"],
+            "validationBatches": state.calibration["validationBatches"]}

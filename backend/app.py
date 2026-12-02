@@ -4,6 +4,7 @@ import logging
 import os
 import re
 import sqlite3
+import sys
 from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
 
@@ -14,10 +15,11 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .inspection.boundary import LocalBoundary
-from .inspection.fixtures import ROOT, load_dataset
-from .inspection.models import EVIDENCE, load_models
+from .inspection.common import ROOT
 from .inspection.routes import router
 from .inspection.store import Denied, Store
+from .inspection.synthetic.models import EVIDENCE, load_models
+from .inspection.synthetic.tray import load_dataset
 from .inspection.worker import Worker, inspect
 
 LOG = logging.getLogger(__name__)
@@ -39,8 +41,8 @@ def worker_lock(database: Path):
     path = database.with_suffix(".lock")
     with path.open("a+b") as handle:
         handle.seek(0)
-        if os.name == "nt":
-            import msvcrt
+        if sys.platform == "win32":
+            import msvcrt  # noqa: PLC0415 - platform-specific module
             msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
             try:
                 yield
@@ -48,7 +50,7 @@ def worker_lock(database: Path):
                 handle.seek(0)
                 msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
         else:
-            import fcntl
+            import fcntl  # noqa: PLC0415 - platform-specific module
             fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
             yield
 
@@ -94,7 +96,12 @@ def create_app(database: Path | None = None, process=inspect) -> FastAPI:
                   docs_url=None, redoc_url=None, lifespan=lifespan)
     app.add_middleware(LocalBoundary)
     app.include_router(router)
+    install_error_handlers(app)
+    install_pages(app)
+    return app
 
+
+def install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(Denied)
     def denied(_request: Request, exc: Denied):
         headers = {"Retry-After": "1"} if exc.code == "queue_full" else None
@@ -110,6 +117,8 @@ def create_app(database: Path | None = None, process=inspect) -> FastAPI:
         LOG.error("Inspection database operation failed")
         return JSONResponse({"code": "storage_unavailable"}, status_code=503)
 
+
+def install_pages(app: FastAPI) -> None:
     @app.get("/health/live")
     def liveness() -> dict[str, str]:
         return {"project": "CV-06", "status": "ok"}
@@ -132,7 +141,6 @@ def create_app(database: Path | None = None, process=inspect) -> FastAPI:
 
     if (DIST / "assets").is_dir():
         app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="workspace-assets")
-    return app
 
 
 app = create_app()

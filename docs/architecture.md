@@ -32,8 +32,8 @@ flowchart LR
 
 | Owner | Responsibility |
 | --- | --- |
-| [fixtures](../backend/inspection/fixtures.py) | Dataset, rights, manifest, hashes and bounded decode |
-| [vision](../backend/inspection/vision.py), [models](../backend/inspection/models.py), [metrics](../backend/inspection/metrics.py) | Affine alignment, residuals, adapters, thresholds and outcome math |
+| [tray fixtures](../backend/inspection/synthetic/tray.py) | Dataset, rights, manifest, hashes and bounded decode |
+| [vision](../backend/inspection/vision.py), [models](../backend/inspection/synthetic/models.py), [metrics](../backend/inspection/metrics.py) | Affine alignment, residuals, adapters, thresholds and outcome math |
 | [store](../backend/inspection/store.py), [schema](../backend/inspection/schema.sql), [worker](../backend/inspection/worker.py) | Durable jobs, findings and append-only reviewer history |
 | [app](../backend/app.py), [routes](../backend/inspection/routes.py), [boundary](../backend/inspection/boundary.py) | Loopback HTTP, owner session, admission and lifecycle |
 | [experiment](../tools/experiment.py) | Offline generation, fit, validation and evaluation |
@@ -150,7 +150,7 @@ Teach-backs, owner acceptance, narrated walkthrough, manual screen reader, touch
 ### Local evidence · November 28, 2026
 
 - `GET /health/live`, `GET /health/ready` and the workspace root returned 200 on port 8060. A real two-view API batch completed and labeled the patterned view review required and the missing insert defect candidate. The worker observed 23.52 ms and 15.68 ms including evidence encoding in that two-view run.
-- `python -m unittest discover -s tests -v` passed 12 tests. Forced cancellation after one write, duplicate retries, stale attempt rejection, resume without duplicate findings, review conflict and restart recovery were checked on isolated SQLite.
+- `python -m pytest` passed 12 tests. Forced cancellation after one write, duplicate retries, stale attempt rejection, resume without duplicate findings, review conflict and restart recovery were checked on isolated SQLite.
 - `npm.cmd run build` and `npm.cmd run test:e2e` passed. The five Playwright cases ran on Edge 158.0.4370.45. They covered the batch, versioned review across reload, annotation, evaluation, 320-pixel reflow, keyboard skip navigation, axe scans and HTTP owner/limit checks. The primary browser journey reported no console errors or requests to external origins. The [captured workspace](evidence/workspace.png) shows the missing insert and the saved reviewer state.
 - `npm.cmd ci --offline` completed from the lock. `npm.cmd audit` returned zero advisories for the npm tree. `python -m pip check` passed. A focused source secret scan reported zero matches and detected its synthetic positive control. The repo has no Git history. Full Python/native advisory coverage, coverage percentages, automated Mermaid parsing and hosted CI were outside this check.
 - The reproduction command matched the frozen numerical artifact byte for byte and reproduced all held-out decision counts. Timings varied across runs. Measurements above are from the report bundled in the workspace.

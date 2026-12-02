@@ -342,11 +342,13 @@
   "schemaVersion": 1,
   "seed": 6081,
   "sourceSha256": {
-    "backend/inspection/fixtures.py": "ef4f3b5b6adb2d3b8ca7eb1b88140dee7104d304b17b34e44fed5ce085687633",
+    "backend/inspection/common.py": "e914b0774ca101ec8c8a8e290b4953705a7732000e961ce659d0ec349200ffab",
     "backend/inspection/metrics.py": "63f4d0215292f4444b342a0c8b3e282055533ce487327dfe2765a2d8470f3fbd",
-    "backend/inspection/models.py": "7254e74e56bc22e906fbdb3af02b42310d19d866d1b50ef15d619d12c142bc6e",
-    "backend/inspection/vision.py": "0de0d61bf9a20cb4fdd688c86626a3e0325b87afba9cccbcc0034d864e9f6f58",
-    "tools/experiment.py": "8efbf7cc36d87310eade654c098dc9b0f54fef2af4a0b0cea3acaada1350a3da",
+    "backend/inspection/synthetic/models.py": "2a5c5aee1b0c91d1368a8ef58c57b7bb0ac24033940e353c9df70177e349a954",
+    "backend/inspection/synthetic/pipeline.py": "f0d2700169a14f5b717851a4da7c4602fe2a25553635efb357e6002789deeb3f",
+    "backend/inspection/synthetic/tray.py": "e9087ac149a4d685f6a6df9e11c05fdd408ebb916b5712321535f926b4c3b008",
+    "backend/inspection/vision.py": "e2ad58f89d61e395aac51e05e5fb4b515386e8a2050e462b4f14de757da895b1",
+    "tools/experiment.py": "b4e18e978f94c102ef215b34d017b4779c0bc8c37ea7dc55f658b17d03c73adb",
     "tools/resources.py": "51274f8439922b42a5694580a42a31bb3d28d0e4312f4d7ae9dbd1f643d7b81a"
   },
   "trainBatches": [

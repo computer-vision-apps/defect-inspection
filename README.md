@@ -42,16 +42,16 @@ $py = '.\.venv\Scripts\python.exe'
 & $py -m tools.audit_dataset
 & $py -m tools.experiment baseline
 & $py -m tools.experiment train --model .local/reproduced-model.json
-(Get-FileHash evidence/model-v1.json).Hash -eq (Get-FileHash .local/reproduced-model.json).Hash
+(Get-FileHash evidence/synthetic/model-v1.json).Hash -eq (Get-FileHash .local/reproduced-model.json).Hash
 $cpu = (Get-CimInstance Win32_Processor | Select-Object -First 1 -ExpandProperty Name).Trim()
 & $py -m tools.experiment evaluate --model .local/reproduced-model.json --report .local/reproduced-evaluation.json --cpu $cpu
 & $py -m pip check
-& $py -m unittest discover -s tests -v
+& $py -m pytest
 npm.cmd run build
 npm.cmd run test:e2e
 ```
 
-The browser suite uses installed Microsoft Edge and starts its own server on port 18060 with an isolated SQLite database. The [model](evidence/model-v1.json) and [evaluation](evidence/evaluation-v1.json) included in the repository power the local app.
+The browser suite uses installed Microsoft Edge and starts its own server on port 18060 with an isolated SQLite database. The [model](evidence/synthetic/model-v1.json) and [evaluation](evidence/synthetic/evaluation-v1.json) included in the repository power the local app.
 
 ## Results and limits
 

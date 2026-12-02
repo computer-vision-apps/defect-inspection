@@ -11,11 +11,13 @@ import cv2 as cv
 import numpy as np
 
 from backend.app import worker_lock
-from backend.inspection.fixtures import DATA, DEMO_IDS, ROOT, digest, load_dataset, read_photo
+from backend.inspection.common import ROOT, digest
 from backend.inspection.metrics import localization, objects, tally
-from backend.inspection.models import EVIDENCE, load_models
-from backend.inspection.store import Denied, MAX_ACTIVE, Store
-from backend.inspection.vision import DEFECT, PASS, REVIEW, ReferenceDifference, classify, observe, predict
+from backend.inspection.store import MAX_ACTIVE, Denied, Store
+from backend.inspection.synthetic.models import EVIDENCE, load_models
+from backend.inspection.synthetic.pipeline import ReferenceDifference, observe, predict
+from backend.inspection.synthetic.tray import DEMO_IDS, load_dataset, read_photo
+from backend.inspection.vision import DEFECT, PASS, REVIEW, classify
 from backend.inspection.worker import Worker, inspect
 
 
@@ -45,7 +47,7 @@ class VisionTests(unittest.TestCase):
         self.assertEqual([f["topRegion"] for f in cases], ["SW", "SE"])
         self.assertAlmostEqual(cases[0]["score"], .2112941, places=5)
         self.assertAlmostEqual(cases[1]["score"], .7411765, places=5)
-        rows = [{**out, "label": self.assets[key]["label"]} for key, out in zip(DEMO_IDS, cases)]
+        rows = [{**out, "label": self.assets[key]["label"]} for key, out in zip(DEMO_IDS, cases, strict=True)]
         self.assertEqual((tally(rows)["falseAccepts"], tally(rows)["falseRejects"]), (0, 1))
 
     def test_frozen_models_and_alignment_failure(self):
@@ -118,8 +120,8 @@ class StateTests(unittest.TestCase):
         self.store = Store(Path(self.temp.name) / "test.sqlite3")
         self.store.setup()
 
-    def submit(self, key="request-key-random-1", assets=list(DEMO_IDS), owner="one"):
-        return self.store.submit(owner, key, assets, (self.model.version, self.model.artifact_hash))
+    def submit(self, key="request-key-random-1", assets=DEMO_IDS, owner="one"):
+        return self.store.submit(owner, key, list(assets), (self.model.version, self.model.artifact_hash))
 
     def assert_code(self, code, operation, *args):
         with self.assertRaises(Denied) as failure:
@@ -224,10 +226,8 @@ class StateTests(unittest.TestCase):
         self.assertEqual(self.store.annotations("one", DEMO_IDS[0])[0]["box"], entry["box"])
 
     def test_second_worker_cannot_acquire_same_store(self):
-        with worker_lock(self.store.path):
-            with self.assertRaises(OSError):
-                with worker_lock(self.store.path):
-                    self.fail("Second worker unexpectedly acquired lock")
+        with worker_lock(self.store.path), self.assertRaises(OSError), worker_lock(self.store.path):
+            self.fail("Second worker unexpectedly acquired lock")
 
 
 if __name__ == "__main__":

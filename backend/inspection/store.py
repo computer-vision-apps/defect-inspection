@@ -2,7 +2,7 @@
 import json
 import sqlite3
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
@@ -12,7 +12,7 @@ MAX_ATTEMPTS = 5
 
 
 def now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+    return datetime.now(UTC).isoformat(timespec="milliseconds")
 
 
 class Denied(Exception):
@@ -54,8 +54,8 @@ class Store:
             elif version != 1:
                 raise ValueError("Unsupported database schema")
         with self.connection(write=True) as db:
-            db.execute("UPDATE jobs SET status='failed', error='worker_interrupted', updated_at=? WHERE status='running'",
-                       (now(),))
+            db.execute("UPDATE jobs SET status='failed', error='worker_interrupted', updated_at=? "
+                       "WHERE status='running'", (now(),))
 
     @staticmethod
     def owned(db: sqlite3.Connection, owner: str, job_id: str) -> sqlite3.Row:

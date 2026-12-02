@@ -1,0 +1,45 @@
+[project]
+name = "defect-inspection"
+version = "0.2.0"
+description = "Anomaly detection for manufactured parts: upload a photo, get a heat map and a review decision."
+requires-python = ">=3.13"
+license = "MIT"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "exercises"]
+addopts = "-m 'not exercise' -p no:cacheprovider"
+markers = [
+  "exercise: learner exercises that ship as stubs without solutions; excluded from the default run",
+  "realdata: needs the downloaded datasets and fitted artifacts; skipped when they are absent",
+]
+
+[tool.coverage.run]
+source = ["backend", "tools"]
+branch = true
+omit = ["tools/resources.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = ["dist", "node_modules", ".local"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C90", "PL"]
+ignore = ["PLR2004", "PLR0913", "B008"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.mypy]
+python_version = "3.13"
+files = ["backend", "tools"]
+check_untyped_defs = true
+warn_unused_ignores = true
+no_implicit_optional = true
+ignore_missing_imports = true
+explicit_package_bases = true
+mypy_path = "."

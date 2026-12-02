@@ -4,10 +4,11 @@ from collections.abc import Callable
 from threading import Event, Thread
 from time import monotonic, perf_counter
 
-from .fixtures import Asset, png, read_photo
-from .models import Model
+from .common import png
 from .store import Store
-from .vision import heatmap, observe, predict
+from .synthetic.models import Model
+from .synthetic.pipeline import heatmap, observe, predict
+from .synthetic.tray import Asset, read_photo
 
 log = logging.getLogger(__name__)
 

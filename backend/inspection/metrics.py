@@ -53,7 +53,7 @@ def apply_thresholds(rows: list[dict], low: float, high: float) -> list[dict]:
 
 def threshold_options(rows: list[dict]) -> tuple[dict, list[dict]]:
     scores = sorted({0., 1., *(row["score"] for row in rows if row["score"] is not None)})
-    edges = sorted({0., 1., *((a+b)/2 for a, b in zip(scores, scores[1:]))})
+    edges = sorted({0., 1., *((a+b)/2 for a, b in zip(scores, scores[1:], strict=False))})
     # Two independent boundaries, priced per view on validation only.
     results = []
     for low in edges:
