@@ -20,6 +20,9 @@ export function message(code: string): string {
 const units = new Intl.NumberFormat('en', {maximumFractionDigits: 3});
 const percents = new Intl.NumberFormat('en', {style: 'percent', maximumFractionDigits: 1});
 export const number = (value: number | null) => value === null ? t('absent') : units.format(value);
+const scores = new Intl.NumberFormat('en', {maximumSignificantDigits: 4});
+/** Anomaly scores keep four significant digits, so a 0.0123 and a 13.75 both stay readable. */
+export const score = (value: number) => scores.format(value);
 export const percent = (value: number | null) => value === null ? t('absent') : percents.format(value);
 export const date = (value: string) => {
   const parsed = new Date(value);

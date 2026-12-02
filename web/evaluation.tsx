@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react';
 import {api, CANDIDATES, LABELS, MODELS, MODEL_LABEL, photo, type Evaluation, type Metrics, type Model, type Policy} from './api';
 import {date, number, percent, t} from './copy';
 import {ModelSelect, PageTitle} from './inspection';
+import {ScrollRegion} from './scroll';
 
 type Series = {id: string; label: string; stats: Metrics};
 const POLICIES = {'selected': 'selectedPolicy', review_light: 'review_light',
@@ -11,7 +12,9 @@ function count(value: number, total: number) {
   return t('countOf', {value, total});
 }
 
-export function EvaluationScreen({reconnect, onExample}: {reconnect: number; onExample: (id: string) => void}) {
+export function EvaluationScreen({reconnect, onExample, embedded = false}: {
+  reconnect: number; onExample: (id: string) => void; embedded?: boolean;
+}) {
   const [version, setVersion] = useState<Model>('reference-v1');
   const [runs, setRuns] = useState<Evaluation[]>([]);
   const [policy, setPolicy] = useState<Policy['policy']>('selected');
@@ -31,7 +34,9 @@ export function EvaluationScreen({reconnect, onExample}: {reconnect: number; onE
   const run = runs.find(item => item.version === version);
   const selected = run?.calibration.find(item => item.policy === policy);
   return <>
-    <PageTitle title={t('evaluationTitle')} intro={t('evaluationIntro')}/>
+    {embedded ? <div className="page-title"><div><h2 className="synthetic-heading">{t('syntheticSection')}</h2>
+      <p>{t('syntheticNote')}</p></div><span className="data-badge">{t('synthetic')}</span></div> :
+      <PageTitle title={t('evaluationTitle')} intro={t('evaluationIntro')}/>}
     {failed && <p className="notice error" role="alert">{failed} <button className="button"
       onClick={() => {setFailed(''); setRefresh(value => value + 1);}}>{t('reconnect')}</button></p>}
     {!run && !failed && <p role="status">{t('loadingResults')}</p>}
@@ -98,24 +103,24 @@ function RateTile({label, value, total, rate}: {label: string; value: number; to
 
 function SummaryTable({title, rows}: {title: string; rows: Series[]}) {
   return <section className="panel spaced">
-    <h2>{title}</h2><div className="table-wrap"><table>
+    <h2>{title}</h2><ScrollRegion label={title}><table>
       <thead><tr><th scope="col">{t('batch')}</th><th scope="col">{t('falseAccept')}</th>
         <th scope="col">{t('falseReject')}</th><th scope="col">{t('reviewLoad')}</th><th scope="col">{t('unusable')}</th></tr></thead>
       <tbody>{rows.map(({id, label, stats}) => <tr key={id}><th scope="row">{label}</th>
         <td>{count(stats.falseAccepts, stats.defective)}</td><td>{count(stats.falseRejects, stats.acceptable)}</td>
         <td>{count(stats.reviewRequired, stats.total)}</td><td>{stats.unusableViews}</td></tr>)}</tbody>
-    </table></div>
+    </table></ScrollRegion>
   </section>;
 }
 
 function Confusion({stats}: {stats: Metrics}) {
   return <section className="panel">
-    <h2>{t('confusion')}</h2><div className="table-wrap"><table>
+    <h2>{t('confusion')}</h2><ScrollRegion label={t('confusion')}><table>
       <thead><tr><th scope="col">{t('actual')}</th>{CANDIDATES.map(state => <th scope="col" key={state}>{t(state)}</th>)}</tr></thead>
       <tbody>{LABELS.map(label => <tr key={label}><th scope="row">{t(label)}</th>
         {CANDIDATES.map(state => <td key={state}>{stats.matrix[label][state]}</td>)}
       </tr>)}</tbody>
-    </table></div>
+    </table></ScrollRegion>
     <p className="muted">{t('notes')}</p>
   </section>;
 }

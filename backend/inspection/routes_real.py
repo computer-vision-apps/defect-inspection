@@ -3,6 +3,7 @@ import json
 import math
 import re
 from typing import Annotated, Any
+from urllib.parse import unquote
 
 from fastapi import APIRouter, Request, Response
 from fastapi.concurrency import run_in_threadpool
@@ -81,6 +82,13 @@ def model_summary(request: Request, record: CategoryRecord, entry: ModelEntry) -
             "defaultPolicy": built_in(request, record, entry.version)}
 
 
+@router.get("/config")
+def config(request: Request):
+    settings = request.app.state.settings
+    return {"mode": settings.mode, "maxUploadBytes": settings.max_upload_bytes,
+            "itemsPerJob": settings.items_per_job, "ttlMinutes": settings.ttl_minutes}
+
+
 @router.get("/categories")
 def categories(request: Request, _owner: Owner):
     state = request.app.state
@@ -156,7 +164,9 @@ def evaluation(category: Name, request: Request, _owner: Owner):
 
 
 def clean_name(raw: str | None) -> str:
-    name = FILE_NAME.sub("_", (raw or "photo").replace("\\", "/").rsplit("/", 1)[-1]).strip(" .")[:80]
+    """A display name for an upload: URL-decoded, without any folder part or unusual characters."""
+    decoded = unquote(raw or "photo", errors="replace")
+    name = FILE_NAME.sub("_", decoded.replace("\\", "/").rsplit("/", 1)[-1]).strip(" .")[:80]
     return name or "photo"
 
 

@@ -50,18 +50,26 @@ def _list(env: Mapping[str, str], name: str) -> tuple[str, ...]:
     return tuple(part.strip().lower() for part in env.get(name, "").split(",") if part.strip())
 
 
+def _path(env: Mapping[str, str], name: str, default: Path) -> Path:
+    raw = env.get(name)
+    return Path(raw).expanduser().resolve() if raw else default
+
+
 def load_settings(env: Mapping[str, str]) -> Settings:
     mode = env.get("DEFECT_MODE", LOCAL)
     if mode not in (LOCAL, DEMO):
         raise ValueError("DEFECT_MODE must be 'local' or 'demo'")
     base = Settings(mode=mode)
+    artifacts = _path(env, "DEFECT_ARTIFACTS_DIR", base.artifacts_dir)
+    data = _path(env, "DEFECT_DATA_ROOT", base.data_root)
     if mode == LOCAL:
-        return Settings(mode=LOCAL, onnx_threads=_int(env, "DEFECT_ONNX_THREADS", 0, 0, 64) or 0)
+        return Settings(mode=LOCAL, artifacts_dir=artifacts, data_root=data,
+                        onnx_threads=_int(env, "DEFECT_ONNX_THREADS", 0, 0, 64) or 0)
     hosts = _list(env, "DEFECT_ALLOWED_HOSTS")
     if not hosts:
         raise ValueError("DEFECT_ALLOWED_HOSTS is required in demo mode (comma-separated host names)")
     return Settings(
-        mode=DEMO, artifacts_dir=base.artifacts_dir, data_root=base.data_root, allowed_hosts=hosts,
+        mode=DEMO, artifacts_dir=artifacts, data_root=data, allowed_hosts=hosts,
         trusted_proxies=_list(env, "DEFECT_TRUSTED_PROXIES"),
         max_upload_bytes=_int(env, "DEFECT_MAX_UPLOAD_BYTES", 6 * 1024 * 1024, 64 * 1024, 12 * 1024 * 1024) or 0,
         items_per_job=_int(env, "DEFECT_ITEMS_PER_JOB", 6, 1, 24) or 0,

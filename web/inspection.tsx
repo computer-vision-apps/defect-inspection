@@ -2,6 +2,7 @@ import {useState, type FormEvent} from 'react';
 import {active, evidence, MODELS, MODEL_LABEL, photo, type Disposition, type Finding, type Job,
   type JobSummary, type Model} from './api';
 import {date, number, percent, t, message} from './copy';
+import {ScrollRegion} from './scroll';
 
 export function ModelSelect({value, onChange, label = 'model'}: {
   value: Model; onChange: (value: Model) => void; label?: 'model' | 'byModel';
@@ -22,11 +23,12 @@ export function CandidateBadge({finding}: {finding?: Finding}) {
     <span className="muted">{t('unfinished')}</span>;
 }
 
-export function PageTitle({title, intro}: {title: string; intro: string}) {
-  return <div className="page-title"><div><h1>{title}</h1><p>{intro}</p></div><span className="data-badge">{t('synthetic')}</span></div>;
+export function PageTitle({title, intro, badge = 'synthetic'}: {title: string; intro: string;
+  badge?: 'synthetic' | 'realBadge'}) {
+  return <div className="page-title"><div><h1>{title}</h1><p>{intro}</p></div><span className="data-badge">{t(badge)}</span></div>;
 }
 
-type ReviewAction = (asset: string, expected: number, disposition: Disposition, reason: string) => Promise<void>;
+export type ReviewAction = (asset: string, expected: number, disposition: Disposition, reason: string) => Promise<void>;
 type Props = {
   job?: Job; jobs: JobSummary[]; selected: string[]; model: Model; busy: boolean;
   onModel: (model: Model) => void; onEdit: () => void; onRun: () => void; onOpen: (id: string) => void;
@@ -81,7 +83,7 @@ export function Inspection(props: Props) {
           setChoice(undefined); onOpen(event.target.value);
         }}>
           {jobs.map(item => <option key={item.id} value={item.id}>
-            {[date(item.createdAt), t(item.status), t(MODEL_LABEL[item.model]), item.id.slice(0, 6)].join(t('connector'))}
+            {[date(item.createdAt), t(item.status), t(MODEL_LABEL[item.model as Model] ?? 'reference'), item.id.slice(0, 6)].join(t('connector'))}
           </option>)}
         </select></label>}
     </section>
@@ -115,7 +117,7 @@ function EvidenceImages({job, finding}: {job: Job; finding: Finding}) {
       <p className="muted">{t('overlayKey')}</p>
     </>}
     {finding.regions.length > 0 && <details><summary>{t('components')}</summary>
-      <div className="table-wrap">
+      <ScrollRegion label={t('components')}>
         <table><thead><tr>{(['region','roi','component','value','changed'] as const).map(key => <th key={key}>{t(key)}</th>)}</tr></thead>
           <tbody>{finding.regions.map(region => <tr key={region.name}>
             <th scope="row">{region.name}{region.name === finding.topRegion && <span className="top-region">{t('top')}</span>}</th>
@@ -123,19 +125,19 @@ function EvidenceImages({job, finding}: {job: Job; finding: Finding}) {
             <td>{number(region.score)}</td><td>{percent(region.changedFraction)}</td>
           </tr>)}</tbody>
         </table>
-      </div>
+      </ScrollRegion>
     </details>}
   </section>;
 }
 
-function EvidenceSummary({finding, version}: {finding: Finding; version: Model}) {
+function EvidenceSummary({finding, version}: {finding: Finding; version: string}) {
   const top = finding.regions.find(region => region.name === finding.topRegion);
   return <aside className="panel evidence-summary" aria-label={t('modelEvidence')}>
     <h2>{t('modelEvidence')}</h2><CandidateBadge finding={finding}/>
     <dl><div><dt>{t('resultScore')}</dt><dd className="big-score">{number(finding.score)}</dd></div>
       <div><dt>{t('passKey')}</dt><dd>{number(finding.low)}</dd></div>
       <div><dt>{t('defectKey')}</dt><dd>{number(finding.high)}</dd></div>
-      <div><dt>{t('pixelGate')}</dt><dd>{t('pixelGateValue', {gate: finding.pixelGate})}</dd></div>
+      <div><dt>{t('pixelGate')}</dt><dd>{t('pixelGateValue', {gate: finding.pixelGate ?? 0})}</dd></div>
       <div><dt>{t('region')}</dt><dd>{top?.name ?? t('absent')}</dd></div>
       {top && <div><dt>{t('component')}</dt><dd><BoxText box={top.box}/></dd></div>}
     </dl>
@@ -148,7 +150,7 @@ function Findings({job, selected, onSelect}: {job: Job; selected?: string; onSel
   return <section className="panel">
     <div className="section-heading"><h2>{t('batchFindings')}</h2><span className="muted">{t('progress',
       {done: job.findings.length, total: job.assets.length})}</span></div>
-    <div className="table-wrap"><table>
+    <ScrollRegion label={t('batchFindings')}><table>
       <thead><tr><th>{t('itemView')}</th><th>{t('candidate')}</th><th>{t('disposition')}</th></tr></thead>
       <tbody>{job.assets.map(id => {
         const current = job.findings.find(item => item.assetId === id);
@@ -160,11 +162,11 @@ function Findings({job, selected, onSelect}: {job: Job; selected?: string; onSel
           <td>{latest ? t(latest.disposition) : t('pending')}</td>
         </tr>;
       })}</tbody>
-    </table></div>
+    </table></ScrollRegion>
   </section>;
 }
 
-function ReviewForm({finding, disabled, onSave}: {finding: Finding; disabled: boolean; onSave: ReviewAction}) {
+export function ReviewForm({finding, disabled, onSave}: {finding: Finding; disabled: boolean; onSave: ReviewAction}) {
   const [draft, setDraft] = useState<Disposition | ''>('');
   const [reason, setReason] = useState('');
   const [base, setBase] = useState<number>();

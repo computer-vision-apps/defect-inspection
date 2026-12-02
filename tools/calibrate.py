@@ -16,6 +16,20 @@ from tools.data.sources import DATA_ROOT
 from tools.scoring import score_samples
 
 
+def default_policy(scores: list[float | None], is_defect: list[bool]) -> dict | None:
+    """The default thresholds and what they would have done on these validation scores.
+
+    Returns None when no photo has a score (for example a reference model that cannot align any photo of a
+    symmetric part): there is nothing to choose thresholds from, and the app does not offer that model.
+    """
+    usable = [(score, defect) for score, defect in zip(scores, is_defect, strict=True) if score is not None]
+    if not usable:
+        return None
+    low, high = policy.choose([score for score, _ in usable], [defect for _, defect in usable])
+    counts = policy.count(scores, is_defect, low, high)
+    return {"low": low, "high": high, "costs": list(policy.DEFAULT_COSTS), "counts": counts.as_dict()}
+
+
 def calibrate(dataset: str, category: str, data_root: Path, artifacts: Path) -> dict:
     data = PreparedSet(data_root / "prepared" / dataset / category)
     library = Artifacts(artifacts)
@@ -29,13 +43,15 @@ def calibrate(dataset: str, category: str, data_root: Path, artifacts: Path) -> 
     for version in record.models:
         scored = score_samples(library.detector(record.id, version), data, validation)
         values = {item.sample.id: item.score for item in scored}
-        usable = [(item.score, item.sample.is_defect) for item in scored if item.score is not None]
-        low, high = policy.choose([s for s, _ in usable], [d for _, d in usable])
-        counts = policy.count([item.score for item in scored], flags, low, high)
-        models[version] = {"scores": values, "default": {"low": low, "high": high, "costs": list(policy.DEFAULT_COSTS),
-                                                           "counts": counts.as_dict()}}
-        print(f"{record.id} {version}: low {low:.4f} high {high:.4f}  FA {counts.false_accepts}/{counts.defective} "
-              f"FR {counts.false_rejects}/{counts.good} review {counts.review}/{counts.total} (validation)")
+        chosen = default_policy([item.score for item in scored], flags)
+        models[version] = {"scores": values, "default": chosen}
+        if chosen is None:
+            print(f"{record.id} {version}: no validation photo could be scored, so no policy was chosen")
+            continue
+        counts = chosen["counts"]
+        print(f"{record.id} {version}: low {chosen['low']:.4f} high {chosen['high']:.4f}  "
+              f"FA {counts['falseAccepts']}/{counts['defective']} FR {counts['falseRejects']}/{counts['good']} "
+              f"review {counts['reviewRequired']}/{counts['total']} (validation)")
     result = {"schemaVersion": 1, "category": record.id, "split": "val",
               "dataManifestSha256": data.manifest_sha256, "images": images, "models": models}
     (record.directory / "validation.json").write_bytes(json_bytes(result))

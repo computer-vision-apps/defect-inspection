@@ -2,6 +2,7 @@ import {useEffect, useState, type FormEvent} from 'react';
 import {api, LABELS, photo, type Annotation, type AnnotationLabel, type Asset, type Box, type Dataset} from './api';
 import {date, t} from './copy';
 import {BoxText, PageTitle} from './inspection';
+import {ScrollRegion} from './scroll';
 
 type Props = {
   catalog: Dataset; selected: string[]; preview?: string; offline: boolean;
@@ -48,7 +49,7 @@ export function DatasetScreen(props: Props) {
           <label className="check-label"><input type="checkbox" checked={selectedOnly}
             onChange={event => {setSelectedOnly(event.target.checked); setPage(0);}}/>{t('previewInputs')}</label>
         </div>
-        <div className="table-wrap"><table>
+        <ScrollRegion label={t('datasetTable')}><table>
           <thead><tr><th>{t('selection')}</th><th>{t('itemView')}</th><th>{t('split')}</th><th>{t('label')}</th><th>{t('condition')}</th></tr></thead>
           <tbody>{visible.map(asset => <tr key={asset.id} className={asset.id === item?.id ? 'selected-row' : ''}>
             <td><input type="checkbox" aria-label={t('include', {id: asset.id})} checked={selected.includes(asset.id)}
@@ -57,7 +58,7 @@ export function DatasetScreen(props: Props) {
               onClick={() => onPreview(asset.id)}>{asset.id}</button></th>
             <td>{t(asset.split)}</td><td>{t(asset.label)}</td><td>{t(asset.condition)}</td>
           </tr>)}</tbody>
-        </table></div>
+        </table></ScrollRegion>
         {!visible.length && <p>{t('noAssets')}</p>}
         <div className="pager">
           <button className="button" disabled={visiblePage === 0} onClick={() => setPage(visiblePage - 1)}>{t('previous')}</button>

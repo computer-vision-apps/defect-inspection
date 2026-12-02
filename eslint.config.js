@@ -13,6 +13,10 @@ export default tseslint.config(
   {
     files: ['web/**/*.{ts,tsx}'],
     languageOptions: {globals: globals.browser},
+    rules: {
+      // A named region that scrolls must be reachable with the keyboard (WCAG 2.1.1); see web/scroll.tsx.
+      'jsx-a11y/no-noninteractive-tabindex': ['error', {roles: ['region'], tags: []}],
+    },
   },
   {
     files: ['tests/**/*.ts', 'playwright.config.ts'],
