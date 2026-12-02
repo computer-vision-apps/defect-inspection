@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {api, type Category, type RealEvaluation, type RealModelResult} from './api';
-import {date, number, percent, score, t} from './copy';
+import {datasetName, date, fixed3, percent, score, t} from './copy';
 import {PageTitle} from './inspection';
 import {ScrollRegion} from './scroll';
 
@@ -23,7 +23,7 @@ function ModelRow({version, result}: {version: string; result: RealModelResult})
   const op = result.operatingPoint;
   return <tr>
     <th scope="row">{t(`family_${result.family}`)}<span className="muted"> · {version}</span></th>
-    <td>{number(result.imageAuroc)}</td><td>{number(result.pixelAuroc)}</td>
+    <td>{fixed3(result.imageAuroc)}</td><td>{fixed3(result.pixelAuroc)}</td>
     <td>{ratio(op.falseAccepts, op.defective)}</td><td>{ratio(op.falseRejects, op.good)}</td>
     <td>{ratio(op.reviewRequired, op.total)}</td>
     <td>{t('milliseconds', {value: Math.round(result.latency.p50Ms)})}</td>
@@ -48,8 +48,8 @@ function Report({category, report, onInspect}: {
   const entries = Object.entries(report.models);
   return <section className="panel spaced" aria-labelledby={'report-' + category.id}>
     <div className="section-heading"><div><h2 id={'report-' + category.id}>
-      {category.datasetCategory} <span className="muted">({category.dataset})</span></h2>
-      <p>{t('datasetCredit', {dataset: category.dataset === 'visa' ? 'VisA' : 'MVTec AD', license: report.license})}
+      {category.datasetCategory} <span className="muted">({datasetName(category.dataset)})</span></h2>
+      <p>{t('datasetCredit', {dataset: datasetName(category.dataset), license: report.license})}
         {' '}{t('testPhotos', {count: report.testImages})}</p></div>
       <span className="muted">{t('evaluatedOn', {date: date(report.evaluatedAt), cpu: report.environment.cpu})}</span>
     </div>
@@ -108,7 +108,7 @@ export function ResultsScreen({reconnect, onInspect, children}: {
     {reports?.map(({category, report}) => report ?
       <Report key={category.id} category={category} report={report} onInspect={onInspect}/> :
       <section className="panel spaced" key={category.id}><h2>{category.datasetCategory}
-        <span className="muted"> ({category.dataset})</span></h2><p>{t('noRealResults')}</p></section>)}
+        <span className="muted"> ({datasetName(category.dataset)})</span></h2><p>{t('noRealResults')}</p></section>)}
     {children}
   </>;
 }

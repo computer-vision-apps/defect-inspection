@@ -88,7 +88,7 @@ def create_app(database: Path | None = None, process=inspect, settings: Settings
         models, calibration = load_models(dataset_hash)
         report = read_report(dataset_hash, models)
         store = Store(database if database is not None else local_db(config.state_dir))
-        library = Artifacts(config.artifacts_dir, config.onnx_threads)
+        library = Artifacts(config.artifacts_dir, config.onnx_threads, allow_non_commercial=not config.demo)
         with worker_lock(store.path):
             store.setup()
             uploads = UploadStore(store)

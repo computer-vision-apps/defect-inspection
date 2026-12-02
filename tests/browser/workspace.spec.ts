@@ -19,9 +19,9 @@ async function runDemo(page: Page) {
   await page.getByRole('button', {name: 'Run inspection'}).click();
   await expect(page.getByText('Completed', {exact: true})).toBeVisible();
   await expect(page.getByText('2 of 2').first()).toBeVisible();
-  await page.getByRole('button', {name: 'View evidence for B05-P02-V1'}).click();
+  await page.getByRole('button', {name: 'Show result for B05-P02-V1'}).click();
   await expect(page.getByRole('img', {name: 'Aligned specimen B05-P02-V1'})).toBeVisible();
-  await expect.poll(() => page.getByRole('img', {name: /Residual overlay for B05-P02/})
+  await expect.poll(() => page.getByRole('img', {name: /Difference map for B05-P02/})
     .evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(320);
 }
 
@@ -38,10 +38,10 @@ test('batch evidence and two reviewer decisions persist after reload', async ({p
   page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:18060/')) external.push(request.url()); });
   await inspectDemo(page);
   await expect(page.getByRole('combobox', {name: 'Open batch'})).toContainText('Completed');
-  await page.getByText('Regional evidence', {exact: true}).click();
+  await page.getByText('Pocket details', {exact: true}).click();
   await expect(page.getByRole('cell', {name: 'x 174, y 121, width 75, height 42'})).toBeVisible();
   await expect(page.getByRole('combobox', {name: 'Open batch'})).toContainText('Completed');
-  await page.getByText('Regional evidence', {exact: true}).click();
+  await page.getByText('Pocket details', {exact: true}).click();
   await page.getByRole('combobox', {name: 'Disposition', exact: true}).selectOption('reject');
   await page.getByLabel('Review reason').fill('The southeast seat is empty.');
   await page.getByRole('button', {name: 'Save disposition'}).click();
@@ -55,7 +55,7 @@ test('batch evidence and two reviewer decisions persist after reload', async ({p
   await expect(page.getByText('Version 1 Reject')).toBeVisible();
   await page.reload();
   await openTray(page);
-  await page.getByRole('button', {name: 'View evidence for B05-P02-V1'}).click();
+  await page.getByRole('button', {name: 'Show result for B05-P02-V1'}).click();
   await expect(page.getByText('Review history (2)')).toBeVisible();
   const a11y = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(a11y.violations).toEqual([]);
@@ -255,4 +255,26 @@ test('upload API limits, content types and owner scoping', async ({request, play
     await other.dispose();
   }
   expect((await request.delete(prefix + '/uploads/' + id)).status()).toBe(204);
+});
+
+test('choosing the part that is already selected keeps its sample photos', async ({page}) => {
+  await openPhotos(page);
+  await expect(page.getByText('Sample photos', {exact: true})).toBeVisible();
+  await expect(page.getByRole('checkbox', {name: 'Include t0'})).toBeVisible();
+  await page.getByLabel('Kind of part').selectOption('demo-board');
+  await expect(page.getByRole('checkbox', {name: 'Include t0'})).toBeVisible();
+  await expect(page.getByRole('checkbox', {name: 'Include t1'})).toBeVisible();
+});
+
+test('with no fitted models the photo screen says so instead of loading forever', async ({page}) => {
+  await page.route('**/api/v1/categories', async route => {
+    const real = await (await route.fetch()).json() as {kind: string}[];
+    await route.fulfill({json: real.filter(item => item.kind === 'synthetic')});
+  });
+  await page.goto('/');
+  await expect(page.getByRole('heading', {name: 'Inspect photos', level: 1})).toBeVisible();
+  await expect(page.getByText('No fitted models were found.')).toBeVisible();
+  await expect(page.getByText('Loading workspace…')).toHaveCount(0);
+  await page.getByRole('button', {name: 'Thresholds', exact: true}).click();
+  await expect(page.getByText('No fitted models were found.')).toBeVisible();
 });

@@ -5,8 +5,10 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.inspection.admission import Concurrency, RateLimiter
+from backend.inspection.categories import Artifacts
+from backend.inspection.real import Samples
 from backend.serve import resolve_bind
-from tools.demo_category import CATEGORY, MODEL, board, encoded
+from tools.demo_category import CATEGORY, MODEL, board, build_artifacts, build_dataset, encoded
 
 HOST = "bench.example.org"
 PUBLIC = f"https://{HOST}"
@@ -62,9 +64,13 @@ def test_forwarded_addresses_count_only_when_they_come_from_a_configured_proxy(m
     assert send(client, forwarded="1.1.1.1").status_code == 429
 
 
-def test_samples_with_a_non_commercial_licence_are_not_shown_in_the_public_demo(make_client):
-    public = make_client(PUBLIC, license_text="CC BY-NC-SA 4.0", **DEMO)
-    assert public.get(f"{API}/categories/{CATEGORY}/samples").json() == []
+def test_sample_photos_of_non_commercial_data_are_refused_even_if_a_category_slipped_through(tmp_path):
+    licence = "CC BY-NC-SA 4.0"
+    root = build_artifacts(tmp_path / "artifacts", build_dataset(tmp_path / "data", licence), licence)
+    library = Artifacts(root)  # a library that does allow such categories
+    record = library.categories[CATEGORY]
+    assert len(Samples(tmp_path / "data", library).listing(record)) == 2
+    assert Samples(tmp_path / "data", library, allow_non_commercial=False).listing(record) == []
 
 
 def test_the_same_samples_are_shown_on_your_own_computer(make_client):
@@ -135,3 +141,15 @@ def test_a_non_loopback_address_is_only_allowed_in_the_demo_mode():
     assert resolve_bind({"DEFECT_MODE": "demo", "DEFECT_ALLOWED_HOSTS": HOST, "DEFECT_HOST": "0.0.0.0"})[0] == "0.0.0.0"
     with pytest.raises(SystemExit, match="DEFECT_PORT"):
         resolve_bind({"DEFECT_PORT": "99999"})
+
+
+def test_the_public_demo_does_not_serve_models_fitted_on_non_commercial_data(make_client):
+    public = make_client(PUBLIC, license_text="CC BY-NC-SA 4.0", **DEMO)
+    assert CATEGORY not in {item["id"] for item in public.get(API + "/categories").json()}
+    refused = public.get(f"{API}/categories/{CATEGORY}/models/{MODEL}/policies")
+    assert (refused.status_code, refused.json()["code"]) == (404, "category_not_found")
+
+
+def test_the_same_models_are_served_on_your_own_computer(make_client):
+    local = make_client(license_text="CC BY-NC-SA 4.0")
+    assert CATEGORY in {item["id"] for item in local.get(API + "/categories").json()}

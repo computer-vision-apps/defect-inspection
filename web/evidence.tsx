@@ -23,7 +23,7 @@ export function RealEvidence({job, finding, names}: {job: Job; finding: Finding;
     <section className="panel image-panel real-photos">
       <div className="section-heading"><h2>{t('photoResult', {name})}</h2></div>
       <div className="photo-grid">
-        <figure><figcaption>{t(finding.alignment ? 'source' : 'photo')}</figcaption>
+        <figure><figcaption>{t(finding.alignment?.status === 'ok' ? 'alignedPhoto' : 'photo')}</figcaption>
           <img src={evidence(job.id, finding.assetId, 'aligned')} alt={t('plainPhotoAlt', {name})}/></figure>
         <figure><figcaption>{t('heatMap')}</figcaption>
           <img src={evidence(job.id, finding.assetId, 'overlay')} alt={heatAlt}/></figure>

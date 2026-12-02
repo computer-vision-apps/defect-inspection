@@ -160,7 +160,7 @@ th { font-weight: 690; }
 .score-chart .dot.good { fill: #175540; }
 .score-chart .dot.defect { fill: #812a22; }
 .score-chart .chart-label { font-size: 12px; fill: #414751; }
-.slider-pair { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) 7rem; gap: 10px; align-items: center; margin-top: 8px; }
+.slider-pair { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) 9.5rem; gap: 10px; align-items: center; margin-top: 8px; }
 .slider-pair input[type=range] { min-height: 44px; padding: 0; accent-color: var(--accent); }
 .counts div { display: grid; gap: 2px; padding: 9px 0; border-bottom: 1px solid #e5e7eb; }
 .counts dd { text-align: left; }

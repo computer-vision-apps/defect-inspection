@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {samplePhoto, uploadPhoto, type AppConfig, type Category, type Sample, type Upload} from './api';
-import {t} from './copy';
+import {datasetName, t} from './copy';
 
 const megabytes = (bytes: number) => (bytes / 1024 / 1024).toFixed(bytes % (1024 * 1024) === 0 ? 0 : 1) + ' MB';
 
@@ -41,7 +41,7 @@ export function SamplePanel({category, samples, picked, onToggle}: {
   return <details className="panel spaced samples" open={samples.length > 0 && samples.length <= 12}>
     <summary><strong>{t('samplesTitle')}</strong> <span className="muted">({samples.length})</span></summary>
     {samples.length === 0 ? <p className="muted">{t('noSamples')}</p> : <>
-      <p className="muted">{t('samplesHelp', {dataset: category.dataset === 'visa' ? 'VisA' : 'MVTec AD'})}</p>
+      <p className="muted">{t('samplesHelp', {dataset: datasetName(category.dataset)})}</p>
       <ul className="thumb-grid">{samples.slice(0, shown).map(item => {
         const name = item.id.slice(2);
         return <li key={item.id}>

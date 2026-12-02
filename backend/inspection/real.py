@@ -11,7 +11,7 @@ from time import perf_counter
 
 import numpy as np
 
-from .categories import Artifacts, CategoryRecord
+from .categories import Artifacts, CategoryRecord, is_non_commercial
 from .common import png
 from .detection import Inference
 from .detection.maps import overlay, top_box
@@ -32,7 +32,7 @@ class Samples:
         self._sets: dict[str, PreparedSet | None] = {}
 
     def _open(self, record: CategoryRecord) -> PreparedSet | None:
-        if not self.allow_non_commercial and "NC" in record.license:
+        if not self.allow_non_commercial and is_non_commercial(record.license):
             return None
         if record.id not in self._sets:
             folder = self.data_root / "prepared" / record.dataset / record.dataset_category

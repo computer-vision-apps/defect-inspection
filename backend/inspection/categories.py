@@ -67,11 +67,16 @@ def read_category(directory: Path) -> CategoryRecord:
                           models, directory)
 
 
+def is_non_commercial(license_text: str) -> bool:
+    """True for licences such as CC BY-NC-SA that forbid commercial use."""
+    return "NC" in license_text.upper().replace("-", " ").split()
+
+
 class Artifacts:
     """Discovers categories under one folder and builds detectors on first use."""
 
-    def __init__(self, root: Path = ARTIFACTS, threads: int = 0):
-        self.root, self.threads = root, threads
+    def __init__(self, root: Path = ARTIFACTS, threads: int = 0, allow_non_commercial: bool = True):
+        self.root, self.threads, self.allow_non_commercial = root, threads, allow_non_commercial
         self._records: dict[str, CategoryRecord] = {}
         self._detectors: dict[tuple[str, str], Detector] = {}
         self._backbones: dict[str, OnnxBackbone] = {}
@@ -85,7 +90,8 @@ class Artifacts:
             for folder in sorted(self.root.iterdir()):
                 if (folder / "manifest.json").is_file():
                     record = read_category(folder)
-                    records[record.id] = record
+                    if self.allow_non_commercial or not is_non_commercial(record.license):
+                        records[record.id] = record
         self._records = records
         self._validation = {}
 

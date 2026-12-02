@@ -7,8 +7,8 @@ The public demo is the same app with `DEFECT_MODE=demo`. In that mode it:
 - limits how often one visitor can upload or start a batch, and answers `429` with `Retry-After` before it reads or
   decodes anything;
 - stops a batch after 20 seconds of work;
-- hides the sample photos of datasets that forbid commercial use (MVTec AD) and keeps those that allow public
-  display with credit (VisA);
+- does not list or run categories fitted on data whose licence forbids commercial use (MVTec AD), and keeps those
+  that allow public display with credit (VisA);
 - shows a banner on every page that says not to upload confidential images.
 
 Nothing here has been deployed. The steps below are written so that someone with a server and a domain can finish in
@@ -34,10 +34,11 @@ models"), or copy an `artifacts/` folder you already have.
 
 1. Install Docker Engine and the Compose plugin on the server.
 2. Point your domain's A record at the server and open ports 80 and 443.
-3. Copy the repository to the server, then copy your fitted `artifacts/` folder next to `compose.yaml`.
-   Optional: copy `.local/data/prepared/visa` to the same path on the server if you want VisA sample photos in the
-   demo. Do not copy MVTec AD photos to a public server. Its licence forbids commercial use, and the demo hides them
-   anyway.
+3. Copy the repository to the server, then copy the fitted models next to `compose.yaml`: the `visa-*` folders of
+   `artifacts/` and the backbone file (`backbone-resnet18-tv-in1k.onnx` with its `backbone.json`). Optional: copy
+   `.local/data/prepared/visa` to the same path on the server if you want VisA sample photos in the demo.
+   Do not copy models or photos made from MVTec AD to a public server: its licence forbids commercial use. The demo
+   refuses to list or run any category whose licence says non-commercial, as a second line of defence.
 4. Start it:
 
    ```sh

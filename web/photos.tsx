@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {active, api, TRAY, type AppConfig, type Category, type Disposition, type Job, type JobSummary,
   type PolicyEntry, type Sample, type Upload} from './api';
-import {date, message, score, t} from './copy';
+import {datasetName, date, message, score, t} from './copy';
 import {RealEvidence, RealFindings, type Names} from './evidence';
 import {PageTitle, ReviewForm} from './inspection';
 import type {Prefill} from './results';
@@ -14,7 +14,7 @@ export function PhotosScreen({reconnect, onOffline, prefill, onPrefillUsed}: {
   reconnect: number; onOffline: () => void; prefill?: Prefill; onPrefillUsed: () => void;
 }) {
   const [config, setConfig] = useState<AppConfig>();
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [categories, setCategories] = useState<Category[]>();
   const [categoryId, setCategoryId] = useState('');
   const [modelVersion, setModelVersion] = useState('');
   const [policies, setPolicies] = useState<PolicyEntry[]>([]);
@@ -30,7 +30,7 @@ export function PhotosScreen({reconnect, onOffline, prefill, onPrefillUsed}: {
   const [error, setError] = useState('');
   const lastSubmission = useRef<{payload: string; key: string} | undefined>(undefined);
   const wanted = useRef(prefill);
-  const category = categories.find(item => item.id === categoryId);
+  const category = categories?.find(item => item.id === categoryId);
   const model = category?.models.find(item => item.version === modelVersion);
 
   useEffect(() => {
@@ -58,7 +58,7 @@ export function PhotosScreen({reconnect, onOffline, prefill, onPrefillUsed}: {
           onPrefillUsed();
         } else {
           setCategoryId(current => current || first?.id || '');
-          setModelVersion(current => current || (latest?.category === first?.id ? latest.modelVersion :
+          setModelVersion(current => current || (latest && latest.category === first?.id ? latest.modelVersion :
             first?.models[0]?.version) || '');
         }
         setError('');
@@ -120,8 +120,9 @@ export function PhotosScreen({reconnect, onOffline, prefill, onPrefillUsed}: {
   const limit = config?.itemsPerJob ?? 24;
 
   function chooseCategory(id: string) {
+    if (id === categoryId) return; // nothing changed, so nothing is re-fetched: keep what is already loaded
     setCategoryId(id);
-    setModelVersion(categories.find(item => item.id === id)?.models[0]?.version ?? '');
+    setModelVersion(categories?.find(item => item.id === id)?.models[0]?.version ?? '');
     setSamples([]);
     setPicked(items => items.filter(asset => asset.startsWith('u-')));
   }
@@ -214,10 +215,11 @@ export function PhotosScreen({reconnect, onOffline, prefill, onPrefillUsed}: {
     <PageTitle title={t('photosTitle')} intro={t('photosIntro')} badge="realBadge"/>
     {error && <p className="notice error" role="alert">{error}</p>}
     <p className="visually-hidden" role="status">{status}</p>
-    {!category || !config ? <p role="status">{error ? t('absent') : t('load')}</p> : <>
+    {categories?.length === 0 ? <p className="notice" role="status">{t('noModels')}</p> :
+      !category || !config ? <p role="status">{error ? t('absent') : t('load')}</p> : <>
       <section className="panel setup" aria-label={t('batchSetup')}>
         <label>{t('product')}<select value={categoryId} onChange={event => chooseCategory(event.target.value)}>
-          {categories.map(item => <option key={item.id} value={item.id}>{item.datasetCategory} ({item.dataset})</option>)}
+          {categories?.map(item => <option key={item.id} value={item.id}>{item.datasetCategory} ({datasetName(item.dataset)})</option>)}
         </select></label>
         <label>{t('modelChoice')}<select value={modelVersion} onChange={event => setModelVersion(event.target.value)}>
           {category.models.map(item => <option key={item.version} value={item.version}>
@@ -232,7 +234,7 @@ export function PhotosScreen({reconnect, onOffline, prefill, onPrefillUsed}: {
         <button className="button primary" disabled={busy || picked.length === 0 || running || !model}
           onClick={() => { void run(); }}>{t('inspectPhotos', {count: picked.length})}</button>
       </section>
-      <p className="muted">{t('productInfo', {dataset: category.dataset === 'visa' ? 'VisA' : 'MVTec AD',
+      <p className="muted">{t('productInfo', {dataset: datasetName(category.dataset),
         license: category.license, count: category.trainImages})} {model && t(`familyHelp_${model.family}`)}</p>
       <UploadPanel config={config} uploads={uploads} picked={picked} busy={busy} onToggle={toggle}
         onFiles={files => void addFiles(files)} onRemove={id => void remove(id)}/>

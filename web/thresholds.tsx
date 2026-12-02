@@ -1,6 +1,6 @@
 import {useEffect, useState, type FormEvent} from 'react';
 import {api, type Category, type PolicyEntry, type Validation, type ValidationImage} from './api';
-import {date, percent, score, t} from './copy';
+import {datasetName, date, percent, score, t} from './copy';
 import {PageTitle} from './inspection';
 import {sliderMax, tally} from './policy';
 import {ScrollRegion} from './scroll';
@@ -28,7 +28,7 @@ function ScoreChart({images, low, high, top}: {images: ValidationImage[]; low: n
 }
 
 export function ThresholdsScreen({reconnect}: {reconnect: number}) {
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [categories, setCategories] = useState<Category[]>();
   const [categoryId, setCategoryId] = useState('');
   const [modelVersion, setModelVersion] = useState('');
   const [data, setData] = useState<Validation>();
@@ -39,7 +39,7 @@ export function ThresholdsScreen({reconnect}: {reconnect: number}) {
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
-  const category = categories.find(item => item.id === categoryId);
+  const category = categories?.find(item => item.id === categoryId);
 
   useEffect(() => {
     const stop = new AbortController();
@@ -75,8 +75,9 @@ export function ThresholdsScreen({reconnect}: {reconnect: number}) {
   const share = images.length ? (counts.review / images.length) : null;
 
   function chooseCategory(id: string) {
+    if (id === categoryId) return; // nothing changed, so nothing is re-fetched: keep what is already loaded
     setCategoryId(id);
-    setModelVersion(categories.find(item => item.id === id)?.models[0]?.version ?? '');
+    setModelVersion(categories?.find(item => item.id === id)?.models[0]?.version ?? '');
     setData(undefined);
     setStatus('');
   }
@@ -110,10 +111,11 @@ export function ThresholdsScreen({reconnect}: {reconnect: number}) {
   return <>
     <PageTitle title={t('thresholdsTitle')} intro={t('thresholdsIntro')} badge="realBadge"/>
     {error && <p className="notice error" role="alert">{error}</p>}
-    {!category ? <p role="status">{error ? t('absent') : t('load')}</p> : <>
+    {categories?.length === 0 ? <p className="notice" role="status">{t('noModels')}</p> :
+      !category ? <p role="status">{error ? t('absent') : t('load')}</p> : <>
       <section className="panel setup" aria-label={t('batchSetup')}>
         <label>{t('product')}<select value={categoryId} onChange={event => chooseCategory(event.target.value)}>
-          {categories.map(item => <option key={item.id} value={item.id}>{item.datasetCategory} ({item.dataset})</option>)}
+          {categories?.map(item => <option key={item.id} value={item.id}>{item.datasetCategory} ({datasetName(item.dataset)})</option>)}
         </select></label>
         <label>{t('modelChoice')}<select value={modelVersion} onChange={event => setModelVersion(event.target.value)}>
           {category.models.map(item => <option key={item.version} value={item.version}>{t(`family_${item.family}`)}</option>)}

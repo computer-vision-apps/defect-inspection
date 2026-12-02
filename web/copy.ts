@@ -23,6 +23,11 @@ export const number = (value: number | null) => value === null ? t('absent') : u
 const scores = new Intl.NumberFormat('en', {maximumSignificantDigits: 4});
 /** Anomaly scores keep four significant digits, so a 0.0123 and a 13.75 both stay readable. */
 export const score = (value: number) => scores.format(value);
+const fixed = new Intl.NumberFormat('en', {minimumFractionDigits: 3, maximumFractionDigits: 3});
+/** Rankings such as AUROC always show three decimals, so 0.5 reads as 0.500. */
+export const fixed3 = (value: number | null) => value === null ? t('absent') : fixed.format(value);
+const datasets: Record<string, string> = {visa: 'VisA', mvtec: 'MVTec AD'};
+export const datasetName = (id: string) => datasets[id] ?? id;
 export const percent = (value: number | null) => value === null ? t('absent') : percents.format(value);
 export const date = (value: string) => {
   const parsed = new Date(value);
