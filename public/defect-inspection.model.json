@@ -81,7 +81,7 @@
       "noOverlay": "Alignment unavailable for {id}. Source photograph shown.",
       "location": "Aligned specimen {id}",
       "batchHistory": "Batch history",
-      "noHistory": "No saved batches in this session.",
+      "noHistory": "No saved batches yet.",
       "selectJob": "Open batch",
       "cancel": "Cancel batch",
       "retry": "Retry unfinished views",

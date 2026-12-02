@@ -3,7 +3,7 @@
 //   python -m backend.serve          (in one terminal, with the models in artifacts/)
 //   node tools/screenshots.mjs       (in another; writes docs/images/*.png)
 //
-// The photos come from the VisA "pcb1" and MVTec AD "bottle" test splits. For the main pictures the script picks the
+// The photos come from the VisA "pcb1" and "capsules" test splits (CC BY 4.0). For the main pictures the script picks the
 // defective photo that the model scores highest and the good photo it scores lowest, so they show the model working
 // as intended. The README says so, and the results table shows how often it does not.
 import {mkdirSync} from 'node:fs';
@@ -95,11 +95,16 @@ try {
   await run(1);
   await page.getByRole('heading', {name: 'Result for ' + pcb.good.id}).scrollIntoViewIfNeeded();
   await shot('alignment-ok.png', page.locator('.evidence-grid').first());
-  const bottle = await best('mvtec-bottle', 'padim');
-  await choose('mvtec-bottle', 'Reference difference');
-  await pick([bottle.good.id]);
+  // Only VisA photos (CC BY 4.0) are used in the pictures: MVTec AD forbids commercial use and requires sharing alike.
+  const capsules = await page.evaluate(async () => {
+    const report = await (await fetch('/api/v1/categories/visa-capsules/evaluation')).json();
+    const model = Object.values(report.models).find(item => item.family === 'reference');
+    return model.images.find(item => item.reason === 'alignment_failed' && item.label === 'good');
+  });
+  await choose('visa-capsules', 'Reference difference');
+  await pick([capsules.id]);
   await run(1);
-  await page.getByRole('heading', {name: 'Result for ' + bottle.good.id}).scrollIntoViewIfNeeded();
+  await page.getByRole('heading', {name: 'Result for ' + capsules.id}).scrollIntoViewIfNeeded();
   await shot('alignment-failed.png', page.locator('.evidence-grid').first());
 
   // Cancel and retry: start a large batch and cancel it straight away, then reload to show the saved state.

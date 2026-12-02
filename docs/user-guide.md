@@ -4,8 +4,8 @@ Quality Bench looks at photos of manufactured parts and tells you where a photo 
 three outcomes (looks fine, needs review, likely defect) and keeps your final decision next to the evidence. It never
 rejects a part by itself.
 
-The numbers in this guide come from the screenshots, which were taken on 1 December 2026 with the VisA `pcb1` photos
-and the MVTec AD `bottle` photos. Your own parts will behave differently. See the [README](../README.md) for how well
+The numbers in this guide come from the screenshots, which were taken on 1 December 2026 with VisA photos (`pcb1` and
+`capsules`, CC BY 4.0, from Amazon). Your own parts will behave differently. See the [README](../README.md) for how well
 each model did on held-out photos.
 
 1. [Choose a kind of part and a model](#1-choose-a-kind-of-part-and-a-model)
@@ -118,7 +118,7 @@ looked, which is not always where the damage is. In the example above the hottes
 When alignment works, the line says how many keypoints agreed. When it fails, there is no score and the photo goes to
 review:
 
-![A bottle seen from above that cannot be matched](images/alignment-failed.png)
+![Loose capsules in a new arrangement each time cannot be matched](images/alignment-failed.png)
 
 PaDiM and PatchCore show "Not used by this model."
 
@@ -127,8 +127,9 @@ agree on one perspective transform (RANSAC). With too few agreeing matches, or a
 the photo, it gives up instead of guessing. After warping, brightness differences are removed using the median and
 spread of the pixel values. See [`reference.py`](../backend/inspection/detection/reference.py).
 
-**Limits.** Round, symmetric or featureless parts give the matcher nothing to hold on to. On the 58 `bottle` test
-photos the reference model sent 56 to review for this reason.
+**Limits.** Round, symmetric or featureless parts, and loose parts that lie differently every time, give the matcher
+nothing consistent to hold on to. The reference model could not align 109 of the 113 `capsules` test photos, and it sent
+56 of the 58 `bottle` test photos to review.
 
 ## 5. Record your decision
 
