@@ -116,7 +116,7 @@ perfect). Full per-part reports, with recall for each defect type, are in [`evid
   cannot align `metal_nut`, `carpet` or most `capsules` photos at all.
 - Speed was measured on one laptop. Nothing was measured on a server or a GPU, and there are no field measurements.
 - It is a decision aid, not a certified inspection system.
-- Not done: a public demo is not deployed and the container image has not been built (Docker was not available), a
+- Not done: a public demo is not deployed (the container was built and run locally, but not behind HTTPS), a
   screen-reader pass has not been made, and fitting from your own photo folders is not implemented yet.
 
 ## Project layout

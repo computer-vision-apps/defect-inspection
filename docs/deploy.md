@@ -19,13 +19,18 @@ about 15 minutes, once the fitted models exist.
 | Item | Size or cost | Measured how |
 | --- | --- | --- |
 | Fitted models in `artifacts/` | 252 MB for six PaDiM categories and the backbone | file sizes, 2026-12-01 |
-| Memory | about 92 MiB idle, about 176 MiB while a batch ran with one model loaded | one server process on Windows, Python 3.13, 2026-12-01 |
-| Time per photo | 53 to 57 ms for PaDiM, plus a few hundred ms the first time a category loads | same run, Ryzen 7 7840HS, CPU only |
+| Memory | 189 MiB in the container after one batch (peak 200 MiB); a bare server process used about 92 MiB idle and 176 MiB during a batch | container cgroup counters and a Windows process, 2026-12-01 |
+| Time per photo | 53 to 63 ms for PaDiM, plus a few hundred ms the first time a category loads | same runs, Ryzen 7 7840HS, CPU only |
+| Image | 642 MB, built in about 36 seconds once the base images were cached | Docker 29.1.3 in WSL, 2026-12-01 |
 | A Linux server | 2 vCPU and 2 GB RAM is enough for a handful of visitors | the compose file caps the app at 2 CPUs and 2 GB |
 | A domain name | one A record pointing at the server | needed for HTTPS |
 
-The memory and speed figures come from a run of the server outside Docker on the development computer. The container
-image itself has **not been built or run** because Docker is not installed there. Treat the first build as the test.
+On 2026-12-01 the image was built and run with Docker 29.1.3 (inside WSL on the development computer) using the same
+settings as `compose.yaml`: read-only root filesystem, all capabilities dropped, user ID 1000, state in memory. It
+became healthy, listed only the VisA categories, finished a real two-photo batch in 0.66 s, returned `429` after the
+60th heavy request in a minute, and answered a foreign `Host` header with `403`. The compose `app` service also started
+and passed its health check. **Not run:** Caddy and the HTTPS certificate (they need a public domain and ports 80 and
+443), a real server, and anything on Hugging Face.
 
 The models are not part of the image and not part of the repository. Make them first (see the README, "Fit the
 models"), or copy an `artifacts/` folder you already have.
