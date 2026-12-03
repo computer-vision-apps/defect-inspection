@@ -48,7 +48,8 @@ def pixel_auroc(eligible: list[tuple[bool, np.ndarray, np.ndarray]]) -> float | 
     if not eligible:
         return None
     _, maps, masks = zip(*eligible, strict=True)
-    return ranking.auroc(np.stack(maps).ravel(), np.stack(masks).ravel())
+    return ranking.auroc(np.concatenate([heat.ravel() for heat in maps]),
+                         np.concatenate([mask.ravel() for mask in masks]))
 
 
 def latency(rows: list[Scored]) -> dict:

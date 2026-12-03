@@ -224,7 +224,8 @@ for the breakdown and a list of failures, then choose **Inspect this photo** to 
 
 - **Image AUROC**: the chance that a random defective photo scores higher than a random good one. 0.5 is chance and
   1.0 is perfect. It does not depend on any threshold.
-- **Pixel AUROC**: the same question for each pixel of the heat map against the dataset's defect masks.
+- **Pixel AUROC**: how well heat maps rank defect pixels above background. For reference difference, the evaluator
+  transforms the mask with the same alignment as the photo and compares pixels within the valid overlap.
 - The counts under AUROC show how many photos had an image score or a usable heat-map and mask pair. For a good
   photo, the pixel comparison uses a blank mask. **Unscored photos** still count toward **Needs review**.
 - A model without a threshold policy is listed as skipped. This happens when it cannot score any validation photo.

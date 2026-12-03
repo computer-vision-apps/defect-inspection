@@ -25,6 +25,15 @@ class Alignment:
 
 
 @dataclass(frozen=True)
+class PixelProjection:
+    """How to map a source annotation to the valid pixels of an aligned heat map."""
+
+    source_size: tuple[int, int]  # (width, height) before applying the homography
+    homography: np.ndarray
+    valid: np.ndarray
+
+
+@dataclass(frozen=True)
 class Inference:
     score: float | None
     # Anomaly map in the coordinates of `base`, same height and width as `base`. None when no score exists.
@@ -39,6 +48,7 @@ class Inference:
     box: Box | None = None
     top_region: str | None = None
     details: dict[str, Any] = field(default_factory=dict)
+    projection: PixelProjection | None = None
 
 
 class Detector(Protocol):

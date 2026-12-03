@@ -1,14 +1,19 @@
 import json
 
+import cv2 as cv
 import numpy as np
 import pytest
 
+from backend.inspection import ranking
 from backend.inspection.common import ROOT, digest
+from backend.inspection.detection import Alignment, Inference
+from backend.inspection.detection.reference import ReferenceDetector, make_golden
 from backend.inspection.prepared import PreparedSet, Sample
 from tools import record_playback
+from tools.demo_category import board
 from tools.evaluate import evaluate_model
 from tools.results_table import load_reports, render, replace_block
-from tools.scoring import STANDARD, Scored, standard_pair
+from tools.scoring import STANDARD, Scored, score_samples, standard_pair
 
 
 def sample(name: str, label: str) -> Sample:
@@ -34,15 +39,39 @@ def test_abstentions_stay_in_review_and_missing_masks_stay_out_of_pixel_auroc():
 def test_only_good_photos_can_use_a_blank_mask(monkeypatch: pytest.MonkeyPatch):
     dataset = PreparedSet.__new__(PreparedSet)
     heat = np.ones((2, 2), dtype=np.float32)
+    inference = Inference(1.0, heat, np.zeros((2, 2, 3), dtype=np.uint8))
     monkeypatch.setattr(dataset, "read_mask", lambda _: None)
-    assert standard_pair(dataset, sample("defective", "defect"), heat) == (None, None)
-    assert standard_pair(dataset, sample("normal", "good"), None) == (None, None)
-    mapped, blank = standard_pair(dataset, sample("normal", "good"), heat)
+    assert standard_pair(dataset, sample("defective", "defect"), inference) == (None, None)
+    assert standard_pair(dataset, sample("normal", "good"), Inference(None, None, inference.base)) == (None, None)
+    mapped, blank = standard_pair(dataset, sample("normal", "good"), inference)
     assert mapped.shape == blank.shape == (STANDARD, STANDARD)
     assert mapped.all() and not blank.any()
     monkeypatch.setattr(dataset, "read_mask", lambda _: np.eye(2, dtype=np.uint8))
-    _, truth = standard_pair(dataset, sample("defective", "defect"), heat)
+    _, truth = standard_pair(dataset, sample("defective", "defect"), inference)
     assert truth.any() and not truth.all()
+
+
+def test_pixel_ranking_compares_reference_map_and_mask_in_the_same_coordinates(monkeypatch):
+    golden = board()
+    dx = 96
+    transform = np.array([[1, 0, dx], [0, 1, 0], [0, 0, 1]], dtype=np.float64)
+    photo = cv.warpPerspective(golden, np.linalg.inv(transform), (640, 480), borderMode=cv.BORDER_REFLECT)
+    truth = np.zeros((480, 640), np.uint8)
+    truth[200:240, 110:150] = 1
+    photo[truth > 0] = 0
+    dataset = PreparedSet.__new__(PreparedSet)
+    monkeypatch.setattr(dataset, "read_image", lambda _: photo)
+    monkeypatch.setattr(dataset, "read_mask", lambda _: truth)
+    monkeypatch.setattr("backend.inspection.detection.reference.estimate_homography",
+                        lambda *_: (transform, Alignment("ok", 30, 30, 1.0)))
+    detector = ReferenceDetector(make_golden(golden))
+    row, = score_samples(detector, dataset, [sample("moved", "defect")], keep_maps=True)
+    assert ranking.auroc(row.standard_map, row.standard_mask) > 0.98
+    assert row.standard_map.size < STANDARD * STANDARD  # only the compared overlap contributes
+    truth[:] = 0
+    truth[200:240, -30:] = 1
+    inference = detector.infer(photo)
+    assert standard_pair(dataset, sample("cropped", "defect"), inference) == (None, None)
 
 
 def test_readme_rows_and_score_counts_match_the_frozen_reports():

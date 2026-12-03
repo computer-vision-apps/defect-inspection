@@ -300,7 +300,7 @@ container image was built and run locally on 2026-12-01 (see deploy.md for what 
 | PaDiM | Fitted on good photos only, scores by Mahalanobis distance | `detection/padim.py`, `tools/fit.py` | Verified | Test against NumPy definition; real evaluation | Weak on `capsules` |
 | PatchCore | Bounded coreset bank, nearest-neighbour score | `detection/patchcore.py` | Verified | Test against a brute-force nearest neighbour; real evaluation on six parts | Slow to fit and about four times slower per photo than PaDiM |
 | Thresholds per part and model, versioned | Chosen on validation, saved without overwriting | `policy.py`, `policies.py`, `web/thresholds.tsx` | Verified | API and browser tests | Small validation sets |
-| Held-out real results | AUROC with scored-photo and mask counts, abstentions, review fraction and skipped models | `tools/evaluate.py`, `evidence/real/` | Verified | Original measures reproduced across 16 pairs, with two missing validation policies | Test cases viewed for playback; no tuning based on them |
+| Held-out real results | AUROC with scored-photo and mask counts, abstentions, review fraction and skipped models | `tools/evaluate.py`, `evidence/real/` | Verified | All 16 pairs replayed. Reference pixel results recomputed in the aligned frame. Two reference pairs lack validation policies. | Test cases viewed for playback; no tuning based on them |
 | First real example | Shows a flagged board, a miss and a false alarm without fitted weights | `web/playback.tsx`, `public/playback/` | Verified locally | Reproduced three scores from the registered VisA artifacts; browser opens saved cases when models are absent | Playback illustrates three selected outcomes |
 | Anomaly library comparison | anomalib cross-check | none | Not done | n/a | Own implementation not compared with a reference library |
 | Upload with byte and pixel limits, no archives | Limits enforced while streaming | `boundary.py`, `uploads.py` | Verified | API tests, header-fuzz cases | Decoder bugs |
@@ -343,13 +343,19 @@ Python 3.13.15 and Node 22.13.1, and a clean Debian container with Python 3.13.1
 
 | Check | Command or workflow | Result |
 | --- | --- | --- |
-| Python and locks | Hash-locked runtime and development installs, `pip check`, `ruff check .`, `mypy`, `python -m pytest --cov --cov-fail-under=65` | Windows 126 passed, 69.62% combined coverage. Clean Linux 125 passed, 1 skipped for VisA files, 67.79%. Both exclude 21 learner exercises. The bare `pytest` entry point failed to import the backend in the clean Linux checkout, so CI now uses `python -m pytest`. |
+| Python and locks | Hash-locked runtime and development installs, `pip check`, `ruff check .`, `mypy`, `python -m pytest --cov --cov-fail-under=65` | Windows 127 passed, 70.24% combined coverage. Clean Linux 126 passed, 1 skipped for VisA files, 68.42%. Both exclude 21 learner exercises. The bare `pytest` entry point failed to import the backend in the clean Linux checkout, so CI now uses `python -m pytest`. |
 | Web and browser | `npm ci`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run test:e2e` | 13 Edge and 13 Chromium tests passed. They cover session denial, invalid input, playback images, upload deletion and reflow. A separate Edge pass at 1440 and 320 CSS px exercised genuine missing-model startup, real VisA scoring, cancel, retry and saving a disposition. |
-| Real test replay | `python -m tools.evaluate <dataset> <category> --threads 2 --output-dir .local/replay` for all six manifest pairs, then `python -m tools.results_table` | All 16 rankings, score availability and decision counts reproduced. The two skipped reference models lacked a validation policy. Thresholds and artifacts matched the original. Replay p50s ranged from 55 to 278 ms during parallel checks. The README retains the original run's medians. |
+| Real test replay | `python -m tools.evaluate <dataset> <category> --threads 2 --output-dir .local/replay` for all six manifest pairs, then `python -m tools.results_table` | All 16 image rankings and decision counts reproduced. The reference detector had compared aligned maps with masks from the original frame. The new calculation uses aligned masks and only valid overlap. The four affected pixel rows were recomputed. The README retains the original run's latency medians. |
 | Curated media | `python -m tools.record_playback`, digest checks and review of the desktop and narrow layouts | Six VisA WebP files total about 610 kB. Their hashes and source photo hashes are recorded. No EXIF or XMP chunks. No MVTec photos or weights in the image. |
 | Dependency and source scan | `npm audit --json`, wording and link tests, a source/history scan with synthetic positive and negative examples | No npm advisories returned. No wording hits. The source scan found the Windows user path in old lockfile history and none in the current tree. The branch badge has no hosted run yet. |
 | Container | Docker build from clean source, then a run with no external network and a read-only filesystem | User ID 1000. Cold start served the playback. A VisA-only mount completed two PaDiM findings and served their overlays. The container rejected an unrelated Host header. See [deployment notes](deploy.md). |
 
+The aligned reference pixel AUROC changed from 0.546 to 0.505 for bottle, 0.642 to 0.670 for capsules,
+0.826 to 0.926 for PCB1, and 0.706 to 0.901 for screw. A synthetic translated-defect test reproduced the old
+coordinate error (0.489 AUROC) and passes with the new calculation (above 0.98). The original results remain in
+Git history. The affected model reports show the recomputation date in `pixelMetricsEvaluatedAt`.
+
 Coverage is below 90% for the full Python suite. Fitting, download preparation and evaluator command paths are the
-largest gaps. The recorded replay uses existing fitted files. Physical screen-reader and phone checks, untuned
+largest gaps. The scoring module covers 100% of statements and 93.75% of branches in the Windows suite. The recorded
+replay uses existing fitted files. Physical screen-reader and phone checks, untuned
 production data, fitting from a private photo folder and hosted HTTPS remain unverified.

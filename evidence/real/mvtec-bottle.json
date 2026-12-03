@@ -1993,7 +1993,8 @@
         "total": 58,
         "unscored": 52
       },
-      "pixelAuroc": 0.5458735577320756,
+      "pixelAuroc": 0.5045402684885733,
+      "pixelMetricsEvaluatedAt": "2026-12-03T15:36:45+00:00",
       "policy": {
         "high": 0.7768373058305511,
         "low": 0.6778674101829528,

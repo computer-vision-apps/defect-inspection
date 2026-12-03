@@ -5,7 +5,7 @@ from time import perf_counter
 import cv2 as cv
 import numpy as np
 
-from backend.inspection.detection import Alignment, Detector
+from backend.inspection.detection import Alignment, Detector, Inference
 from backend.inspection.prepared import PreparedSet, Sample
 
 STANDARD = 256  # maps and masks are compared at this size for pixel metrics, for every model
@@ -19,8 +19,8 @@ class Scored:
     reason: str | None
     alignment: Alignment | None
     latency_ms: float
-    standard_map: np.ndarray | None  # (256, 256) float32, only when requested
-    standard_mask: np.ndarray | None  # (256, 256) bool ground truth, only when requested
+    standard_map: np.ndarray | None  # standardized map, reduced to valid pixels after alignment
+    standard_mask: np.ndarray | None  # matching ground truth, only when requested
 
 
 def score_samples(detector: Detector, data: PreparedSet, samples: list[Sample],
@@ -35,13 +35,14 @@ def score_samples(detector: Detector, data: PreparedSet, samples: list[Sample],
         started = perf_counter()
         inference = detector.infer(image)
         latency = (perf_counter() - started) * 1000
-        small, mask = standard_pair(data, sample, inference.anomaly_map) if keep_maps else (None, None)
+        small, mask = standard_pair(data, sample, inference) if keep_maps else (None, None)
         results.append(Scored(sample, inference.score, inference.reason, inference.alignment, latency, small, mask))
     return results
 
 
-def standard_pair(data: PreparedSet, sample: Sample, heat_map: np.ndarray | None
+def standard_pair(data: PreparedSet, sample: Sample, inference: Inference
                   ) -> tuple[np.ndarray | None, np.ndarray | None]:
+    heat_map, projection = inference.anomaly_map, inference.projection
     if heat_map is None:
         return None, None
     truth = data.read_mask(sample)
@@ -49,6 +50,16 @@ def standard_pair(data: PreparedSet, sample: Sample, heat_map: np.ndarray | None
         return None, None  # Missing annotation cannot count as known background.
     size = (STANDARD, STANDARD)
     heat = cv.resize(heat_map, size, interpolation=cv.INTER_LINEAR)
+    if truth is not None and projection is not None:
+        working_mask = cv.resize(truth, projection.source_size, interpolation=cv.INTER_NEAREST)
+        truth = cv.warpPerspective(working_mask, projection.homography, (heat_map.shape[1], heat_map.shape[0]),
+                                   flags=cv.INTER_NEAREST)
     mask = (np.zeros(size, bool) if truth is None else
             cv.resize(truth, size, interpolation=cv.INTER_NEAREST) > 0)
+    if projection is not None:
+        valid = cv.resize(projection.valid.astype(np.uint8), size, interpolation=cv.INTER_NEAREST) > 0
+        mask = mask[valid]
+        if sample.is_defect and not mask.any():
+            return None, None  # The defect falls outside the overlap used by the reference detector.
+        heat = heat[valid]
     return heat, mask

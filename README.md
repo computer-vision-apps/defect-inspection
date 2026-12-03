@@ -66,18 +66,19 @@ or defect. A person always decides. See the [architecture](docs/architecture.md)
 
 Frozen test photos from [VisA](https://github.com/amazon-science/spot-diff) and
 [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad). Scores and counts were replayed on 3 December
-2026 with unchanged artifacts and thresholds. Median times are from the 1 December run with ONNX Runtime's default
-thread setting on an AMD Ryzen 7 7840HS (Windows 11, Python 3.13, ONNX Runtime 1.32, one photo at a time).
+2026 with unchanged artifacts and thresholds. Median times cover detector inference, excluding file reads and API
+work. They come from the 1 December run on an AMD Ryzen 7 7840HS (Windows 11, Python 3.13, ONNX Runtime 1.32 with
+default threads, one photo at a time).
 
 <!-- results:start -->
 | Part | Model | Image AUROC | Pixel AUROC | Unscored | Missed defects | Good flagged | Needs review | Median time |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | bottle (MVTec AD) | PaDiM | 0.995 (44/44 def., 14/14 good) | 0.982 (44/44 masks, 14/14 good) | 0/58 | 0/44 | 2/14 | 0/58 | 22 ms |
 | bottle (MVTec AD) | PatchCore | 1.000 (44/44 def., 14/14 good) | 0.982 (44/44 masks, 14/14 good) | 0/58 | 0/44 | 0/14 | 0/58 | 94 ms |
-| bottle (MVTec AD) | Reference difference | 0.500 (4/44 def., 2/14 good) | 0.546 (4/44 masks, 2/14 good) | 52/58 | 1/44 | 0/14 | 56/58 | 59 ms |
+| bottle (MVTec AD) | Reference difference | 0.500 (4/44 def., 2/14 good) | 0.505 (4/44 masks, 2/14 good) | 52/58 | 1/44 | 0/14 | 56/58 | 59 ms |
 | capsules (VisA) | PaDiM | 0.616 (71/71 def., 42/42 good) | 0.924 (71/71 masks, 42/42 good) | 0/113 | 1/71 | 1/42 | 108/113 | 28 ms |
 | capsules (VisA) | PatchCore | 0.735 (71/71 def., 42/42 good) | 0.966 (71/71 masks, 42/42 good) | 0/113 | 3/71 | 4/42 | 67/113 | 105 ms |
-| capsules (VisA) | Reference difference | 0.750 (2/71 def., 2/42 good) | 0.642 (2/71 masks, 2/42 good) | 109/113 | 0/71 | 0/42 | 113/113 | 73 ms |
+| capsules (VisA) | Reference difference | 0.750 (2/71 def., 2/42 good) | 0.670 (2/71 masks, 2/42 good) | 109/113 | 0/71 | 0/42 | 113/113 | 73 ms |
 | carpet (MVTec AD) | PaDiM | 0.965 (62/62 def., 20/20 good) | 0.988 (62/62 masks, 20/20 good) | 0/82 | 2/62 | 1/20 | 15/82 | 20 ms |
 | carpet (MVTec AD) | PatchCore | 0.976 (62/62 def., 20/20 good) | 0.989 (62/62 masks, 20/20 good) | 0/82 | 4/62 | 1/20 | 0/82 | 97 ms |
 | carpet (MVTec AD) | Reference difference | No validation policy | – | – | – | – | – | – |
@@ -86,15 +87,16 @@ thread setting on an AMD Ryzen 7 7840HS (Windows 11, Python 3.13, ONNX Runtime 1
 | metal_nut (MVTec AD) | Reference difference | No validation policy | – | – | – | – | – | – |
 | pcb1 (VisA) | PaDiM | 0.867 (71/71 def., 70/70 good) | 0.989 (71/71 masks, 70/70 good) | 0/141 | 7/71 | 10/70 | 31/141 | 27 ms |
 | pcb1 (VisA) | PatchCore | 0.916 (71/71 def., 70/70 good) | 0.996 (71/71 masks, 70/70 good) | 0/141 | 2/71 | 6/70 | 32/141 | 106 ms |
-| pcb1 (VisA) | Reference difference | 0.844 (71/71 def., 70/70 good) | 0.826 (71/71 masks, 70/70 good) | 0/141 | 1/71 | 13/70 | 45/141 | 40 ms |
+| pcb1 (VisA) | Reference difference | 0.844 (71/71 def., 70/70 good) | 0.926 (71/71 masks, 70/70 good) | 0/141 | 1/71 | 13/70 | 45/141 | 40 ms |
 | screw (MVTec AD) | PaDiM | 0.739 (83/83 def., 29/29 good) | 0.976 (83/83 masks, 29/29 good) | 0/112 | 1/83 | 13/29 | 32/112 | 21 ms |
 | screw (MVTec AD) | PatchCore | 0.961 (83/83 def., 29/29 good) | 0.991 (83/83 masks, 29/29 good) | 0/112 | 1/83 | 5/29 | 10/112 | 95 ms |
-| screw (MVTec AD) | Reference difference | 0.621 (44/83 def., 18/29 good) | 0.706 (44/83 masks, 18/29 good) | 50/112 | 3/83 | 9/29 | 62/112 | 39 ms |
+| screw (MVTec AD) | Reference difference | 0.621 (44/83 def., 18/29 good) | 0.901 (44/83 masks, 18/29 good) | 50/112 | 3/83 | 9/29 | 62/112 | 39 ms |
 <!-- results:end -->
 
 Image AUROC ranks scored photos. Pixel AUROC compares heat maps against annotated defect masks and good-photo
-backgrounds. Unscored photos count toward **Needs review**. For example, the capsules reference ranks four scored
-photos at 0.750 and sends all 113 photos to review. A dash marks an unmeasured value. The
+backgrounds. For the reference model, the evaluator aligns the mask and heat map and compares their valid overlap.
+Unscored photos count toward **Needs review**. The capsules reference ranks four scored photos at 0.750 and sends all
+113 photos to review. A dash marks an unmeasured value. The
 [full reports](evidence/real/) include per-defect counts and thresholds. See also the [synthetic tray results](docs/synthetic-tray.md).
 
 ## Limitations

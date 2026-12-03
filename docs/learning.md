@@ -160,8 +160,8 @@ There are two questions you can ask of a heat map.
 
 - **Image-level:** does this photo contain a defect? Each photo has one score (the largest value of its map), and
   image AUROC ranks photos. This is what decides pass, review or defect.
-- **Pixel-level:** does the map light up the right pixels? Every pixel of every test photo has a ground-truth label (inside
-  a defect mask or not), and pixel AUROC ranks all pixels together.
+- **Pixel-level.** Does the map light up the right pixels? Pixel AUROC ranks the pixels covered by a usable heat map
+  and a matching annotation. Background in a good photo has a zero mask.
 
 They can tell different stories about the same model. The results table shows `pcb1` at 0.867 for images and 0.989 for
 pixels, and `screw` at 0.739 and 0.976. A high pixel score tells you the map points at the right place often enough to
@@ -172,8 +172,10 @@ real but unlabelled oddity, which then counts as a mistake.
 
 The [debugging exercise](../exercises/debug_screw.md) asks you to investigate one of these gaps with the real data.
 
-Code: pixel AUROC is computed in [`tools/evaluate.py`](../tools/evaluate.py) after resizing every map and mask to
-256 × 256 so that all models are compared on the same grid.
+[`tools/scoring.py`](../tools/scoring.py) aligns reference masks with their photos before resizing the maps and
+masks to 256 × 256. For reference difference, only the pixels within the model's valid overlap contribute. If an
+annotated defect falls outside that overlap, the evaluator skips that mask. [`tools/evaluate.py`](../tools/evaluate.py)
+reports the ranking and the number of usable masks and good-photo backgrounds.
 
 ## 8. Class imbalance and denominators
 

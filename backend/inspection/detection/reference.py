@@ -10,7 +10,7 @@ from dataclasses import dataclass
 import cv2 as cv
 import numpy as np
 
-from . import ALIGNMENT_FAILED, Alignment, Inference
+from . import ALIGNMENT_FAILED, Alignment, Inference, PixelProjection
 
 LONG_SIDE = 640
 MIN_MATCHES = 15
@@ -122,4 +122,6 @@ class ReferenceDetector:
             return Inference(None, None, photo, ALIGNMENT_FAILED, alignment)
         gray = cv.cvtColor(aligned, cv.COLOR_BGR2GRAY).astype(np.float32)
         difference = cv.GaussianBlur(residual(gray, self.gray, valid), (0, 0), 3.0) * valid
-        return Inference(float(difference.max()), difference.astype(np.float32), aligned, None, alignment)
+        projection = PixelProjection((photo.shape[1], photo.shape[0]), matrix, valid)
+        return Inference(float(difference.max()), difference.astype(np.float32), aligned, None, alignment,
+                         projection=projection)
