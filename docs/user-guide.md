@@ -17,6 +17,7 @@ each model did on held-out photos.
 7. [Choose and save thresholds](#7-choose-and-save-thresholds)
 8. [Compare models on held-out photos](#8-compare-models-on-held-out-photos)
 9. [Browse the tray dataset and add annotations](#9-browse-the-tray-dataset-and-add-annotations)
+10. [Play back real photos](#10-play-back-real-photos)
 
 ## 1. Choose a kind of part and a model
 
@@ -58,7 +59,8 @@ angle in every photo.
 **How to use it.**
 
 1. Under **Your photos**, choose **Add photos** and pick one or more files. Each file is added to the batch as soon as
-   it uploads. Remove a photo with **Remove**.
+   it uploads. Choose **Remove** and confirm to delete an upload. Cancel the prompt to keep it. Saved batch results,
+   reviews and derived images remain in batch history.
 2. Or open **Sample photos** and tick the photos you want. Each one shows its true label from the dataset.
 3. Choose **Inspect N photos**. The limits are written under **Your photos**: the largest file, and how many photos fit
    in one batch.
@@ -223,6 +225,9 @@ for the breakdown and a list of failures, then choose **Inspect this photo** to 
 - **Image AUROC**: the chance that a random defective photo scores higher than a random good one. 0.5 is chance and
   1.0 is perfect. It does not depend on any threshold.
 - **Pixel AUROC**: the same question for each pixel of the heat map against the dataset's defect masks.
+- The counts under AUROC show how many photos had an image score or a usable heat-map and mask pair. For a good
+  photo, the pixel comparison uses a blank mask. **Unscored photos** still count toward **Needs review**.
+- A model without a threshold policy is listed as skipped. This happens when it cannot score any validation photo.
 - **Missed defects**, **Good parts flagged** and **Needs review** are counted at the default thresholds, with the
   number of photos they are out of.
 - **Median time** is per photo on the CPU named above the table.
@@ -259,3 +264,50 @@ before they are decoded. Annotations are saved as append-only versions per photo
 
 **Limits.** The tray works only on its own generated photos, which have orange marker dots at fixed positions. It says
 nothing about real parts.
+
+## 10. Play back real photos
+
+**What it does.** Shows the original photo, saved heat map and model suggestion for three circuit boards.
+
+**When to use it.** On your first visit, or when you want to compare a successful flag with a missed defect and a false alarm.
+
+**How to use it.**
+
+1. Open **Inspect photos** and expand **Real photo playback**. With a keyboard, focus the summary and press Enter.
+2. Compare **Defect flagged**, **Defect missed** and **Good board flagged**. Read their scores and the two thresholds.
+3. Try the [review exercise](../exercises/README.md#review-three-circuit-boards).
+
+**What you see.** The flagged defect scored 23.73, the missed defect 10.37, and the false alarm 17.16. PaDiM passes
+below 10.87 and flags from 14.08. The heat maps show where it found unusual patches. VisA supplies the photo labels.
+
+![The recorded miss and false alarm alongside the flagged board](images/playback.png)
+
+**How it works.** The browser shows files recorded from the frozen VisA run. The recorder checks the data split and
+model hash, reproduces each score, and saves resized photos and overlays. See [`record_playback.py`](../tools/record_playback.py).
+
+**Limits.** Playback uses three selected examples and cannot make a fresh prediction. To score new photos, load a fitted model.
+
+## Fit a model for live inspection
+
+The server checks the files in `artifacts/` when it starts. If **Inspect photos** says no fitted models were found,
+prepare a model with the steps below, restart the server and reload the page. If you already have trusted files, keep
+each category's `manifest.json`, fitted `.npz` files and `validation.json` together. For PaDiM and PatchCore keep
+`backbone.json` beside the ONNX file. Use `DEFECT_ARTIFACTS_DIR` for a different location. The server checks the
+fingerprints in the manifests before loading models. See the [dataset and model register](dataset-register.md).
+
+Run the following from the repository root with the same Python environment used in the quick start. A full clean
+refit was run for the original evaluation on 1 December 2026. The current checks reused those artifacts. Installing
+the optional fitting tools, downloading the datasets and fitting the models afresh were not retested.
+
+```sh
+python -m pip install -r tools/requirements-fit.txt --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+python -m tools.fit_backbone
+python -m tools.data fetch visa
+python -m tools.data prepare visa pcb1 capsules
+python -m tools.pipeline visa pcb1 capsules
+python -m tools.evaluate visa pcb1 --threads 2 --output-dir .local/replay
+```
+
+The first VisA download is about 1.9 GB. The pipeline fits on good training photos and saves thresholds from the
+validation set. After restart, select a kind of part and model and try **Sample photos** or **Add photos**.
+See the [photo protocol](photo-protocol.md) for taking your own pictures.

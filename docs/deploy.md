@@ -11,8 +11,8 @@ The public demo is the same app with `DEFECT_MODE=demo`. In that mode it:
   that allow public display with credit (VisA);
 - shows a banner on every page that says not to upload confidential images.
 
-Nothing here has been deployed. The steps below are written so that someone with a server and a domain can finish in
-about 15 minutes, once the fitted models exist.
+The public demo has no hosted instance. The image includes **Inspect photos → Real photo playback**. That path runs
+without model mounts. Install the fitted VisA artifacts separately to offer live photo inspection.
 
 ## What you need
 
@@ -32,8 +32,15 @@ became healthy, listed only the VisA categories, finished a real two-photo batch
 and passed its health check. **Not run:** Caddy and the HTTPS certificate (they need a public domain and ports 80 and
 443), a real server, and anything on Hugging Face.
 
-The models are not part of the image and not part of the repository. Make them first (see the README, "Fit the
-models"), or copy an `artifacts/` folder you already have.
+On 3 December 2026 the image built again from clean source. `docker image ls` reported 645 MB of disk usage and
+`docker image inspect` reported about 168 MB for the image. With 2 vCPU, 2 GiB RAM, a read-only root and no
+external network, the cold container served playback. A second container with
+the verified PCB1 artifacts mounted read-only completed two PaDiM findings and served both heat maps. Cgroup memory
+was sampled at about 264 MiB after the cold probe and 190 MiB after the live batch. These are two local observations
+and do not measure peak load or hosted capacity.
+
+For live inspection, [fit the models](user-guide.md#fit-a-model-for-live-inspection) or copy a verified `artifacts/`
+folder you already have.
 
 ## Option A: one Linux server with Docker Compose and Caddy (recommended)
 

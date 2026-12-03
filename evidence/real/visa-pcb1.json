@@ -1349,6 +1349,12 @@
         "source": "validation split",
         "version": 1
       },
+      "scoreCoverage": {
+        "defective": 71,
+        "good": 70,
+        "pixelGood": 70,
+        "pixelMasks": 71
+      },
       "unscored": 0
     },
     "patchcore-r18-v1": {
@@ -2684,6 +2690,12 @@
         "low": 1.500436007976532,
         "source": "validation split",
         "version": 1
+      },
+      "scoreCoverage": {
+        "defective": 71,
+        "good": 70,
+        "pixelGood": 70,
+        "pixelMasks": 71
       },
       "unscored": 0
     },
@@ -4585,10 +4597,17 @@
         "source": "validation split",
         "version": 1
       },
+      "scoreCoverage": {
+        "defective": 71,
+        "good": 70,
+        "pixelGood": 70,
+        "pixelMasks": 71
+      },
       "unscored": 0
     }
   },
   "schemaVersion": 1,
+  "skippedModels": {},
   "testImages": 141,
   "trainImages": 904,
   "validationImages": 59

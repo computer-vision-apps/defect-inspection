@@ -1,15 +1,14 @@
 # Quality Bench
 
-[![CI](https://github.com/computer-vision-apps/defect-inspection/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/computer-vision-apps/defect-inspection/actions/workflows/ci.yml)
+[![CI for v3/fixes](https://github.com/computer-vision-apps/defect-inspection/actions/workflows/ci.yml/badge.svg?branch=v3%2Ffixes)](https://github.com/computer-vision-apps/defect-inspection/actions?query=branch%3Av3%2Ffixes)
 
-Quality Bench finds defects in photos of manufactured parts: you upload a photo, it shows where the part looks
-unusual and suggests pass, review or defect, and you make the final call.
+Quality Bench helps you inspect photos of manufactured parts. It highlights unusual regions, suggests pass, review
+or defect, and lets you record the final call.
 
 ![A circuit board photo, its heat map and the model's finding](docs/images/heat-map.png)
 
-*A VisA circuit-board photo scored by PaDiM. The score 23.73 is above the defect threshold 14.08, so the model suggests
-a defect and marks the most unusual region. This is the best-scoring defective photo of that test set. The results
-table shows how often the model gets it wrong.*
+*PaDiM flagged this VisA circuit board at 23.73. See the [recorded miss and false alarm](docs/user-guide.md#10-play-back-real-photos)
+alongside it.*
 
 ## What you can do
 
@@ -24,38 +23,24 @@ table shows how often the model gets it wrong.*
 
 ## Quick start
 
-You need Python 3.13 and Node 22.12 or newer. Tested on Windows 11. On macOS or Linux, replace `.venv/Scripts/python`
-with `.venv/bin/python`.
+You need Python 3.13 and Node 22.12 or newer. The commands below pin the first published real-photo revision.
+On Linux or macOS, replace `.venv/Scripts/python` with `.venv/bin/python`.
 
 ```sh
-git clone https://github.com/computer-vision-apps/defect-inspection.git && cd defect-inspection
+git clone --branch v2/real-product https://github.com/computer-vision-apps/defect-inspection.git
+cd defect-inspection
+git switch --detach 644268664a46aa854e9972901bff27fc1fee9ed7
 python -m venv .venv
 .venv/Scripts/python -m pip install --require-hashes -r backend/requirements.lock.txt
 .venv/Scripts/python -m tools.experiment generate     # computer-generated tray photos, no download
-npm ci && npm run build
+npm ci
+npm run build
 .venv/Scripts/python -m backend.serve                  # then open http://127.0.0.1:8060/
 ```
 
-That gives you the app and the synthetic tray screens. **Inspect photos** needs fitted models: it says so until you
-make some. A public demo is not deployed yet; a link will go here when it is.
-
-### Fit models for real parts
-
-Fitting downloads the VisA photos (1.8 GB) and the ResNet-18 weights, then takes one to six minutes per part and
-model on a laptop CPU (PatchCore about 14 minutes). The data commands and the fitting run for the 2026-12-01 results;
-a full run from a clean clone has not been repeated since.
-
-```sh
-.venv/Scripts/python -m pip install -r tools/requirements-fit.txt --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
-.venv/Scripts/python -m tools.fit_backbone                          # ResNet-18 feature extractor, exported to ONNX
-.venv/Scripts/python -m tools.data fetch visa                       # 1.8 GB, hash-checked
-.venv/Scripts/python -m tools.data prepare visa pcb1 capsules       # official train and test split, plus a validation split
-.venv/Scripts/python -m tools.pipeline visa pcb1 capsules           # fit every model, choose thresholds on validation
-.venv/Scripts/python -m tools.evaluate visa pcb1 --cpu "your CPU"   # score the held-out test photos once
-```
-
-MVTec AD works the same way (`fetch mvtec bottle screw`) but its licence forbids commercial use. See the
-[dataset register](docs/dataset-register.md). Your own photos: [photo protocol](docs/photo-protocol.md).
+If you already have this revision checked out, start at `python -m venv .venv`. In this revision, open **Inspect
+photos → Real photo playback** for three saved VisA cases. The pinned earlier revision opens the synthetic tray
+screens while you [prepare a fitted model for live inspection](docs/user-guide.md#fit-a-model-for-live-inspection).
 
 ## How it works
 
@@ -79,37 +64,38 @@ or defect. A person always decides. See the [architecture](docs/architecture.md)
 
 ## Results
 
-Scored once on photos that were held back, on 1 December 2026. CPU only (AMD Ryzen 7 7840HS, ONNX Runtime 1.32, Python
-3.13), one photo at a time. Data: [VisA](https://github.com/amazon-science/spot-diff) (CC BY 4.0) and
-[MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad) (CC BY-NC-SA 4.0). Thresholds are the defaults
-chosen on separate validation photos. *Missed defects* are defective photos called pass candidates, *good flagged* are
-good photos called defect candidates, and *needs review* counts all photos in the review band.
+Frozen test photos from [VisA](https://github.com/amazon-science/spot-diff) and
+[MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad). Scores and counts were replayed on 3 December
+2026 with unchanged artifacts and thresholds. Median times are from the 1 December run with ONNX Runtime's default
+thread setting on an AMD Ryzen 7 7840HS (Windows 11, Python 3.13, ONNX Runtime 1.32, one photo at a time).
 
 <!-- results:start -->
-| Part | Model | Image AUROC | Pixel AUROC | Missed defects | Good flagged | Needs review | Median time |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| bottle (MVTec AD) | PaDiM | 0.995 | 0.982 | 0/44 | 2/14 | 0/58 | 22 ms |
-| bottle (MVTec AD) | PatchCore | 1.000 | 0.982 | 0/44 | 0/14 | 0/58 | 94 ms |
-| bottle (MVTec AD) | Reference difference | 0.500 | 0.546 | 1/44 | 0/14 | 56/58 | 59 ms |
-| capsules (VisA) | PaDiM | 0.616 | 0.924 | 1/71 | 1/42 | 108/113 | 28 ms |
-| capsules (VisA) | PatchCore | 0.735 | 0.966 | 3/71 | 4/42 | 67/113 | 105 ms |
-| capsules (VisA) | Reference difference | 0.750 | 0.642 | 0/71 | 0/42 | 113/113 | 73 ms |
-| carpet (MVTec AD) | PaDiM | 0.965 | 0.988 | 2/62 | 1/20 | 15/82 | 20 ms |
-| carpet (MVTec AD) | PatchCore | 0.976 | 0.989 | 4/62 | 1/20 | 0/82 | 97 ms |
-| metal_nut (MVTec AD) | PaDiM | 0.978 | 0.973 | 0/64 | 1/15 | 11/79 | 21 ms |
-| metal_nut (MVTec AD) | PatchCore | 1.000 | 0.984 | 0/64 | 1/15 | 2/79 | 95 ms |
-| pcb1 (VisA) | PaDiM | 0.867 | 0.989 | 7/71 | 10/70 | 31/141 | 27 ms |
-| pcb1 (VisA) | PatchCore | 0.916 | 0.996 | 2/71 | 6/70 | 32/141 | 106 ms |
-| pcb1 (VisA) | Reference difference | 0.844 | 0.826 | 1/71 | 13/70 | 45/141 | 40 ms |
-| screw (MVTec AD) | PaDiM | 0.739 | 0.976 | 1/83 | 13/29 | 32/112 | 21 ms |
-| screw (MVTec AD) | PatchCore | 0.961 | 0.991 | 1/83 | 5/29 | 10/112 | 95 ms |
-| screw (MVTec AD) | Reference difference | 0.621 | 0.706 | 3/83 | 9/29 | 62/112 | 39 ms |
+| Part | Model | Image AUROC | Pixel AUROC | Unscored | Missed defects | Good flagged | Needs review | Median time |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bottle (MVTec AD) | PaDiM | 0.995 (44/44 def., 14/14 good) | 0.982 (44/44 masks, 14/14 good) | 0/58 | 0/44 | 2/14 | 0/58 | 22 ms |
+| bottle (MVTec AD) | PatchCore | 1.000 (44/44 def., 14/14 good) | 0.982 (44/44 masks, 14/14 good) | 0/58 | 0/44 | 0/14 | 0/58 | 94 ms |
+| bottle (MVTec AD) | Reference difference | 0.500 (4/44 def., 2/14 good) | 0.546 (4/44 masks, 2/14 good) | 52/58 | 1/44 | 0/14 | 56/58 | 59 ms |
+| capsules (VisA) | PaDiM | 0.616 (71/71 def., 42/42 good) | 0.924 (71/71 masks, 42/42 good) | 0/113 | 1/71 | 1/42 | 108/113 | 28 ms |
+| capsules (VisA) | PatchCore | 0.735 (71/71 def., 42/42 good) | 0.966 (71/71 masks, 42/42 good) | 0/113 | 3/71 | 4/42 | 67/113 | 105 ms |
+| capsules (VisA) | Reference difference | 0.750 (2/71 def., 2/42 good) | 0.642 (2/71 masks, 2/42 good) | 109/113 | 0/71 | 0/42 | 113/113 | 73 ms |
+| carpet (MVTec AD) | PaDiM | 0.965 (62/62 def., 20/20 good) | 0.988 (62/62 masks, 20/20 good) | 0/82 | 2/62 | 1/20 | 15/82 | 20 ms |
+| carpet (MVTec AD) | PatchCore | 0.976 (62/62 def., 20/20 good) | 0.989 (62/62 masks, 20/20 good) | 0/82 | 4/62 | 1/20 | 0/82 | 97 ms |
+| carpet (MVTec AD) | Reference difference | No validation policy | – | – | – | – | – | – |
+| metal_nut (MVTec AD) | PaDiM | 0.978 (64/64 def., 15/15 good) | 0.973 (64/64 masks, 15/15 good) | 0/79 | 0/64 | 1/15 | 11/79 | 21 ms |
+| metal_nut (MVTec AD) | PatchCore | 1.000 (64/64 def., 15/15 good) | 0.984 (64/64 masks, 15/15 good) | 0/79 | 0/64 | 1/15 | 2/79 | 95 ms |
+| metal_nut (MVTec AD) | Reference difference | No validation policy | – | – | – | – | – | – |
+| pcb1 (VisA) | PaDiM | 0.867 (71/71 def., 70/70 good) | 0.989 (71/71 masks, 70/70 good) | 0/141 | 7/71 | 10/70 | 31/141 | 27 ms |
+| pcb1 (VisA) | PatchCore | 0.916 (71/71 def., 70/70 good) | 0.996 (71/71 masks, 70/70 good) | 0/141 | 2/71 | 6/70 | 32/141 | 106 ms |
+| pcb1 (VisA) | Reference difference | 0.844 (71/71 def., 70/70 good) | 0.826 (71/71 masks, 70/70 good) | 0/141 | 1/71 | 13/70 | 45/141 | 40 ms |
+| screw (MVTec AD) | PaDiM | 0.739 (83/83 def., 29/29 good) | 0.976 (83/83 masks, 29/29 good) | 0/112 | 1/83 | 13/29 | 32/112 | 21 ms |
+| screw (MVTec AD) | PatchCore | 0.961 (83/83 def., 29/29 good) | 0.991 (83/83 masks, 29/29 good) | 0/112 | 1/83 | 5/29 | 10/112 | 95 ms |
+| screw (MVTec AD) | Reference difference | 0.621 (44/83 def., 18/29 good) | 0.706 (44/83 masks, 18/29 good) | 50/112 | 3/83 | 9/29 | 62/112 | 39 ms |
 <!-- results:end -->
 
-AUROC is the chance that a random defective photo scores higher than a random good one (0.5 is chance, 1.0 is
-perfect). Full per-part reports, with recall for each defect type, are in [`evidence/real/`](evidence/real/) and on the
-**Results** screen. Results on the computer-generated trays are separate and are not real-world accuracy:
-[synthetic tray notes](docs/synthetic-tray.md).
+Image AUROC ranks scored photos. Pixel AUROC compares heat maps against annotated defect masks and good-photo
+backgrounds. Unscored photos count toward **Needs review**. For example, the capsules reference ranks four scored
+photos at 0.750 and sends all 113 photos to review. A dash marks an unmeasured value. The
+[full reports](evidence/real/) include per-defect counts and thresholds. See also the [synthetic tray results](docs/synthetic-tray.md).
 
 ## Limitations
 
@@ -123,8 +109,8 @@ perfect). Full per-part reports, with recall for each defect type, are in [`evid
   sits the same way every time, and cannot align `metal_nut`, `carpet` or most `capsules` photos at all.
 - Speed was measured on one laptop. Nothing was measured on a server or a GPU, and there are no field measurements.
 - It is a decision aid, not a certified inspection system.
-- Not done: a public demo is not deployed (the container was built and run locally, but not behind HTTPS), a
-  screen-reader pass has not been made, and fitting from your own photo folders is not implemented yet.
+- Public HTTPS, physical-device accessibility and screen-reader use are untested. Fitting from private photo folders
+  is unavailable. You can inspect your own photos with an existing compatible model.
 
 ## Project layout
 
@@ -142,14 +128,18 @@ docs/           user guide, architecture, learning guide, dataset register, depl
 
 ```sh
 .venv/Scripts/python -m pip install --require-hashes -r backend/requirements-dev.lock.txt
-.venv/Scripts/python -m ruff check . && .venv/Scripts/python -m mypy
-.venv/Scripts/python -m pytest --cov            # API and detector tests, no downloads needed
-npm run typecheck && npm run lint && npm run build
+.venv/Scripts/python -m ruff check .
+.venv/Scripts/python -m mypy
+.venv/Scripts/python -m pytest --cov --cov-fail-under=65
+npm run typecheck
+npm run lint
+npm run build
 npm run test:e2e                                 # Chromium or Edge; starts its own server on port 18060
 .venv/Scripts/python -m pytest -m exercise exercises   # your turn: these fail until you write the code
 ```
 
-CI runs the same checks on every pull request. There are no releases yet.
+The workflow runs Python, web and Chromium checks on pull requests and pushes to `main` or `v3/fixes`.
+The branch badge shows a result after the first hosted run. There are no releases or hosted demo yet.
 
 ## Documentation
 
@@ -161,7 +151,8 @@ CI runs the same checks on every pull request. There are no releases yet.
 The code is MIT licensed ([LICENSE](LICENSE)). The photos and the fitted models keep their own licences.
 
 - **VisA**: Zou, Jeong, Pemula, Zhang, Dabeer, "SPot-the-Difference Self-Supervised Pre-training for Anomaly
-  Detection and Segmentation", ECCV 2022. CC BY 4.0. The screenshots use VisA photos.
+  Detection and Segmentation", ECCV 2022. The screenshots and playback resize and overlay these photos.
+  [Source](https://github.com/amazon-science/spot-diff#license) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **MVTec AD**: Bergmann, Fauser, Sattlegger, Steger, "A Comprehensive Real-World Dataset for Unsupervised Anomaly
   Detection", CVPR 2019. Copyright MVTec Software GmbH, CC BY-NC-SA 4.0. Models fitted on it are for non-commercial
   use and are not committed or served by the public demo.

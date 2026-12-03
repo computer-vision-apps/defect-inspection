@@ -4,6 +4,7 @@ import {active, api, TRAY, type AppConfig, type Category, type Disposition, type
 import {datasetName, date, message, score, t} from './copy';
 import {RealEvidence, RealFindings, type Names} from './evidence';
 import {PageTitle, ReviewForm} from './inspection';
+import {Playback} from './playback';
 import type {Prefill} from './results';
 import {SamplePanel, UploadPanel} from './sources';
 
@@ -29,6 +30,8 @@ export function PhotosScreen({reconnect, onOffline, prefill, onPrefillUsed}: {
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
   const lastSubmission = useRef<{payload: string; key: string} | undefined>(undefined);
+  const uploadPicker = useRef<HTMLInputElement>(null);
+  const restorePicker = useRef(false);
   const wanted = useRef(prefill);
   const category = categories?.find(item => item.id === categoryId);
   const model = category?.models.find(item => item.version === modelVersion);
@@ -119,6 +122,13 @@ export function PhotosScreen({reconnect, onOffline, prefill, onPrefillUsed}: {
   const names: Names = Object.fromEntries(uploads.map(item => [item.id, item.name]));
   const limit = config?.itemsPerJob ?? 24;
 
+  useEffect(() => {
+    if (restorePicker.current && !busy) {
+      restorePicker.current = false;
+      uploadPicker.current?.focus();
+    }
+  }, [busy]);
+
   function chooseCategory(id: string) {
     if (id === categoryId) return; // nothing changed, so nothing is re-fetched: keep what is already loaded
     setCategoryId(id);
@@ -159,12 +169,16 @@ export function PhotosScreen({reconnect, onOffline, prefill, onPrefillUsed}: {
     setBusy(false);
   }
 
-  async function remove(id: string) {
+  async function remove(item: Upload) {
+    if (!window.confirm(t('confirmRemovePhoto', {name: item.name}))) return;
     setBusy(true);
+    setError('');
     try {
-      await api.removeUpload(id);
-      setUploads(items => items.filter(item => item.id !== id));
-      setPicked(items => items.filter(asset => asset !== id));
+      await api.removeUpload(item.id);
+      restorePicker.current = true;
+      setUploads(items => items.filter(upload => upload.id !== item.id));
+      setPicked(items => items.filter(asset => asset !== item.id));
+      setStatus(t('removedPhoto', {name: item.name}));
     } catch (exc) {
       setError(fail(exc));
     } finally {
@@ -215,6 +229,7 @@ export function PhotosScreen({reconnect, onOffline, prefill, onPrefillUsed}: {
     <PageTitle title={t('photosTitle')} intro={t('photosIntro')} badge="realBadge"/>
     {error && <p className="notice error" role="alert">{error}</p>}
     <p className="visually-hidden" role="status">{status}</p>
+    <Playback/>
     {categories?.length === 0 ? <p className="notice" role="status">{t('noModels')}</p> :
       !category || !config ? <p role="status">{error ? t('absent') : t('load')}</p> : <>
       <section className="panel setup" aria-label={t('batchSetup')}>
@@ -237,7 +252,7 @@ export function PhotosScreen({reconnect, onOffline, prefill, onPrefillUsed}: {
       <p className="muted">{t('productInfo', {dataset: datasetName(category.dataset),
         license: category.license, count: category.trainImages})} {model && t(`familyHelp_${model.family}`)}</p>
       <UploadPanel config={config} uploads={uploads} picked={picked} busy={busy} onToggle={toggle}
-        onFiles={files => void addFiles(files)} onRemove={id => void remove(id)}/>
+        inputRef={uploadPicker} onFiles={files => void addFiles(files)} onRemove={item => void remove(item)}/>
       <SamplePanel category={category} samples={samples} picked={picked} onToggle={toggle}/>
       {picked.length === 0 && !job && <p className="muted">{t('photosEmpty')}</p>}
       {job && <>

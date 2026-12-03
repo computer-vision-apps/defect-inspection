@@ -22,3 +22,10 @@ The tests are excluded from the normal test run and from CI, so they stay red un
 
 Compare your AUROC with `backend/inspection/ranking.py` and your thresholds with `backend/inspection/policy.py` only
 after your tests pass.
+
+## Review three circuit boards
+
+Open **Inspect photos → Real photo playback**. The boards have PaDiM scores of 23.73, 10.37 and 17.16. The policy
+passes below 10.87 and flags from 14.08. For each board, write down whether you would accept, reject or hold it, what
+you would check on the physical board, and what information could change your decision. Then decide which error
+would cost more in your inspection process and what you would measure before changing either threshold.

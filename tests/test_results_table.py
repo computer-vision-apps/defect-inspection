@@ -17,8 +17,21 @@ def report(category: str = "mvtec-bottle", models: dict | None = None) -> dict:
 def test_each_model_becomes_one_row_with_counts_and_their_denominators():
     table = render([report()])
     rows = [line for line in table.splitlines() if line.startswith("| bottle")]
-    assert rows == ["| bottle (MVTec AD) | PaDiM | 0.995 | 0.982 | 0/44 | 2/14 | 3/58 | 29 ms |"]
+    assert rows == ["| bottle (MVTec AD) | PaDiM | 0.995 | 0.982 | – | 0/44 | 2/14 | 3/58 | 29 ms |"]
     assert table.splitlines()[0].startswith("| Part | Model | Image AUROC | Pixel AUROC |")
+
+
+def test_unscored_images_and_missing_pixel_masks_remain_visible_beside_rankings():
+    fixture = report()
+    model = fixture["models"]["padim-r18-v1"]
+    model["unscored"] = 52
+    model["scoreCoverage"] = {"defective": 5, "good": 1, "pixelMasks": 4, "pixelGood": 1}
+    fixture["skippedModels"] = {"reference-orb-v1": {"family": "reference", "reason": "no_validation_policy"}}
+    table = render([fixture])
+    assert "0.995 (5/44 def., 1/14 good)" in table
+    assert "0.982 (4/44 masks, 1/14 good)" in table
+    assert "52/58" in table
+    assert "No validation policy" in table
 
 
 def test_rows_are_sorted_by_part_then_model_and_a_missing_score_is_shown_as_a_dash():

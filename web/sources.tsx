@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useState, type Ref} from 'react';
 import {samplePhoto, uploadPhoto, type AppConfig, type Category, type Sample, type Upload} from './api';
 import {datasetName, t} from './copy';
 
@@ -6,9 +6,9 @@ const megabytes = (bytes: number) => (bytes / 1024 / 1024).toFixed(bytes % (1024
 
 type Toggle = (asset: string) => void;
 
-export function UploadPanel({config, uploads, picked, busy, onToggle, onFiles, onRemove}: {
+export function UploadPanel({config, uploads, picked, busy, inputRef, onToggle, onFiles, onRemove}: {
   config: AppConfig; uploads: Upload[]; picked: string[]; busy: boolean; onToggle: Toggle;
-  onFiles: (files: File[]) => void; onRemove: (id: string) => void;
+  inputRef: Ref<HTMLInputElement>; onFiles: (files: File[]) => void; onRemove: (item: Upload) => void;
 }) {
   const help = config.ttlMinutes === null ? 'uploadHelp' : 'uploadHelpDemo';
   return <section className="panel spaced" aria-labelledby="upload-title">
@@ -16,7 +16,7 @@ export function UploadPanel({config, uploads, picked, busy, onToggle, onFiles, o
     <p className="muted">{t(help, {size: megabytes(config.maxUploadBytes), count: config.itemsPerJob,
       minutes: config.ttlMinutes ?? 0})}</p>
     <label className="file-pick">{t('chooseFiles')}
-      <input type="file" accept="image/png,image/jpeg" multiple disabled={busy}
+      <input ref={inputRef} type="file" accept="image/png,image/jpeg" multiple disabled={busy}
         onChange={event => {
           onFiles(Array.from(event.target.files ?? []));
           event.target.value = '';
@@ -28,7 +28,7 @@ export function UploadPanel({config, uploads, picked, busy, onToggle, onFiles, o
           onChange={() => onToggle(item.id)} aria-label={t('pickPhoto', {name: item.name})}/>
           <span className="name">{item.name}</span></label>
         <span className="muted">{t('uploadSize', {width: item.width, height: item.height})}</span></div>
-        <button className="text-button" disabled={busy} onClick={() => onRemove(item.id)}
+        <button className="text-button" disabled={busy} onClick={() => onRemove(item)}
           aria-label={t('removePhoto', {name: item.name})}>{t('removeAction')}</button>
       </li>)}</ul>}
   </section>;

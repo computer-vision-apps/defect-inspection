@@ -150,6 +150,10 @@ th { font-weight: 690; }
 .thumb-list img, .thumb-grid img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 5px; background: #22252b; }
 .name { overflow-wrap: anywhere; font-weight: 650; }
 .real-photos .photo-grid img { aspect-ratio: auto; max-height: 440px; }
+.playback-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.playback-case { min-width: 0; }
+.playback-case .photo-grid img { aspect-ratio: auto; }
+.coverage-count { display: block; }
 .verdict { margin: 4px 0 8px; font-weight: 600; }
 .samples summary { padding: 4px 0; }
 .demo-banner { margin: 0; padding: 10px 32px; background: #fff0cb; color: #4d3305; border-bottom: 1px solid #e3c36e; font-weight: 650; text-align: center; }

@@ -267,6 +267,7 @@ test('choosing the part that is already selected keeps its sample photos', async
 });
 
 test('with no fitted models the photo screen says so instead of loading forever', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 720});
   await page.route('**/api/v1/categories', async route => {
     const real = await (await route.fetch()).json() as {kind: string}[];
     await route.fulfill({json: real.filter(item => item.kind === 'synthetic')});
@@ -275,6 +276,45 @@ test('with no fitted models the photo screen says so instead of loading forever'
   await expect(page.getByRole('heading', {name: 'Inspect photos', level: 1})).toBeVisible();
   await expect(page.getByText('No fitted models were found.')).toBeVisible();
   await expect(page.getByText('Loading workspace…')).toHaveCount(0);
+  const playback = page.locator('summary').filter({hasText: 'Real photo playback'});
+  await playback.focus();
+  await expect(playback).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Recorded results for three VisA circuit boards.', {exact: false})).toBeVisible();
+  const maps = page.getByRole('img', {name: /Recorded heat map for/});
+  await expect(maps).toHaveCount(3);
+  for (const map of await maps.all()) {
+    await map.scrollIntoViewIfNeeded();
+    await expect.poll(() => map.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(400);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const a11y = await new AxeBuilder({page}).include('.playback')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(a11y.violations).toEqual([]);
   await page.getByRole('button', {name: 'Thresholds', exact: true}).click();
   await expect(page.getByText('No fitted models were found.')).toBeVisible();
+});
+
+test('cancelling removal keeps the upload and confirming deletes it across reloads', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 720});
+  await openPhotos(page);
+  await page.getByLabel('Add photos').setInputFiles(resolve(photos, 'good-board.png'));
+  const remove = page.getByRole('button', {name: 'Remove good-board.png'});
+  await expect(remove).toBeVisible();
+  const original = await page.getByRole('img', {name: 'good-board.png', exact: true}).getAttribute('src');
+  expect(original).toBeTruthy();
+  const dismissed = page.waitForEvent('dialog').then(dialog => dialog.dismiss());
+  await remove.focus();
+  await page.keyboard.press('Enter');
+  await dismissed;
+  await expect(remove).toBeFocused();
+  await expect(remove).toBeVisible();
+  const accepted = page.waitForEvent('dialog').then(dialog => dialog.accept());
+  await page.keyboard.press('Enter');
+  await accepted;
+  await expect(page.getByLabel('Add photos')).toBeFocused();
+  await expect(page.getByText('No photos yet.')).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('No photos yet.')).toBeVisible();
+  expect((await page.request.get(original!)).status()).toBe(404);
 });

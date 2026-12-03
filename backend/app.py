@@ -157,8 +157,10 @@ def install_pages(app: FastAPI) -> None:
             return JSONResponse({"code": "build_workspace"}, status_code=503)
         return FileResponse(DIST / "index.html")
 
-    if (DIST / "assets").is_dir():
-        app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="workspace-assets")
+    for folder in ("assets", "playback"):
+        directory = DIST / folder
+        if directory.is_dir():
+            app.mount(f"/{folder}", StaticFiles(directory=directory), name=f"workspace-{folder}")
 
 
 app = create_app()

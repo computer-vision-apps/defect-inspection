@@ -42,6 +42,7 @@ export type Validation = {category: string; model: string; images: ValidationIma
 export type AppConfig = {mode: 'local' | 'demo'; maxUploadBytes: number; itemsPerJob: number; ttlMinutes: number | null};
 export type RealModelResult = {family: Family; artifactSha256: string; imageAuroc: number | null;
   pixelAuroc: number | null; unscored: number; policy: {version: number; low: number; high: number; source: string};
+  scoreCoverage?: {defective: number; good: number; pixelMasks: number; pixelGood: number};
   operatingPoint: Counts; byDefect: Record<string, {images: number; passed: number; review: number; flagged: number;
     flaggedRecall: number; caughtRecall: number}>;
   latency: {p50Ms: number; p95Ms: number; images: number; inputSize: number};
@@ -50,7 +51,8 @@ export type RealModelResult = {family: Family; artifactSha256: string; imageAuro
 export type RealEvaluation = {category: string; dataset: string; datasetCategory: string; license: string;
   evaluatedAt: string; testImages: number; trainImages: number; validationImages: number;
   environment: {cpu: string; python: string; onnxruntime: string; peakWorkingSetMiB: number | null};
-  models: Record<string, RealModelResult>};
+  models: Record<string, RealModelResult>;
+  skippedModels?: Record<string, {family: Family; reason: 'no_validation_policy'}>};
 export type Annotation = {version: number; label: AnnotationLabel; box: Box; note: string; createdAt: string};
 export type Metrics = {total: number; acceptable: number; defective: number; falseAccepts: number; falseRejects: number;
   reviewRequired: number; falseAcceptRate: number | null; falseRejectRate: number | null; reviewRate: number;

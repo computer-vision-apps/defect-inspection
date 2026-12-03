@@ -21,9 +21,16 @@ function failures(result: RealModelResult): Failure[] {
 
 function ModelRow({version, result}: {version: string; result: RealModelResult}) {
   const op = result.operatingPoint;
+  const coverage = result.scoreCoverage;
   return <tr>
     <th scope="row">{t(`family_${result.family}`)}<span className="muted"> · {version}</span></th>
-    <td>{fixed3(result.imageAuroc)}</td><td>{fixed3(result.pixelAuroc)}</td>
+    <td>{fixed3(result.imageAuroc)}{coverage && <small className="coverage-count">
+      {t('imageCoverage', {defective: ratio(coverage.defective, op.defective), good: ratio(coverage.good, op.good)})}
+    </small>}</td>
+    <td>{fixed3(result.pixelAuroc)}{coverage && <small className="coverage-count">
+      {t('pixelCoverage', {masks: ratio(coverage.pixelMasks, op.defective), good: ratio(coverage.pixelGood, op.good)})}
+    </small>}</td>
+    <td>{ratio(result.unscored, op.total)}</td>
     <td>{ratio(op.falseAccepts, op.defective)}</td><td>{ratio(op.falseRejects, op.good)}</td>
     <td>{ratio(op.reviewRequired, op.total)}</td>
     <td>{t('milliseconds', {value: Math.round(result.latency.p50Ms)})}</td>
@@ -56,10 +63,13 @@ function Report({category, report, onInspect}: {
     </div>
     <ScrollRegion label={t('resultsTitle')}><table>
       <thead><tr><th>{t('modelColumn')}</th><th>{t('imageAuroc')}</th><th>{t('pixelAuroc')}</th>
+        <th>{t('unscoredPhotos')}</th>
         <th>{t('missedDefects')}</th><th>{t('flaggedGood')}</th><th>{t('sentToReview')}</th>
         <th>{t('medianTime')}</th><th>{t('slowTime')}</th></tr></thead>
       <tbody>{entries.map(([version, result]) => <ModelRow key={version} version={version} result={result}/>)}</tbody>
     </table></ScrollRegion>
+    {Object.entries(report.skippedModels ?? {}).map(([version, entry]) =>
+      <p className="muted" key={version}>{t('skippedEvaluation', {model: t(`family_${entry.family}`), version})}</p>)}
     {entries.map(([version, result]) => {
       const list = failures(result);
       return <details key={version}><summary>{t(`family_${result.family}`)} · {t('byDefectType')}</summary>

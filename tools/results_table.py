@@ -13,7 +13,7 @@ REPORTS = ROOT / "evidence" / "real"
 MARKERS = ("<!-- results:start -->", "<!-- results:end -->")
 DATASETS = {"visa": "VisA", "mvtec": "MVTec AD"}
 FAMILIES = {"padim": "PaDiM", "patchcore": "PatchCore", "reference": "Reference difference"}
-HEADER = ["Part", "Model", "Image AUROC", "Pixel AUROC", "Missed defects", "Good flagged", "Needs review",
+HEADER = ["Part", "Model", "Image AUROC", "Pixel AUROC", "Unscored", "Missed defects", "Good flagged", "Needs review",
           "Median time"]
 
 
@@ -21,21 +21,32 @@ def _score(value: float | None) -> str:
     return "–" if value is None else f"{value:.3f}"
 
 
-def _row(report: dict, version: str, model: dict) -> str:
+def _row(report: dict, model: dict) -> str:
     op = model["operatingPoint"]
     part = f"{report['datasetCategory']} ({DATASETS[report['dataset']]})"
-    cells = [part, FAMILIES[model["family"]], _score(model["imageAuroc"]), _score(model["pixelAuroc"]),
+    image, pixel = _score(model["imageAuroc"]), _score(model["pixelAuroc"])
+    if coverage := model.get("scoreCoverage"):
+        image += f" ({coverage['defective']}/{op['defective']} def., {coverage['good']}/{op['good']} good)"
+        pixel += f" ({coverage['pixelMasks']}/{op['defective']} masks, {coverage['pixelGood']}/{op['good']} good)"
+    unscored = f"{model['unscored']}/{op['total']}" if "unscored" in model else "–"
+    cells = [part, FAMILIES[model["family"]], image, pixel, unscored,
              f"{op['falseAccepts']}/{op['defective']}", f"{op['falseRejects']}/{op['good']}",
              f"{op['reviewRequired']}/{op['total']}", f"{model['latency']['p50Ms']:.0f} ms"]
     return "| " + " | ".join(cells) + " |"
 
 
 def render(reports: list[dict]) -> str:
-    lines = ["| " + " | ".join(HEADER) + " |", "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
-    rows = sorted(((report["datasetCategory"], report["dataset"], version, report, model)
-                   for report in reports for version, model in report["models"].items()),
+    lines = ["| " + " | ".join(HEADER) + " |", "| --- | --- |" + " ---: |" * (len(HEADER) - 2)]
+    rows = sorted(((report["datasetCategory"], report["dataset"], version, report, model, skipped)
+                   for report in reports for model_map, skipped in ((report["models"], False),
+                       (report.get("skippedModels", {}), True)) for version, model in model_map.items()),
                   key=lambda item: item[:3])
-    lines += [_row(report, version, model) for _, _, version, report, model in rows]
+    for part, dataset, _, report, model, skipped in rows:
+        if skipped:
+            lines.append(f"| {part} ({DATASETS[dataset]}) | {FAMILIES[model['family']]} | No validation policy |"
+                         + " – |" * (len(HEADER) - 3))
+        else:
+            lines.append(_row(report, model))
     return "\n".join(lines)
 
 

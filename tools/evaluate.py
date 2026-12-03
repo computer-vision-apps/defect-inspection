@@ -44,11 +44,10 @@ def by_defect(rows: list[Scored], low: float, high: float) -> dict:
             for name, e in sorted(table.items())}
 
 
-def pixel_auroc(rows: list[Scored]) -> float | None:
-    maps = [r.standard_map for r in rows if r.standard_map is not None and r.standard_mask is not None]
-    masks = [r.standard_mask for r in rows if r.standard_map is not None and r.standard_mask is not None]
-    if not maps:
+def pixel_auroc(eligible: list[tuple[bool, np.ndarray, np.ndarray]]) -> float | None:
+    if not eligible:
         return None
+    _, maps, masks = zip(*eligible, strict=True)
     return ranking.auroc(np.stack(maps).ravel(), np.stack(masks).ravel())
 
 
@@ -58,15 +57,21 @@ def latency(rows: list[Scored]) -> dict:
             "images": len(rows), "inputSize": STANDARD}
 
 
-def evaluate_model(version: str, scored: list[Scored], default: dict) -> dict:
+def evaluate_model(scored: list[Scored], default: dict) -> dict:
     low, high = default["low"], default["high"]
     scores = [r.score for r in scored]
     flags = [r.sample.is_defect for r in scored]
     usable = [(r.score, r.sample.is_defect) for r in scored if r.score is not None]
+    eligible = [(r.sample.is_defect, r.standard_map, r.standard_mask) for r in scored
+                if r.standard_map is not None and r.standard_mask is not None]
+    scored_defects = sum(defect for _, defect in usable)
+    pixel_masks = sum(defect for defect, _, _ in eligible)
     return {
         "imageAuroc": ranking.auroc(np.array([s for s, _ in usable]), np.array([d for _, d in usable])),
-        "pixelAuroc": pixel_auroc(scored),
-        "unscored": sum(r.score is None for r in scored),
+        "pixelAuroc": pixel_auroc(eligible),
+        "unscored": len(scored) - len(usable),
+        "scoreCoverage": {"defective": scored_defects, "good": len(usable) - scored_defects,
+                          "pixelMasks": pixel_masks, "pixelGood": len(eligible) - pixel_masks},
         "policy": {"version": 1, "low": low, "high": high, "source": "validation split"},
         "operatingPoint": policy.count(scores, flags, low, high).as_dict(),
         "byDefect": by_defect(scored, low, high),
@@ -90,14 +95,15 @@ def evaluate(dataset: str, category: str, args: argparse.Namespace) -> dict:
     validation = json.loads((record.directory / "validation.json").read_bytes())
     if validation["dataManifestSha256"] != data.manifest_sha256:
         raise SystemExit("validation.json was calibrated on different data; run tools.calibrate again")
-    models = {}
+    models, skipped = {}, {}
     for version, entry in record.models.items():
         default = validation["models"][version]["default"]
         if default is None:
             print(f"{record.id} {version}: skipped, it has no policy because no validation photo could be scored")
+            skipped[version] = {"family": entry.family, "reason": "no_validation_policy"}
             continue
         scored = score_samples(library.detector(record.id, version), data, test, keep_maps=True)
-        result = evaluate_model(version, scored, default)
+        result = evaluate_model(scored, default)
         result.update({"family": entry.family, "artifactSha256": entry.sha256})
         models[version] = result
         op = result["operatingPoint"]
@@ -112,10 +118,10 @@ def evaluate(dataset: str, category: str, args: argparse.Namespace) -> dict:
         "environment": {"cpu": args.cpu, "python": platform.python_version(), "onnxruntime": ort.__version__,
                         "numpy": np.__version__, "opencv": cv.__version__, "onnxThreads": args.threads,
                         "peakWorkingSetMiB": peak_working_set_mib()},
-        "models": models,
+        "models": models, "skippedModels": skipped,
     }
-    REPORTS.mkdir(parents=True, exist_ok=True)
-    (REPORTS / f"{record.id}.json").write_bytes(json_bytes(report))
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    (args.output_dir / f"{record.id}.json").write_bytes(json_bytes(report))
     return report
 
 
@@ -127,6 +133,7 @@ def main() -> None:
     parser.add_argument("--artifacts", type=Path, default=ARTIFACTS)
     parser.add_argument("--cpu", default=platform.processor())
     parser.add_argument("--threads", type=int, default=0, help="ONNX Runtime threads; 0 lets it choose")
+    parser.add_argument("--output-dir", type=Path, default=REPORTS, help="write replays outside the checked-in reports")
     args = parser.parse_args()
     evaluate(args.dataset, args.category, args)
 

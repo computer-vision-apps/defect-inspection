@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, v3/fixes]
   pull_request:
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
       - name: Generate the synthetic tray photos
         run: python -m tools.experiment generate
       - name: Tests with coverage gate
-        run: pytest --cov --cov-report=term --cov-fail-under=50
+        run: python -m pytest --cov --cov-report=term --cov-fail-under=65
 
   web:
     name: Types, lint and build

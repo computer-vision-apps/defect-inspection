@@ -791,6 +791,12 @@
         "source": "validation split",
         "version": 1
       },
+      "scoreCoverage": {
+        "defective": 64,
+        "good": 15,
+        "pixelGood": 15,
+        "pixelMasks": 64
+      },
       "unscored": 0
     },
     "patchcore-r18-v1": {
@@ -1569,10 +1575,22 @@
         "source": "validation split",
         "version": 1
       },
+      "scoreCoverage": {
+        "defective": 64,
+        "good": 15,
+        "pixelGood": 15,
+        "pixelMasks": 64
+      },
       "unscored": 0
     }
   },
   "schemaVersion": 1,
+  "skippedModels": {
+    "reference-orb-v1": {
+      "family": "reference",
+      "reason": "no_validation_policy"
+    }
+  },
   "testImages": 79,
   "trainImages": 220,
   "validationImages": 36

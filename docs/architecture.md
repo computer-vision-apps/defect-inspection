@@ -58,6 +58,7 @@ retention limits and request limits. See [deployment](#10-deployment).
 | Synthetic tray | The original anchor-based pipeline and generated fixtures | [`synthetic/`](../backend/inspection/synthetic/) |
 | Tools | Data download, fitting, calibration, evaluation, result table | [`tools/`](../tools/) |
 | Web | React app, one screen per feature | [`web/`](../web/), text in [`public/defect-inspection.model.json`](../public/defect-inspection.model.json) |
+| Playback | Static, precomputed VisA PCB1 cases with source, split, model and output hashes | [`playback.tsx`](../web/playback.tsx), [`record_playback.py`](../tools/record_playback.py) |
 
 Modules depend downwards: routes use the store and inspector, the inspector uses categories and detectors, detectors
 use only NumPy, OpenCV and ONNX Runtime. Detectors do not import the web layer or the store.
@@ -252,13 +253,15 @@ other visitors of the same demo, and anyone who can reach the port.
 | --- | --- |
 | Reachability | The server binds to `127.0.0.1` and refuses any other address unless `DEFECT_MODE=demo`. Host, Origin and Fetch Metadata headers are checked, which blocks other web pages from driving the local app. |
 | Ownership | Every record is stored under the hash of the cookie. Cross-browser reads, writes and deletes return 404; tests cover uploads, jobs, reviews and policies. |
+| Upload deletion | The browser confirms the action, then the server removes the source upload for that session. Batch results and derived images follow the batch retention rules. |
 | Input | Content type and declared length are checked before the body is read, the body is capped while streaming, image dimensions come from the header before decoding, and file names are decoded and stripped to a safe display name. No archives are accepted. |
 | Models | Hash-checked before parsing, no pickle, at most 512 MB. |
 | Demo mode | Allowed hosts, `Secure` cookie, HSTS, 30-minute retention, per-visitor rate limit and a cap on concurrent heavy requests before any decoding, bounded limiter state that refuses rather than evicts when full, trusted-proxy handling for `X-Forwarded-For`, and no category or sample from a non-commercial licence. |
 | Headers | Content security policy `default-src 'self'`, `nosniff`, no framing, no referrer, `no-store`. |
 
-Data leaving the machine: **none**. The app makes no outbound requests. The fitting tools download datasets and the
-backbone weights once (see the register). Logs contain no photo content or request bodies.
+The app loads its scripts, photos and saved playback from its own server. Clicking the playback attribution opens
+the dataset or licence website. The fitting tools download datasets and backbone weights (see the
+[register](dataset-register.md)). Logs contain no photo content or request bodies.
 
 Not covered: a hostile image library bug (decoding uses OpenCV), distributed flooding, multi-process rate limits and
 accounts. The public demo asks visitors not to upload confidential photos. This is not a security certification.
@@ -268,7 +271,7 @@ accounts. The public demo asks visitors not to upload confidential photos. This 
 ```sh
 python -m ruff check .
 python -m mypy
-python -m pytest --cov            # unit and API tests; the CI gate is 50% total coverage
+python -m pytest --cov --cov-fail-under=65
 npm run typecheck && npm run lint && npm run build
 npm run test:e2e                  # Playwright; builds a demo category first, no downloads
 ```
@@ -297,7 +300,8 @@ container image was built and run locally on 2026-12-01 (see deploy.md for what 
 | PaDiM | Fitted on good photos only, scores by Mahalanobis distance | `detection/padim.py`, `tools/fit.py` | Verified | Test against NumPy definition; real evaluation | Weak on `capsules` |
 | PatchCore | Bounded coreset bank, nearest-neighbour score | `detection/patchcore.py` | Verified | Test against a brute-force nearest neighbour; real evaluation on six parts | Slow to fit and about four times slower per photo than PaDiM |
 | Thresholds per part and model, versioned | Chosen on validation, saved without overwriting | `policy.py`, `policies.py`, `web/thresholds.tsx` | Verified | API and browser tests | Small validation sets |
-| Held-out real results | AUROC, counts with denominators, recall by defect, latency | `tools/evaluate.py`, `evidence/real/` | Verified | Ran once per part on the frozen test split | One CPU only; no field data |
+| Held-out real results | AUROC with scored-photo and mask counts, abstentions, review fraction and skipped models | `tools/evaluate.py`, `evidence/real/` | Verified | Original measures reproduced across 16 pairs, with two missing validation policies | Test cases viewed for playback; no tuning based on them |
+| First real example | Shows a flagged board, a miss and a false alarm without fitted weights | `web/playback.tsx`, `public/playback/` | Verified locally | Reproduced three scores from the registered VisA artifacts; browser opens saved cases when models are absent | Playback illustrates three selected outcomes |
 | Anomaly library comparison | anomalib cross-check | none | Not done | n/a | Own implementation not compared with a reference library |
 | Upload with byte and pixel limits, no archives | Limits enforced while streaming | `boundary.py`, `uploads.py` | Verified | API tests, header-fuzz cases | Decoder bugs |
 | Public demo mode | Retention, rate limits, banner, host allow-list | `settings.py`, `admission.py`, `boundary.py` | Verified locally | Tests; smoke run on this computer (127.0.0.1) | Not deployed |
@@ -330,3 +334,22 @@ target for new code. The tools were checked by running them on the real data.
 
 Not done: a cross-check against anomalib, a manual screen-reader pass, the Caddy and HTTPS path, a real server, field
 measurements of load time, and anything on Hugging Face.
+
+### 3 December 2026
+
+The starting revision was `6442686`, which already contained `main` at `bb306a0`. A fresh checkout of the pinned
+revision opened on Windows at both 1440 and 320 CSS px. Verification of the updated files used Windows 11 with
+Python 3.13.15 and Node 22.13.1, and a clean Debian container with Python 3.13.18 and Node 22.23.5.
+
+| Check | Command or workflow | Result |
+| --- | --- | --- |
+| Python and locks | Hash-locked runtime and development installs, `pip check`, `ruff check .`, `mypy`, `python -m pytest --cov --cov-fail-under=65` | Windows 126 passed, 69.62% combined coverage. Clean Linux 125 passed, 1 skipped for VisA files, 67.79%. Both exclude 21 learner exercises. The bare `pytest` entry point failed to import the backend in the clean Linux checkout, so CI now uses `python -m pytest`. |
+| Web and browser | `npm ci`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run test:e2e` | 13 Edge and 13 Chromium tests passed. They cover session denial, invalid input, playback images, upload deletion and reflow. A separate Edge pass at 1440 and 320 CSS px exercised genuine missing-model startup, real VisA scoring, cancel, retry and saving a disposition. |
+| Real test replay | `python -m tools.evaluate <dataset> <category> --threads 2 --output-dir .local/replay` for all six manifest pairs, then `python -m tools.results_table` | All 16 rankings, score availability and decision counts reproduced. The two skipped reference models lacked a validation policy. Thresholds and artifacts matched the original. Replay p50s ranged from 55 to 278 ms during parallel checks. The README retains the original run's medians. |
+| Curated media | `python -m tools.record_playback`, digest checks and review of the desktop and narrow layouts | Six VisA WebP files total about 610 kB. Their hashes and source photo hashes are recorded. No EXIF or XMP chunks. No MVTec photos or weights in the image. |
+| Dependency and source scan | `npm audit --json`, wording and link tests, a source/history scan with synthetic positive and negative examples | No npm advisories returned. No wording hits. The source scan found the Windows user path in old lockfile history and none in the current tree. The branch badge has no hosted run yet. |
+| Container | Docker build from clean source, then a run with no external network and a read-only filesystem | User ID 1000. Cold start served the playback. A VisA-only mount completed two PaDiM findings and served their overlays. The container rejected an unrelated Host header. See [deployment notes](deploy.md). |
+
+Coverage is below 90% for the full Python suite. Fitting, download preparation and evaluator command paths are the
+largest gaps. The recorded replay uses existing fitted files. Physical screen-reader and phone checks, untuned
+production data, fitting from a private photo folder and hosted HTTPS remain unverified.
