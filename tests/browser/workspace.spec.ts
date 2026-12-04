@@ -102,8 +102,10 @@ test('evaluation comparison, validation policies and held-out failure example', 
 test('320-pixel reflow and keyboard navigation', async ({page}) => {
   await page.setViewportSize({width: 320, height: 720});
   await page.goto('/');
+  const skip = page.getByRole('link', {name: 'Skip to workspace'});
+  await expect(skip).toBeAttached();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', {name: 'Skip to workspace'})).toBeFocused();
+  await expect(skip).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
   await openTray(page);
