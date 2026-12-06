@@ -1,18 +1,24 @@
-import {useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {active, api, type Dataset, type Job, type JobSummary, type Model} from './api';
+import {active, api, type AppConfig, type Dataset, type Job, type JobSummary, type Model} from './api';
 import {t} from './copy';
 import {Inspection} from './inspection';
 import {DatasetScreen} from './dataset';
 import {EvaluationScreen} from './evaluation';
+import {PhotosScreen} from './photos';
+import {ResultsScreen, type Prefill} from './results';
+import {ThresholdsScreen} from './thresholds';
 import './style.css';
 
-type Screen = 'inspection' | 'dataset' | 'evaluation';
-const SCREENS: Screen[] = ['inspection', 'dataset', 'evaluation'];
+type Screen = 'photos' | 'thresholds' | 'evaluation' | 'inspection' | 'dataset';
+const SCREENS: Screen[] = ['photos', 'thresholds', 'evaluation', 'inspection', 'dataset'];
 const selectionMax = 24;
 
 function App() {
-  const [screen, setScreen] = useState<Screen>('inspection');
+  const [screen, setScreen] = useState<Screen>('photos');
+  const [ready, setReady] = useState(false);
+  const [config, setConfig] = useState<AppConfig>();
+  const [prefill, setPrefill] = useState<Prefill>();
   const [catalog, setCatalog] = useState<Dataset>();
   const [selected, setSelected] = useState<string[]>([]);
   const [preview, setPreview] = useState<string>();
@@ -32,6 +38,8 @@ function App() {
     void (async () => {
       try {
         await api.session(stop.signal);
+        setConfig(await api.config(stop.signal));
+        setReady(true);
         const [data, history] = await Promise.all([api.dataset(stop.signal), api.jobs(stop.signal)]);
         const latest = history[0] ? await api.job(history[0].id, stop.signal) : undefined;
         if (stop.signal.aborted) return;
@@ -78,6 +86,8 @@ function App() {
       stop.abort();
     };
   }, [jobId, isActive, busy, offline]);
+
+  const goOffline = useCallback(() => setOffline(true), []);
 
   function go(next: Screen) {
     setScreen(next);
@@ -138,14 +148,21 @@ function App() {
           {SCREENS.map(item => <button key={item} aria-current={screen === item ? 'page' : undefined}
             onClick={() => go(item)}>{t(item)}</button>)}
         </nav>
-        <span className="local"><i aria-hidden="true"/>{t('local')}</span>
+        <span className="local"><i aria-hidden="true"/>{t(config?.mode === 'demo' ? 'demoLabel' : 'local')}</span>
       </div>
     </header>
+    {config?.ttlMinutes != null && <p className="demo-banner" role="note">{t('demoBanner', {minutes: config.ttlMinutes})}</p>}
     <main id="workspace" ref={heading} tabIndex={-1}>
       {offline && <div className="notice" role="status">{t('offline')} <button className="button"
         onClick={() => { setOffline(false); setStart(value => value + 1); }}>{t('reconnect')}</button></div>}
       {error && <p className="notice error" role="alert">{error}</p>}
-      {!catalog && !error && <p role="status">{t('load')}</p>}
+      {!ready && !error && <p role="status">{t('load')}</p>}
+      {ready && screen === 'photos' && <PhotosScreen reconnect={start} onOffline={goOffline} prefill={prefill}
+        onPrefillUsed={() => setPrefill(undefined)}/>}
+      {ready && screen === 'thresholds' && <ThresholdsScreen reconnect={start}/>}
+      {ready && screen === 'evaluation' && <ResultsScreen reconnect={start}
+        onInspect={pick => { setPrefill(pick); go('photos'); }}>
+        {catalog && <EvaluationScreen embedded reconnect={start} onExample={showAsset}/>}</ResultsScreen>}
       {catalog && screen === 'inspection' && <Inspection job={job} jobs={jobs} selected={selected} model={model}
         busy={busy || offline} onModel={setModel} onEdit={() => go('dataset')} onRun={submit}
         onOpen={id => void operate(() => api.job(id))}
@@ -162,7 +179,6 @@ function App() {
       {catalog && screen === 'dataset' && <DatasetScreen catalog={catalog} selected={selected} preview={preview}
         offline={offline} onPreview={setPreview} onToggle={toggle} onClear={() => setSelected([])}
         onUse={() => go('inspection')}/>}
-      {catalog && screen === 'evaluation' && <EvaluationScreen reconnect={start} onExample={showAsset}/>}
     </main>
   </>;
 }

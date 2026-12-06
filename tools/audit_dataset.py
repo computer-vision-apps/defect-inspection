@@ -5,8 +5,9 @@ from itertools import combinations
 import cv2 as cv
 import numpy as np
 
-from backend.inspection.fixtures import json_bytes, load_dataset, read_photo
-from backend.inspection.vision import observe
+from backend.inspection.common import json_bytes
+from backend.inspection.synthetic.pipeline import observe
+from backend.inspection.synthetic.tray import load_dataset, read_photo
 
 
 def main() -> None:

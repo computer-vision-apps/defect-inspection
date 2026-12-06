@@ -11,3 +11,9 @@ dist/
 test-results/
 playwright-report/
 .coverage
+coverage.xml
+htmlcov/
+artifacts/
+*.onnx
+*.safetensors
+*.npz

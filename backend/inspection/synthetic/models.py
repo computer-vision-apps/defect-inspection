@@ -7,10 +7,10 @@ from pathlib import Path
 
 import numpy as np
 
-from .fixtures import ROOT, digest
-from .vision import FEATURES, Adapter, ReferenceDifference, RegionalLogistic
+from ..common import ROOT, digest
+from .pipeline import FEATURES, Adapter, ReferenceDifference, RegionalLogistic
 
-EVIDENCE = ROOT / "evidence"
+EVIDENCE = ROOT / "evidence" / "synthetic"
 MODEL_VERSIONS = ("reference-v1", "regional-logistic-v1")
 
 
@@ -44,9 +44,9 @@ def load_models(dataset_hash: str, path: Path = EVIDENCE / "model-v1.json") -> t
     if np.any(scale <= 0):
         raise ValueError("Invalid scale")
     bias = float(numbers([learned["bias"]], 1)[0])
-    adapters = (ReferenceDifference(), RegionalLogistic(center, scale, weights, bias))
+    adapters: tuple[Adapter, Adapter] = (ReferenceDifference(), RegionalLogistic(center, scale, weights, bias))
     models = {}
-    for version, adapter in zip(MODEL_VERSIONS, adapters):
+    for version, adapter in zip(MODEL_VERSIONS, adapters, strict=True):
         low, high = numbers(spec["models"][version]["thresholds"], 2).tolist()
         if not 0 <= low <= high <= 1:
             raise ValueError("Invalid thresholds")

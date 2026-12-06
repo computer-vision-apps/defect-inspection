@@ -1,0 +1,3771 @@
+{
+  "category": "visa-capsules",
+  "dataManifestSha256": "73af687249a4e216c94895c713aa9efac14d27e818ed0ee943015fb31e926ffe",
+  "dataset": "visa",
+  "datasetCategory": "capsules",
+  "environment": {
+    "cpu": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics",
+    "numpy": "2.2.6",
+    "onnxThreads": 0,
+    "onnxruntime": "1.32.0",
+    "opencv": "4.12.0",
+    "peakWorkingSetMiB": 711.9140625,
+    "python": "3.13.15"
+  },
+  "evaluatedAt": "2026-12-02T04:35:57+00:00",
+  "license": "CC BY 4.0",
+  "models": {
+    "padim-r18-v1": {
+      "artifactSha256": "ea57e8cf039d45e39d695199b04eddc8cd4beda5ede9eb767f4920126ffdb97c",
+      "byDefect": {
+        "Bubble": {
+          "caughtRecall": 0.96,
+          "flagged": 0,
+          "flaggedRecall": 0.0,
+          "images": 25,
+          "passed": 1,
+          "review": 24
+        },
+        "Discolor": {
+          "caughtRecall": 1.0,
+          "flagged": 1,
+          "flaggedRecall": 0.09090909090909091,
+          "images": 11,
+          "passed": 0,
+          "review": 10
+        },
+        "Leak": {
+          "caughtRecall": 1.0,
+          "flagged": 0,
+          "flaggedRecall": 0.0,
+          "images": 8,
+          "passed": 0,
+          "review": 8
+        },
+        "Misshape": {
+          "caughtRecall": 1.0,
+          "flagged": 2,
+          "flaggedRecall": 0.125,
+          "images": 16,
+          "passed": 0,
+          "review": 14
+        },
+        "Scratch": {
+          "caughtRecall": 1.0,
+          "flagged": 0,
+          "flaggedRecall": 0.0,
+          "images": 11,
+          "passed": 0,
+          "review": 11
+        }
+      },
+      "family": "padim",
+      "imageAuroc": 0.6163648558014755,
+      "images": [
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a001",
+          "label": "defect",
+          "reason": null,
+          "score": 11.461308479309082
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a002",
+          "label": "defect",
+          "reason": null,
+          "score": 12.432661056518555
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a004",
+          "label": "defect",
+          "reason": null,
+          "score": 14.456043243408203
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a005",
+          "label": "defect",
+          "reason": null,
+          "score": 13.164039611816406
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a006",
+          "label": "defect",
+          "reason": null,
+          "score": 12.008100509643555
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a008",
+          "label": "defect",
+          "reason": null,
+          "score": 12.890295028686523
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "Bubble",
+          "id": "capsules-a010",
+          "label": "defect",
+          "reason": null,
+          "score": 11.07058048248291
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a013",
+          "label": "defect",
+          "reason": null,
+          "score": 13.043898582458496
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a014",
+          "label": "defect",
+          "reason": null,
+          "score": 11.638601303100586
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a016",
+          "label": "defect",
+          "reason": null,
+          "score": 15.267426490783691
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a017",
+          "label": "defect",
+          "reason": null,
+          "score": 14.529808044433594
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a019",
+          "label": "defect",
+          "reason": null,
+          "score": 15.310293197631836
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a021",
+          "label": "defect",
+          "reason": null,
+          "score": 15.012832641601562
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a022",
+          "label": "defect",
+          "reason": null,
+          "score": 12.658366203308105
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a023",
+          "label": "defect",
+          "reason": null,
+          "score": 12.52225112915039
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a024",
+          "label": "defect",
+          "reason": null,
+          "score": 11.97252082824707
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a025",
+          "label": "defect",
+          "reason": null,
+          "score": 17.02771759033203
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a027",
+          "label": "defect",
+          "reason": null,
+          "score": 16.969823837280273
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a028",
+          "label": "defect",
+          "reason": null,
+          "score": 11.804393768310547
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a029",
+          "label": "defect",
+          "reason": null,
+          "score": 12.785627365112305
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a031",
+          "label": "defect",
+          "reason": null,
+          "score": 16.743968963623047
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a033",
+          "label": "defect",
+          "reason": null,
+          "score": 22.604944229125977
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Discolor",
+          "id": "capsules-a034",
+          "label": "defect",
+          "reason": null,
+          "score": 25.89119529724121
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a035",
+          "label": "defect",
+          "reason": null,
+          "score": 15.708122253417969
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a036",
+          "label": "defect",
+          "reason": null,
+          "score": 17.06523323059082
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a037",
+          "label": "defect",
+          "reason": null,
+          "score": 15.775721549987793
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a038",
+          "label": "defect",
+          "reason": null,
+          "score": 23.246368408203125
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a039",
+          "label": "defect",
+          "reason": null,
+          "score": 15.911674499511719
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a040",
+          "label": "defect",
+          "reason": null,
+          "score": 13.746586799621582
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a043",
+          "label": "defect",
+          "reason": null,
+          "score": 14.475151062011719
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a044",
+          "label": "defect",
+          "reason": null,
+          "score": 14.582921028137207
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a045",
+          "label": "defect",
+          "reason": null,
+          "score": 17.98208999633789
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a046",
+          "label": "defect",
+          "reason": null,
+          "score": 13.374119758605957
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a047",
+          "label": "defect",
+          "reason": null,
+          "score": 11.976402282714844
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a048",
+          "label": "defect",
+          "reason": null,
+          "score": 13.506681442260742
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a049",
+          "label": "defect",
+          "reason": null,
+          "score": 25.067644119262695
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a050",
+          "label": "defect",
+          "reason": null,
+          "score": 17.12229347229004
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a051",
+          "label": "defect",
+          "reason": null,
+          "score": 17.07830238342285
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a052",
+          "label": "defect",
+          "reason": null,
+          "score": 18.081283569335938
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a054",
+          "label": "defect",
+          "reason": null,
+          "score": 13.77066421508789
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a055",
+          "label": "defect",
+          "reason": null,
+          "score": 14.131050109863281
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a056",
+          "label": "defect",
+          "reason": null,
+          "score": 15.471970558166504
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a057",
+          "label": "defect",
+          "reason": null,
+          "score": 23.903757095336914
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a059",
+          "label": "defect",
+          "reason": null,
+          "score": 15.974165916442871
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a060",
+          "label": "defect",
+          "reason": null,
+          "score": 15.08750057220459
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a061",
+          "label": "defect",
+          "reason": null,
+          "score": 17.062305450439453
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a064",
+          "label": "defect",
+          "reason": null,
+          "score": 13.432795524597168
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a065",
+          "label": "defect",
+          "reason": null,
+          "score": 18.122119903564453
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a066",
+          "label": "defect",
+          "reason": null,
+          "score": 16.452152252197266
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a067",
+          "label": "defect",
+          "reason": null,
+          "score": 21.380794525146484
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a068",
+          "label": "defect",
+          "reason": null,
+          "score": 16.0655460357666
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a069",
+          "label": "defect",
+          "reason": null,
+          "score": 21.98069190979004
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a070",
+          "label": "defect",
+          "reason": null,
+          "score": 26.012718200683594
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a075",
+          "label": "defect",
+          "reason": null,
+          "score": 16.545324325561523
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a076",
+          "label": "defect",
+          "reason": null,
+          "score": 16.41585922241211
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a078",
+          "label": "defect",
+          "reason": null,
+          "score": 16.313573837280273
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a080",
+          "label": "defect",
+          "reason": null,
+          "score": 19.11719512939453
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a081",
+          "label": "defect",
+          "reason": null,
+          "score": 19.060060501098633
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a082",
+          "label": "defect",
+          "reason": null,
+          "score": 26.56011199951172
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a083",
+          "label": "defect",
+          "reason": null,
+          "score": 18.3648681640625
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a086",
+          "label": "defect",
+          "reason": null,
+          "score": 13.650350570678711
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a087",
+          "label": "defect",
+          "reason": null,
+          "score": 12.837919235229492
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a088",
+          "label": "defect",
+          "reason": null,
+          "score": 15.791133880615234
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a089",
+          "label": "defect",
+          "reason": null,
+          "score": 11.490983009338379
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a091",
+          "label": "defect",
+          "reason": null,
+          "score": 20.07432746887207
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a093",
+          "label": "defect",
+          "reason": null,
+          "score": 11.847590446472168
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a095",
+          "label": "defect",
+          "reason": null,
+          "score": 14.359846115112305
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a096",
+          "label": "defect",
+          "reason": null,
+          "score": 25.509798049926758
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a097",
+          "label": "defect",
+          "reason": null,
+          "score": 14.971834182739258
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a098",
+          "label": "defect",
+          "reason": null,
+          "score": 12.254312515258789
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a099",
+          "label": "defect",
+          "reason": null,
+          "score": 12.529580116271973
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n011",
+          "label": "good",
+          "reason": null,
+          "score": 15.868953704833984
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n013",
+          "label": "good",
+          "reason": null,
+          "score": 16.22263526916504
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n016",
+          "label": "good",
+          "reason": null,
+          "score": 13.48374080657959
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n026",
+          "label": "good",
+          "reason": null,
+          "score": 14.482475280761719
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n027",
+          "label": "good",
+          "reason": null,
+          "score": 14.072657585144043
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n046",
+          "label": "good",
+          "reason": null,
+          "score": 11.42661190032959
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n062",
+          "label": "good",
+          "reason": null,
+          "score": 12.961888313293457
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n107",
+          "label": "good",
+          "reason": null,
+          "score": 12.083586692810059
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n152",
+          "label": "good",
+          "reason": null,
+          "score": 16.190587997436523
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n168",
+          "label": "good",
+          "reason": null,
+          "score": 13.830831527709961
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n170",
+          "label": "good",
+          "reason": null,
+          "score": 16.65204429626465
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n174",
+          "label": "good",
+          "reason": null,
+          "score": 16.711421966552734
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n178",
+          "label": "good",
+          "reason": null,
+          "score": 15.521515846252441
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n179",
+          "label": "good",
+          "reason": null,
+          "score": 15.125997543334961
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n187",
+          "label": "good",
+          "reason": null,
+          "score": 12.322694778442383
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n196",
+          "label": "good",
+          "reason": null,
+          "score": 14.815671920776367
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n208",
+          "label": "good",
+          "reason": null,
+          "score": 12.157247543334961
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n214",
+          "label": "good",
+          "reason": null,
+          "score": 13.10726547241211
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n215",
+          "label": "good",
+          "reason": null,
+          "score": 14.59904670715332
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n237",
+          "label": "good",
+          "reason": null,
+          "score": 14.713800430297852
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n240",
+          "label": "good",
+          "reason": null,
+          "score": 11.74877643585205
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n288",
+          "label": "good",
+          "reason": null,
+          "score": 12.46705436706543
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n294",
+          "label": "good",
+          "reason": null,
+          "score": 12.496993064880371
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n297",
+          "label": "good",
+          "reason": null,
+          "score": 14.213799476623535
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n303",
+          "label": "good",
+          "reason": null,
+          "score": 18.42401695251465
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n306",
+          "label": "good",
+          "reason": null,
+          "score": 11.865927696228027
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n320",
+          "label": "good",
+          "reason": null,
+          "score": 17.90013313293457
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n324",
+          "label": "good",
+          "reason": null,
+          "score": 13.742334365844727
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n333",
+          "label": "good",
+          "reason": null,
+          "score": 13.144369125366211
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n363",
+          "label": "good",
+          "reason": null,
+          "score": 13.456786155700684
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n400",
+          "label": "good",
+          "reason": null,
+          "score": 15.372644424438477
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n417",
+          "label": "good",
+          "reason": null,
+          "score": 14.4949369430542
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n469",
+          "label": "good",
+          "reason": null,
+          "score": 15.520170211791992
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n483",
+          "label": "good",
+          "reason": null,
+          "score": 13.646085739135742
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n484",
+          "label": "good",
+          "reason": null,
+          "score": 13.01091480255127
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n488",
+          "label": "good",
+          "reason": null,
+          "score": 14.756872177124023
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n490",
+          "label": "good",
+          "reason": null,
+          "score": 17.643827438354492
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n514",
+          "label": "good",
+          "reason": null,
+          "score": 12.136706352233887
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n518",
+          "label": "good",
+          "reason": null,
+          "score": 14.49819278717041
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "capsules-n520",
+          "label": "good",
+          "reason": null,
+          "score": 31.41828727722168
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n576",
+          "label": "good",
+          "reason": null,
+          "score": 12.433048248291016
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n580",
+          "label": "good",
+          "reason": null,
+          "score": 13.131794929504395
+        }
+      ],
+      "latency": {
+        "images": 113,
+        "inputSize": 256,
+        "p50Ms": 28.26880000066012,
+        "p95Ms": 32.98108000053616
+      },
+      "operatingPoint": {
+        "defective": 71,
+        "falseAcceptRate": 0.014084507042253521,
+        "falseAccepts": 1,
+        "falseRejectRate": 0.023809523809523808,
+        "falseRejects": 1,
+        "good": 42,
+        "reviewRate": 0.9557522123893806,
+        "reviewRequired": 108,
+        "total": 113,
+        "unscored": 0
+      },
+      "pixelAuroc": 0.9235615759216513,
+      "policy": {
+        "high": 25.725769996643066,
+        "low": 11.113563280105591,
+        "source": "validation split",
+        "version": 1
+      },
+      "scoreCoverage": {
+        "defective": 71,
+        "good": 42,
+        "pixelGood": 42,
+        "pixelMasks": 71
+      },
+      "unscored": 0
+    },
+    "patchcore-r18-v1": {
+      "artifactSha256": "bf958687bb758200e3d1007e70ec3df421e2fe2246f2bd49fecdb1876cd4ae5b",
+      "byDefect": {
+        "Bubble": {
+          "caughtRecall": 0.88,
+          "flagged": 7,
+          "flaggedRecall": 0.28,
+          "images": 25,
+          "passed": 3,
+          "review": 15
+        },
+        "Discolor": {
+          "caughtRecall": 1.0,
+          "flagged": 6,
+          "flaggedRecall": 0.5454545454545454,
+          "images": 11,
+          "passed": 0,
+          "review": 5
+        },
+        "Leak": {
+          "caughtRecall": 1.0,
+          "flagged": 8,
+          "flaggedRecall": 1.0,
+          "images": 8,
+          "passed": 0,
+          "review": 0
+        },
+        "Misshape": {
+          "caughtRecall": 1.0,
+          "flagged": 14,
+          "flaggedRecall": 0.875,
+          "images": 16,
+          "passed": 0,
+          "review": 2
+        },
+        "Scratch": {
+          "caughtRecall": 1.0,
+          "flagged": 3,
+          "flaggedRecall": 0.2727272727272727,
+          "images": 11,
+          "passed": 0,
+          "review": 8
+        }
+      },
+      "family": "patchcore",
+      "imageAuroc": 0.7354124748490946,
+      "images": [
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "Bubble",
+          "id": "capsules-a001",
+          "label": "defect",
+          "reason": null,
+          "score": 1.9957587718963623
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a002",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1711463928222656
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a004",
+          "label": "defect",
+          "reason": null,
+          "score": 2.084587574005127
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a005",
+          "label": "defect",
+          "reason": null,
+          "score": 2.0447473526000977
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a006",
+          "label": "defect",
+          "reason": null,
+          "score": 2.091684579849243
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bubble",
+          "id": "capsules-a008",
+          "label": "defect",
+          "reason": null,
+          "score": 2.2470614910125732
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a010",
+          "label": "defect",
+          "reason": null,
+          "score": 2.052642345428467
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a013",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1097354888916016
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bubble",
+          "id": "capsules-a014",
+          "label": "defect",
+          "reason": null,
+          "score": 2.336909532546997
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a016",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1587631702423096
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a017",
+          "label": "defect",
+          "reason": null,
+          "score": 2.159146785736084
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a019",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1091504096984863
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "Bubble",
+          "id": "capsules-a021",
+          "label": "defect",
+          "reason": null,
+          "score": 1.9648910760879517
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a022",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1469151973724365
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a023",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1208226680755615
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a024",
+          "label": "defect",
+          "reason": null,
+          "score": 2.0489141941070557
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a025",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1763668060302734
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a027",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1089069843292236
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a028",
+          "label": "defect",
+          "reason": null,
+          "score": 2.108736038208008
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": "Bubble",
+          "id": "capsules-a029",
+          "label": "defect",
+          "reason": null,
+          "score": 1.988638162612915
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a031",
+          "label": "defect",
+          "reason": null,
+          "score": 2.0635221004486084
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Discolor",
+          "id": "capsules-a033",
+          "label": "defect",
+          "reason": null,
+          "score": 2.278886556625366
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a034",
+          "label": "defect",
+          "reason": null,
+          "score": 2.126824140548706
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Discolor",
+          "id": "capsules-a035",
+          "label": "defect",
+          "reason": null,
+          "score": 2.272446393966675
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Discolor",
+          "id": "capsules-a036",
+          "label": "defect",
+          "reason": null,
+          "score": 2.2021899223327637
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Discolor",
+          "id": "capsules-a037",
+          "label": "defect",
+          "reason": null,
+          "score": 2.232553243637085
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Discolor",
+          "id": "capsules-a038",
+          "label": "defect",
+          "reason": null,
+          "score": 2.2689621448516846
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Discolor",
+          "id": "capsules-a039",
+          "label": "defect",
+          "reason": null,
+          "score": 2.192434310913086
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a040",
+          "label": "defect",
+          "reason": null,
+          "score": 2.067528486251831
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a043",
+          "label": "defect",
+          "reason": null,
+          "score": 2.030324935913086
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a044",
+          "label": "defect",
+          "reason": null,
+          "score": 2.0899722576141357
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Leak",
+          "id": "capsules-a045",
+          "label": "defect",
+          "reason": null,
+          "score": 2.4983022212982178
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Leak",
+          "id": "capsules-a046",
+          "label": "defect",
+          "reason": null,
+          "score": 2.2561964988708496
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Leak",
+          "id": "capsules-a047",
+          "label": "defect",
+          "reason": null,
+          "score": 2.290414810180664
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Leak",
+          "id": "capsules-a048",
+          "label": "defect",
+          "reason": null,
+          "score": 2.703843355178833
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Leak",
+          "id": "capsules-a049",
+          "label": "defect",
+          "reason": null,
+          "score": 2.478274345397949
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bubble",
+          "id": "capsules-a050",
+          "label": "defect",
+          "reason": null,
+          "score": 2.373966932296753
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bubble",
+          "id": "capsules-a051",
+          "label": "defect",
+          "reason": null,
+          "score": 2.4925293922424316
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Leak",
+          "id": "capsules-a052",
+          "label": "defect",
+          "reason": null,
+          "score": 2.681687116622925
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bubble",
+          "id": "capsules-a054",
+          "label": "defect",
+          "reason": null,
+          "score": 2.570544958114624
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Leak",
+          "id": "capsules-a055",
+          "label": "defect",
+          "reason": null,
+          "score": 2.4939424991607666
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a056",
+          "label": "defect",
+          "reason": null,
+          "score": 2.5370466709136963
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a057",
+          "label": "defect",
+          "reason": null,
+          "score": 2.605560064315796
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a059",
+          "label": "defect",
+          "reason": null,
+          "score": 2.5355770587921143
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bubble",
+          "id": "capsules-a060",
+          "label": "defect",
+          "reason": null,
+          "score": 2.553908109664917
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Bubble",
+          "id": "capsules-a061",
+          "label": "defect",
+          "reason": null,
+          "score": 2.397637367248535
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Leak",
+          "id": "capsules-a064",
+          "label": "defect",
+          "reason": null,
+          "score": 2.4840826988220215
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a065",
+          "label": "defect",
+          "reason": null,
+          "score": 2.534384250640869
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a066",
+          "label": "defect",
+          "reason": null,
+          "score": 2.135422706604004
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a067",
+          "label": "defect",
+          "reason": null,
+          "score": 2.2863049507141113
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a068",
+          "label": "defect",
+          "reason": null,
+          "score": 2.510913372039795
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a069",
+          "label": "defect",
+          "reason": null,
+          "score": 2.6203718185424805
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a070",
+          "label": "defect",
+          "reason": null,
+          "score": 2.8574118614196777
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a075",
+          "label": "defect",
+          "reason": null,
+          "score": 2.922682762145996
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a076",
+          "label": "defect",
+          "reason": null,
+          "score": 2.314352035522461
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a078",
+          "label": "defect",
+          "reason": null,
+          "score": 2.534978151321411
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a080",
+          "label": "defect",
+          "reason": null,
+          "score": 2.5646884441375732
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a081",
+          "label": "defect",
+          "reason": null,
+          "score": 2.1678006649017334
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a082",
+          "label": "defect",
+          "reason": null,
+          "score": 2.3494420051574707
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Misshape",
+          "id": "capsules-a083",
+          "label": "defect",
+          "reason": null,
+          "score": 2.674459457397461
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Scratch",
+          "id": "capsules-a086",
+          "label": "defect",
+          "reason": null,
+          "score": 2.190845012664795
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a087",
+          "label": "defect",
+          "reason": null,
+          "score": 2.0839316844940186
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a088",
+          "label": "defect",
+          "reason": null,
+          "score": 2.109612226486206
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a089",
+          "label": "defect",
+          "reason": null,
+          "score": 2.168083906173706
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a091",
+          "label": "defect",
+          "reason": null,
+          "score": 2.157254219055176
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a093",
+          "label": "defect",
+          "reason": null,
+          "score": 2.174039125442505
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Scratch",
+          "id": "capsules-a095",
+          "label": "defect",
+          "reason": null,
+          "score": 2.2688558101654053
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": "Scratch",
+          "id": "capsules-a096",
+          "label": "defect",
+          "reason": null,
+          "score": 2.2655348777770996
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a097",
+          "label": "defect",
+          "reason": null,
+          "score": 2.068272590637207
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a098",
+          "label": "defect",
+          "reason": null,
+          "score": 2.035594940185547
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a099",
+          "label": "defect",
+          "reason": null,
+          "score": 2.040841579437256
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n011",
+          "label": "good",
+          "reason": null,
+          "score": 2.0687365531921387
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n013",
+          "label": "good",
+          "reason": null,
+          "score": 2.127662181854248
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n016",
+          "label": "good",
+          "reason": null,
+          "score": 2.0836093425750732
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n026",
+          "label": "good",
+          "reason": null,
+          "score": 2.1021316051483154
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n027",
+          "label": "good",
+          "reason": null,
+          "score": 2.1340906620025635
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n046",
+          "label": "good",
+          "reason": null,
+          "score": 2.0961875915527344
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n062",
+          "label": "good",
+          "reason": null,
+          "score": 2.09474778175354
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n107",
+          "label": "good",
+          "reason": null,
+          "score": 2.098407506942749
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n152",
+          "label": "good",
+          "reason": null,
+          "score": 2.044088363647461
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n168",
+          "label": "good",
+          "reason": null,
+          "score": 2.0881128311157227
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n170",
+          "label": "good",
+          "reason": null,
+          "score": 2.1534945964813232
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n174",
+          "label": "good",
+          "reason": null,
+          "score": 2.132723331451416
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n178",
+          "label": "good",
+          "reason": null,
+          "score": 2.1704819202423096
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n179",
+          "label": "good",
+          "reason": null,
+          "score": 2.09686541557312
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "capsules-n187",
+          "label": "good",
+          "reason": null,
+          "score": 2.3022165298461914
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n196",
+          "label": "good",
+          "reason": null,
+          "score": 2.089538812637329
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n208",
+          "label": "good",
+          "reason": null,
+          "score": 2.1792733669281006
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n214",
+          "label": "good",
+          "reason": null,
+          "score": 2.0747621059417725
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n215",
+          "label": "good",
+          "reason": null,
+          "score": 2.1706619262695312
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n237",
+          "label": "good",
+          "reason": null,
+          "score": 2.153113842010498
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n240",
+          "label": "good",
+          "reason": null,
+          "score": 2.108942747116089
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n288",
+          "label": "good",
+          "reason": null,
+          "score": 2.148470640182495
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n294",
+          "label": "good",
+          "reason": null,
+          "score": 2.1677205562591553
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n297",
+          "label": "good",
+          "reason": null,
+          "score": 2.1777281761169434
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n303",
+          "label": "good",
+          "reason": null,
+          "score": 2.0950067043304443
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "capsules-n306",
+          "label": "good",
+          "reason": null,
+          "score": 2.1856260299682617
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n320",
+          "label": "good",
+          "reason": null,
+          "score": 2.0444912910461426
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n324",
+          "label": "good",
+          "reason": null,
+          "score": 2.080562114715576
+        },
+        {
+          "alignment": null,
+          "candidate": "PASS_CANDIDATE",
+          "defectType": null,
+          "id": "capsules-n333",
+          "label": "good",
+          "reason": null,
+          "score": 2.002131938934326
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n363",
+          "label": "good",
+          "reason": null,
+          "score": 2.0254757404327393
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n400",
+          "label": "good",
+          "reason": null,
+          "score": 2.056118965148926
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "capsules-n417",
+          "label": "good",
+          "reason": null,
+          "score": 2.1975197792053223
+        },
+        {
+          "alignment": null,
+          "candidate": "DEFECT_CANDIDATE",
+          "defectType": null,
+          "id": "capsules-n469",
+          "label": "good",
+          "reason": null,
+          "score": 2.2712314128875732
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n483",
+          "label": "good",
+          "reason": null,
+          "score": 2.1129496097564697
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n484",
+          "label": "good",
+          "reason": null,
+          "score": 2.0449306964874268
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n488",
+          "label": "good",
+          "reason": null,
+          "score": 2.038914918899536
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n490",
+          "label": "good",
+          "reason": null,
+          "score": 2.1136248111724854
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n514",
+          "label": "good",
+          "reason": null,
+          "score": 2.0640645027160645
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n518",
+          "label": "good",
+          "reason": null,
+          "score": 2.0821688175201416
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n520",
+          "label": "good",
+          "reason": null,
+          "score": 2.109410285949707
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n576",
+          "label": "good",
+          "reason": null,
+          "score": 2.1043314933776855
+        },
+        {
+          "alignment": null,
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n580",
+          "label": "good",
+          "reason": null,
+          "score": 2.0478100776672363
+        }
+      ],
+      "latency": {
+        "images": 113,
+        "inputSize": 256,
+        "p50Ms": 105.18750000028376,
+        "p95Ms": 115.67420000010314
+      },
+      "operatingPoint": {
+        "defective": 71,
+        "falseAcceptRate": 0.04225352112676056,
+        "falseAccepts": 3,
+        "falseRejectRate": 0.09523809523809523,
+        "falseRejects": 4,
+        "good": 42,
+        "reviewRate": 0.5929203539823009,
+        "reviewRequired": 67,
+        "total": 113,
+        "unscored": 0
+      },
+      "pixelAuroc": 0.9657411370990628,
+      "policy": {
+        "high": 2.183009147644043,
+        "low": 2.0056110620498657,
+        "source": "validation split",
+        "version": 1
+      },
+      "scoreCoverage": {
+        "defective": 71,
+        "good": 42,
+        "pixelGood": 42,
+        "pixelMasks": 71
+      },
+      "unscored": 0
+    },
+    "reference-orb-v1": {
+      "artifactSha256": "d70a5faaa2b4220a50714e2dbb8fdb4142dd8729da3fb393759019c46ffad611",
+      "byDefect": {
+        "Bubble": {
+          "caughtRecall": 1.0,
+          "flagged": 0,
+          "flaggedRecall": 0.0,
+          "images": 25,
+          "passed": 0,
+          "review": 25
+        },
+        "Discolor": {
+          "caughtRecall": 1.0,
+          "flagged": 0,
+          "flaggedRecall": 0.0,
+          "images": 11,
+          "passed": 0,
+          "review": 11
+        },
+        "Leak": {
+          "caughtRecall": 1.0,
+          "flagged": 0,
+          "flaggedRecall": 0.0,
+          "images": 8,
+          "passed": 0,
+          "review": 8
+        },
+        "Misshape": {
+          "caughtRecall": 1.0,
+          "flagged": 0,
+          "flaggedRecall": 0.0,
+          "images": 16,
+          "passed": 0,
+          "review": 16
+        },
+        "Scratch": {
+          "caughtRecall": 1.0,
+          "flagged": 0,
+          "flaggedRecall": 0.0,
+          "images": 11,
+          "passed": 0,
+          "review": 11
+        }
+      },
+      "family": "reference",
+      "imageAuroc": 0.75,
+      "images": [
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 76,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a001",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 16,
+            "matches": 61,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a002",
+          "label": "defect",
+          "reason": null,
+          "score": 0.5600680708885193
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 54,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a004",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 35,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a005",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 45,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a006",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 66,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a008",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 52,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a010",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 42,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a013",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 57,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a014",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 56,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a016",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 53,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a017",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 45,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a019",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 41,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a021",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 68,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a022",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 46,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a023",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 20,
+            "matches": 75,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a024",
+          "label": "defect",
+          "reason": null,
+          "score": 0.44996216893196106
+        },
+        {
+          "alignment": {
+            "inliers": 6,
+            "matches": 19,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a025",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 57,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a027",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 51,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a028",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 71,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a029",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 42,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a031",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 14,
+            "matches": 40,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a033",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 53,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a034",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 4,
+            "matches": 31,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a035",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 37,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a036",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 51,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a037",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 42,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a038",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 52,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a039",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 67,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a040",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 53,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a043",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 55,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Discolor",
+          "id": "capsules-a044",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 37,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a045",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 51,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a046",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 58,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a047",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 33,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a048",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 36,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a049",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 36,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a050",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 35,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a051",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 41,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a052",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 30,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a054",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 62,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a055",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 46,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a056",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 55,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a057",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 39,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a059",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 48,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a060",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 60,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Bubble",
+          "id": "capsules-a061",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 39,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Leak",
+          "id": "capsules-a064",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 39,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a065",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 62,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a066",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 33,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a067",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 47,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a068",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 39,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a069",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 68,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a070",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 38,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a075",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 40,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a076",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 14,
+            "matches": 51,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a078",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 27,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a080",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 14,
+            "matches": 65,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a081",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 36,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a082",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 27,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Misshape",
+          "id": "capsules-a083",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 44,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a086",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 38,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a087",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 49,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a088",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 36,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a089",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 46,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a091",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 41,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a093",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 49,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a095",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 63,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a096",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 54,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a097",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 60,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a098",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 53,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": "Scratch",
+          "id": "capsules-a099",
+          "label": "defect",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 14,
+            "matches": 76,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n011",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 57,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n013",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 47,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n016",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 65,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n026",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 51,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n027",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 58,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n046",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 66,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n062",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 66,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n107",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 59,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n152",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 42,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n168",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 50,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n170",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 7,
+            "matches": 33,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n174",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 60,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n178",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 61,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n179",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 39,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n187",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 53,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n196",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 17,
+            "matches": 89,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n208",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 61,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n214",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 61,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n215",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 24,
+            "matches": 71,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n237",
+          "label": "good",
+          "reason": null,
+          "score": 0.448839008808136
+        },
+        {
+          "alignment": {
+            "inliers": 15,
+            "matches": 66,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n240",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 32,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n288",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 57,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n294",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 16,
+            "matches": 71,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n297",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 69,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n303",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 12,
+            "matches": 90,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n306",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 15,
+            "matches": 70,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n320",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 65,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n324",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 16,
+            "matches": 57,
+            "status": "ok"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n333",
+          "label": "good",
+          "reason": null,
+          "score": 0.5028676986694336
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 48,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n363",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 58,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n400",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 51,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n417",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 43,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n469",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 41,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n483",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 10,
+            "matches": 44,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n484",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 57,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n488",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 13,
+            "matches": 85,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n490",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 14,
+            "matches": 58,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n514",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 8,
+            "matches": 56,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n518",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 9,
+            "matches": 58,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n520",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 5,
+            "matches": 63,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n576",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        },
+        {
+          "alignment": {
+            "inliers": 11,
+            "matches": 64,
+            "status": "failed"
+          },
+          "candidate": "REVIEW_REQUIRED",
+          "defectType": null,
+          "id": "capsules-n580",
+          "label": "good",
+          "reason": "alignment_failed",
+          "score": null
+        }
+      ],
+      "latency": {
+        "images": 113,
+        "inputSize": 256,
+        "p50Ms": 72.68370000019786,
+        "p95Ms": 77.28163999981916
+      },
+      "operatingPoint": {
+        "defective": 71,
+        "falseAcceptRate": 0.0,
+        "falseAccepts": 0,
+        "falseRejectRate": 0.0,
+        "falseRejects": 0,
+        "good": 42,
+        "reviewRate": 1.0,
+        "reviewRequired": 113,
+        "total": 113,
+        "unscored": 109
+      },
+      "pixelAuroc": 0.6695017880720521,
+      "pixelMetricsEvaluatedAt": "2026-12-03T15:39:15+00:00",
+      "policy": {
+        "high": 0.5634895477758178,
+        "low": 0.44631504446268083,
+        "source": "validation split",
+        "version": 1
+      },
+      "scoreCoverage": {
+        "defective": 2,
+        "good": 2,
+        "pixelGood": 2,
+        "pixelMasks": 2
+      },
+      "unscored": 109
+    }
+  },
+  "schemaVersion": 1,
+  "skippedModels": {},
+  "testImages": 113,
+  "trainImages": 542,
+  "validationImages": 47
+}

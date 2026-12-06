@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "candidate": "DEFECT_CANDIDATE",
+      "id": "pcb1-a093",
+      "kind": "flaggedDefect",
+      "label": "defect",
+      "mediaSha256": {
+        "heat": "3389a78c3bd5fa23caf6bcb331cc73b2c0fcfb38f0ff7083a368964942b8377b",
+        "photo": "b93f13e0e34a38178ba9003eed66d2fce898980fd7ef3ba481ac4ea2c6803759"
+      },
+      "score": 23.7331600189209,
+      "sourceImageSha256": "86bdffe3218c56bdb4d4b12bb0cdf45633bb329713eaa6773d67aafbb1ae75d3"
+    },
+    {
+      "candidate": "PASS_CANDIDATE",
+      "id": "pcb1-a097",
+      "kind": "missedDefect",
+      "label": "defect",
+      "mediaSha256": {
+        "heat": "7712671bc2365f558d59b36f6d606cb3ba4696b67f324f24530ed6de2cc06ae4",
+        "photo": "9a6e5a5e608982104e9d340f6bfb3ee4463918a0b6cc1b93f7c74be649b3fecc"
+      },
+      "score": 10.373672485351562,
+      "sourceImageSha256": "c5f03fe1f23b351de030d315907afe3cd8b71e2700e1bf294214deefad9c6ac6"
+    },
+    {
+      "candidate": "DEFECT_CANDIDATE",
+      "id": "pcb1-n0174",
+      "kind": "falseAlarm",
+      "label": "good",
+      "mediaSha256": {
+        "heat": "769cf54dc445e4eb6df6be208c79e3710ed3d89206e03c9cfcd3b376dc682e1d",
+        "photo": "43f387a507c153235c104177ceb00e30ec380aee5b60c7cc1c4956448c65c59d"
+      },
+      "score": 17.157062530517578,
+      "sourceImageSha256": "feae6b86a1ca9b17e8141619f0993c376935a0297564a87f6749cef47d12aec9"
+    }
+  ],
+  "category": "visa-pcb1",
+  "dataManifestSha256": "b30955c2f6befc973785c76a9186d10fdb8f97baf337db94770fc1220698b1a9",
+  "high": 14.083024024963379,
+  "low": 10.8721342086792,
+  "model": "padim-r18-v1",
+  "modelSha256": "ef4f357bcf5cc91830119c972dd1d45d6b510ac43b0739cd694c1f3c8e9cafcd"
+}

@@ -1,12 +1,17 @@
-"""Peak process working set on the measured Windows target."""
+"""Peak memory of this process, as recorded in evaluation reports. Measured on Windows and Linux."""
 import ctypes
-import os
-from ctypes import wintypes
+import sys
 
 
 def peak_working_set_mib() -> float | None:
-    if os.name != "nt":
+    """The most memory this process has used, in MiB, or None on a platform that is not measured."""
+    if sys.platform.startswith("linux"):
+        import resource  # noqa: PLC0415 - only exists on Unix
+
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024  # Linux reports kibibytes
+    if sys.platform != "win32":
         return None
+    from ctypes import wintypes  # noqa: PLC0415 - only exists on Windows
 
     class Counters(ctypes.Structure):
         _fields_ = [("cb", wintypes.DWORD), ("faults", wintypes.DWORD)] + [

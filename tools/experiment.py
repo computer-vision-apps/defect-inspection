@@ -1,19 +1,27 @@
 """Offline CLI: generate, prove the initial baseline, freeze calibration, then evaluate."""
 import argparse
 import platform
-import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from time import perf_counter, process_time
 
 import cv2 as cv
 import numpy as np
 
-from backend.inspection.fixtures import DEMO_IDS, ROOT, SEED, digest, generate, json_bytes, load_dataset, read_photo
+from backend.inspection.common import ROOT, digest, json_bytes
 from backend.inspection.metrics import localization, objects, tally, threshold_options
-from backend.inspection.models import EVIDENCE, MODEL_VERSIONS, load_models
-from backend.inspection.vision import FEATURES, PASS, DEFECT, Adapter, ReferenceDifference, RegionalLogistic
-from backend.inspection.vision import observe, predict, sigmoid
+from backend.inspection.synthetic.models import EVIDENCE, MODEL_VERSIONS, load_models
+from backend.inspection.synthetic.pipeline import (
+    FEATURES,
+    Adapter,
+    ReferenceDifference,
+    RegionalLogistic,
+    observe,
+    predict,
+    sigmoid,
+)
+from backend.inspection.synthetic.tray import DEMO_IDS, SEED, generate, load_dataset, read_photo
+from backend.inspection.vision import DEFECT, PASS
 from tools.resources import peak_working_set_mib
 
 
@@ -65,8 +73,10 @@ def fit(train) -> tuple[RegionalLogistic, dict]:
 
 
 def source_hashes() -> dict:
-    paths = ["backend/inspection/fixtures.py", "backend/inspection/vision.py",
-             "backend/inspection/models.py", "backend/inspection/metrics.py", "tools/experiment.py", "tools/resources.py"]
+    paths = ["backend/inspection/common.py", "backend/inspection/synthetic/tray.py",
+             "backend/inspection/synthetic/pipeline.py", "backend/inspection/synthetic/models.py",
+             "backend/inspection/vision.py", "backend/inspection/metrics.py", "tools/experiment.py",
+             "tools/resources.py"]
     return {path: digest((ROOT / path).read_bytes().replace(b"\r\n", b"\n")) for path in paths}
 
 
@@ -76,7 +86,8 @@ def train(output: Path) -> None:
     validation = [a for a in catalog.values() if a["split"] == "validation"]
     learned, weights = fit(train_rows)
     models = {}
-    for version, adapter, artifact in zip(MODEL_VERSIONS, (ReferenceDifference(), learned), ({}, weights)):
+    adapters: tuple[Adapter, Adapter] = (ReferenceDifference(), learned)
+    for version, adapter, artifact in zip(MODEL_VERSIONS, adapters, ({}, weights), strict=True):
         selected, choices = threshold_options(rows_for(validation, adapter, (.5, .5)))
         models[version] = {**artifact, "thresholds": [selected["low"], selected["high"]], "tradeoffs": choices}
     result = {"schemaVersion": 1, "datasetSha256": dataset_hash, "features": FEATURES, "seed": SEED,
@@ -127,11 +138,12 @@ def evaluate(model_path: Path, output: Path, cpu: str) -> None:
                         "warmViews": len(times)},
         }
     cpu_core_percent = 100 * (process_time() - started_cpu) / (perf_counter() - started_wall)
-    report = {"schemaVersion": 1, "evaluatedAt": datetime.now(timezone.utc).isoformat(),
+    report = {"schemaVersion": 1, "evaluatedAt": datetime.now(UTC).isoformat(),
               "datasetSha256": dataset_hash, "sourceSha256": spec["sourceSha256"], "testBatches": ["B07", "B08"],
               "environment": {"python": platform.python_version(), "opencv": cv.__version__, "numpy": np.__version__,
                               "system": platform.system(), "cpu": cpu, "device": "CPU", "opencvThreads": 1,
-                              "processCpuPercentOfOneCore": cpu_core_percent, "peakWorkingSetMiB": peak_working_set_mib()},
+                              "processCpuPercentOfOneCore": cpu_core_percent,
+                              "peakWorkingSetMiB": peak_working_set_mib()},
               "models": executions}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(json_bytes(report))
@@ -159,4 +171,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

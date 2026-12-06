@@ -1,0 +1,10 @@
+# Test and quality tools. Compile with:
+#   pip-compile --generate-hashes --allow-unsafe --strip-extras -o backend/requirements-dev.lock.txt backend/requirements-dev.in
+-c requirements.lock.txt
+-r requirements.in
+pytest
+pytest-cov
+httpx
+ruff
+mypy
+onnx

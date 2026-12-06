@@ -1,23 +1,37 @@
-"""Deterministic synthetic photographs and immutable ground truth."""
-import hashlib
+"""Deterministic synthetic tray photographs, immutable ground truth and the tray geometry config."""
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TypedDict
 
 import cv2 as cv
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2]
+from ..common import ROOT, Box, digest, json_bytes, png, rect
+
 DATA = ROOT / ".local" / "fixtures-v1"
 WIDTH, HEIGHT = 320, 224
 SEED = 6081
 SIZE = (WIDTH, HEIGHT)
-Box = tuple[int, int, int, int]
-ANCHORS = np.float32([(48, 45), (272, 45), (48, 179), (272, 179)])
+ANCHORS = np.array([(48, 45), (272, 45), (48, 179), (272, 179)], dtype=np.float32)
 REGIONS: dict[str, Box] = {
     "NW": (66, 57, 85, 50), "NE": (169, 57, 85, 50),
     "SW": (66, 117, 85, 50), "SE": (169, 117, 85, 50),
 }
+
+
+@dataclass(frozen=True)
+class TrayGeometry:
+    """Everything the anchor-based pipeline assumes about the synthetic tray, in one place."""
+    size: tuple[int, int]
+    anchors: np.ndarray
+    regions: dict[str, Box]
+    # Rows and columns of an unmarked carrier patch used to estimate global exposure.
+    exposure_rows: slice
+    exposure_cols: slice
+
+
+TRAY = TrayGeometry(SIZE, ANCHORS, REGIONS, slice(85, 137), slice(49, 55))
 LABELS = ("acceptable", "missing_insert", "surface_damage")
 BATCHES = {
     "B01": ("train", "ordinary"), "B02": ("train", "pattern"),
@@ -41,26 +55,6 @@ class Asset(TypedDict):
     region: str | None
     box: Box | None
     sha256: str
-
-
-def json_bytes(value: object) -> bytes:
-    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode("utf-8")
-
-
-def digest(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-def png(image: np.ndarray) -> bytes:
-    ok, buffer = cv.imencode(".png", image, [cv.IMWRITE_PNG_COMPRESSION, 3])
-    if not ok:
-        raise ValueError("PNG encoding failed")
-    return buffer.tobytes()
-
-
-def rect(image: np.ndarray, box: Box, color: tuple[int, int, int], thickness: int = -1) -> None:
-    x, y, w, h = box
-    cv.rectangle(image, (x, y), (x + w - 1, y + h - 1), color, thickness, cv.LINE_8)
 
 
 def reference() -> np.ndarray:
@@ -105,11 +99,11 @@ def finish(image: np.ndarray, condition: str, region: str) -> None:
 
 def render_view(image: np.ndarray, rng: np.random.Generator, batch: str, object_no: int, view: int) -> np.ndarray:
     affine = cv.getRotationMatrix2D((160, 112), float(rng.uniform(-4, 4)), float(rng.uniform(.98, 1.02)))
-    affine[:, 2] += rng.integers(-6, 7, size=2)
-    photo = cv.warpAffine(image, affine, SIZE, borderValue=(27, 29, 32)).astype(np.float32)
+    affine[:, 2] = affine[:, 2] + rng.integers(-6, 7, size=2)
+    photo: np.ndarray = cv.warpAffine(image, affine, SIZE, borderValue=(27, 29, 32)).astype(np.float32)
     photo += float(rng.uniform(-9, 9)) + rng.normal(0, 1.4, (HEIGHT, WIDTH, 1))
     photo += np.linspace(-5, 5, WIDTH)[None, :, None]
-    frame = np.uint8(photo.clip(0, 255))
+    frame: np.ndarray = photo.clip(0, 255).astype(np.uint8)
     if batch == "B07" and object_no in (4, 7) and view == 2:
         frame[:, :78] = 26
     if batch == "B08" and object_no == 8 and view == 2:
@@ -136,7 +130,8 @@ def generate(directory: Path = DATA) -> str:
             if split == "test" and condition == "pattern" and label == "acceptable":
                 x, y, w, h = REGIONS[region]
                 rect(canonical, (x + 8, y + 7, w - 16, h - 14), (96, 127, 116))
-            finish(canonical, condition, region if label == "acceptable" else tuple(REGIONS)[(index + batch_no + 1) % 4])
+            finish(canonical, condition,
+                   region if label == "acceptable" else tuple(REGIONS)[(index + batch_no + 1) % 4])
             box = mark(canonical, region, label, split == "test" and index == 10)
             object_id = f"{batch}-P{index:02}"
             for view in (1, 2):
