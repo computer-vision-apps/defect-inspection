@@ -1,6 +1,7 @@
 """Documentation and in-app text stay readable and correct: no planning jargon, working links, valid placeholders."""
 import json
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -64,3 +65,20 @@ def test_in_app_text_has_no_planning_jargon_and_valid_placeholders():
         assert not BANNED.search(value) and not OWNER.search(value), f"{key}: {value}"
         for name in re.findall(r"\{([^}]*)\}", value):
             assert re.fullmatch(r"[a-z]+", name), f"{key} has placeholder {{{name}}}"
+
+
+def test_quick_start_checks_out_a_revision_that_ships_the_first_run_playback() -> None:
+    """[DEF-P0-1] The printed clone must reach a commit that actually contains the recorded PCB1 playback."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    block = next(b for b in re.findall(r"```sh\n(.*?)```", readme, re.S) if "git clone" in b)
+    pinned = re.search(r"git (?:switch --detach|checkout) ([0-9a-f]{40})\b", block)
+    assert pinned, "the quick start must pin a full commit SHA"
+    sha = pinned.group(1)
+    probe = subprocess.run(
+        ["git", "-C", str(ROOT), "cat-file", "-e", f"{sha}:web/pcb1-playback.json"], capture_output=True, check=False
+    )
+    if probe.returncode != 0 and subprocess.run(
+        ["git", "-C", str(ROOT), "cat-file", "-e", f"{sha}^{{commit}}"], capture_output=True, check=False
+    ).returncode != 0:
+        pytest.skip("the pinned commit is not in this checkout's history (shallow clone)")
+    assert probe.returncode == 0, f"{sha} does not contain web/pcb1-playback.json"

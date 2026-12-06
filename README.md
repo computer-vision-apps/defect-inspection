@@ -23,13 +23,13 @@ alongside it.*
 
 ## Quick start
 
-You need Python 3.13 and Node 22.12 or newer. The commands below pin the first published real-photo revision.
+You need Python 3.13 and Node 22.12 or newer. The commands below pin the reviewed revision, which includes the saved real-photo playback.
 On Linux or macOS, replace `.venv/Scripts/python` with `.venv/bin/python`.
 
 ```sh
-git clone --branch v2/real-product https://github.com/computer-vision-apps/defect-inspection.git
+git clone --branch v3/fixes https://github.com/computer-vision-apps/defect-inspection.git
 cd defect-inspection
-git switch --detach 644268664a46aa854e9972901bff27fc1fee9ed7
+git switch --detach 893817b3d996b2e09bb37c76cc445c3b1d6a61ad
 python -m venv .venv
 .venv/Scripts/python -m pip install --require-hashes -r backend/requirements.lock.txt
 .venv/Scripts/python -m tools.experiment generate     # computer-generated tray photos, no download
@@ -38,9 +38,11 @@ npm run build
 .venv/Scripts/python -m backend.serve                  # then open http://127.0.0.1:8060/
 ```
 
-If you already have this revision checked out, start at `python -m venv .venv`. In this revision, open **Inspect
-photos → Real photo playback** for three saved VisA cases. The pinned earlier revision opens the synthetic tray
-screens while you [prepare a fitted model for live inspection](docs/user-guide.md#fit-a-model-for-live-inspection).
+If you already have this revision checked out, start at `python -m venv .venv`. Open **Inspect photos → Real photo
+playback** for three saved VisA cases, a correctly flagged board, a missed defect and a normal board flagged in error,
+with their recorded scores and heat maps. They are recorded results, so they work without a fitted model; live
+inspection of your own photos stays unavailable until you
+[prepare a fitted model](docs/user-guide.md#fit-a-model-for-live-inspection).
 
 ## How it works
 
