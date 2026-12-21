@@ -4,13 +4,16 @@ A small reference-difference model is fitted on a synthetic textured "board" (se
 tests need no downloads.
 """
 import json
+import shutil
 import time
 
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
+from backend import app as backend_app
 from backend.app import create_app
+from backend.inspection.common import ROOT
 from backend.settings import Settings
 from tools.demo_category import (
     BAD_SCORES,
@@ -64,7 +67,12 @@ def test_categories_list_the_fitted_models_with_their_default_policy(client):
 
 
 @pytest.mark.parametrize("broken", ["missing_model", "model_bytes", "manifest", "validation"])
-def test_unusable_artifacts_leave_the_tray_and_recorded_sample_available(tmp_path, broken):
+def test_unusable_artifacts_leave_the_tray_and_recorded_sample_available(tmp_path, monkeypatch, broken):
+    # The app serves recorded samples from the built workspace. Seed a temporary one from the tracked sources so
+    # the test needs no prior `npm run build`.
+    dist = tmp_path / "dist"
+    shutil.copytree(ROOT / "public" / "playback", dist / "playback")
+    monkeypatch.setattr(backend_app, "DIST", dist)
     data = tmp_path / "data"
     found = build_artifacts(tmp_path / "artifacts", build_dataset(data))
     folder = found / CATEGORY
