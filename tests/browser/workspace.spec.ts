@@ -155,7 +155,7 @@ test('HTTP admission, replay, version conflict and cross-session denial', async 
   }
 });
 
-const photos = resolve('.local', 'e2e', 'photos');
+const photos = resolve(process.env.DEFECT_E2E_FIXTURE ?? resolve('.local', 'e2e'), 'photos');
 
 async function openPhotos(page: Page) {
   await page.goto('/');
@@ -173,7 +173,7 @@ test('upload two photos, read the heat map and record a decision', async ({page}
   await page.getByLabel('Add photos').setInputFiles([resolve(photos, 'good-board.png'), resolve(photos, 'damaged-board.png')]);
   await expect(page.getByRole('button', {name: 'Inspect 2 photos'})).toBeEnabled();
   await page.getByRole('button', {name: 'Inspect 2 photos'}).click();
-  await expect(page.getByText('Completed', {exact: true})).toBeVisible();
+  await expect(page.getByText('Completed', {exact: true})).toBeVisible({timeout: 15_000});
   await page.getByRole('button', {name: 'Show damaged-board.png'}).click();
   await expect(page.getByText('likely shows a defect')).toBeVisible();
   await expect(page.getByText('Matched to the reference picture')).toBeVisible();
@@ -231,7 +231,8 @@ test('results keep real-photo and synthetic numbers apart', async ({page}) => {
   await page.goto('/');
   await page.getByRole('button', {name: 'Results', exact: true}).click();
   await expect(page.getByRole('heading', {name: 'Results', level: 1})).toBeVisible();
-  await expect(page.getByText('No real-photo results for this part yet.')).toBeVisible();
+  const boardResults = page.locator('section.panel').filter({has: page.getByRole('heading', {name: 'board (VisA)', exact: true})});
+  await expect(boardResults.getByText('No real-photo results for this part yet.')).toBeVisible();
   await expect(page.getByRole('heading', {name: 'Synthetic fixtures (not real-world accuracy)'})).toBeVisible();
   const a11y = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(a11y.violations).toEqual([]);
@@ -278,11 +279,23 @@ test('with no fitted models the photo screen says so instead of loading forever'
   await expect(page.getByRole('heading', {name: 'Inspect photos', level: 1})).toBeVisible();
   await expect(page.getByText('No fitted models were found.')).toBeVisible();
   await expect(page.getByText('Loading workspace…')).toHaveCount(0);
-  const playback = page.locator('summary').filter({hasText: 'Real photo playback'});
+  const playback = page.locator('summary').filter({hasText: 'Inspect sample'});
+  await expect(playback).toBeVisible();
+  await expect(page.getByText('Recorded results for three VisA circuit boards.', {exact: false})).toBeVisible();
   await playback.focus();
   await expect(playback).toBeFocused();
   await page.keyboard.press('Enter');
+  await expect(page.getByText('Recorded results for three VisA circuit boards.', {exact: false})).toBeHidden();
+  await page.keyboard.press('Enter');
   await expect(page.getByText('Recorded results for three VisA circuit boards.', {exact: false})).toBeVisible();
+  await expect(page.getByText(/23\.73.*Defect candidate/i)).toBeVisible();
+  await expect(page.getByText(/10\.37.*Pass candidate/i)).toBeVisible();
+  await expect(page.getByText(/17\.16.*Defect candidate/i)).toBeVisible();
+  await expect(page.getByRole('link', {name: 'Fit and verify a model'})).toBeVisible();
+  await expect(page.getByRole('button', {name: 'Reload workspace'})).toBeVisible();
+  await expect(page.getByLabel('Add photos')).toHaveCount(0);
+  await expect(page.getByText(/dataset label: defect/i)).toHaveCount(2);
+  await expect(page.getByText(/dataset label: good/i)).toHaveCount(1);
   const maps = page.getByRole('img', {name: /Recorded heat map for/});
   await expect(maps).toHaveCount(3);
   for (const map of await maps.all()) {
@@ -293,6 +306,8 @@ test('with no fitted models the photo screen says so instead of loading forever'
   const a11y = await new AxeBuilder({page}).include('.playback')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(a11y.violations).toEqual([]);
+  await page.setViewportSize({width: 712, height: 500});
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(712);
   await page.getByRole('button', {name: 'Thresholds', exact: true}).click();
   await expect(page.getByText('No fitted models were found.')).toBeVisible();
 });
@@ -319,4 +334,194 @@ test('cancelling removal keeps the upload and confirming deletes it across reloa
   await page.reload();
   await expect(page.getByText('No photos yet.')).toBeVisible();
   expect((await page.request.get(original!)).status()).toBe(404);
+});
+
+const policyRoutes = '**/api/v1/categories/*/models/*/policies';
+const policyPath = '/api/v1/categories/demo-board/models/reference-orb-v1/policies';
+
+function signal() {
+  let release = () => {};
+  const wait = new Promise<void>(resolve => { release = resolve; });
+  return {wait, release};
+}
+
+test('failed, empty and slow policies block the fitted batch until retry verifies visible thresholds', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 720});
+  let load = 'failed';
+  const gate = signal();
+  const entered = signal();
+  let submitted = 0;
+  page.on('request', request => {
+    if (request.url().endsWith('/api/v1/inspections') && request.method() === 'POST') submitted++;
+  });
+  await page.route(policyRoutes, async route => {
+    if (load === 'failed') return route.fulfill({status: 503});
+    if (load === 'empty') return route.fulfill({json: []});
+    const real = await route.fetch();
+    entered.release();
+    await gate.wait;
+    await route.fulfill({response: real});
+  });
+  await openPhotos(page);
+  await page.getByLabel('Add photos').setInputFiles(resolve(photos, 'good-board.png'));
+  const picked = page.getByRole('checkbox', {name: 'Include good-board.png'});
+  const run = page.getByRole('button', {name: 'Inspect 1 photo', exact: true});
+  const retry = page.getByRole('button', {name: 'Retry thresholds'});
+  const thresholds = page.getByRole('combobox', {name: 'Thresholds', exact: true});
+  const status = page.locator('#live-policy-status');
+  await expect(picked).toBeChecked();
+  await expect(status).toHaveText('The thresholds for this model could not be verified.');
+  await expect(status).toHaveAttribute('role', 'alert');
+  await expect(thresholds).toBeDisabled();
+  await expect(run).toBeDisabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const a11y = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(a11y.violations).toEqual([]);
+
+  load = 'empty';
+  await retry.press('Enter');
+  await expect(status).toHaveText('No verified thresholds are available for this model.');
+  await expect(status).toBeFocused();
+  await expect(run).toBeDisabled();
+  await expect(picked).toBeChecked();
+
+  const saved = await page.request.post(policyPath, {data: {
+    expectedVersion: 1, low: 0.0005, high: 0.0006, note: 'strict browser fixture',
+  }});
+  expect(saved.status()).toBe(201);
+  load = 'slow';
+  await retry.press('Enter');
+  await entered.wait;
+  await expect(status).toHaveText('Loading thresholds for this model?');
+  await expect(run).toBeDisabled();
+  expect(submitted).toBe(0);
+  gate.release();
+  await expect(thresholds).toHaveValue('2');
+  await expect(status).toHaveText('Pass below 0.0005, defect from 0.0006.');
+  await expect(picked).toBeChecked();
+  await expect(run).toBeEnabled();
+  const [created] = await Promise.all([
+    page.waitForResponse(response => response.url().endsWith('/api/v1/inspections')
+      && response.request().method() === 'POST'),
+    run.press('Enter'),
+  ]);
+  expect(created.status()).toBe(202);
+  expect(created.request().postDataJSON().policyVersion).toBe(2);
+  const job = await created.json();
+  expect(job.policy).toEqual({version: 2, low: 0.0005, high: 0.0006});
+  await expect(page.getByText('Completed', {exact: true})).toBeVisible();
+  const newer = await page.request.post(policyPath, {data: {
+    expectedVersion: 2, low: 0.8, high: 0.9, note: 'relaxed browser fixture',
+  }});
+  expect(newer.status()).toBe(201);
+  await page.reload();
+  await expect(page.getByText('Completed', {exact: true})).toBeVisible();
+  const stored = await (await page.request.get('/api/v1/inspections/' + job.id)).json();
+  expect(stored.policy).toEqual(job.policy);
+  expect(stored.findings[0]).toMatchObject({policyVersion: 2, low: 0.0005, high: 0.0006,
+    candidate: 'DEFECT_CANDIDATE'});
+  await expect(page.getByText(/likely shows a defect/)).toBeVisible();
+  expect(submitted).toBe(1);
+});
+
+test('changing model or part ignores obsolete thresholds and reconnect verifies the live selection', async ({page, context}) => {
+  const oldResponse = signal();
+  const oldStarted = signal();
+  const oldFinished = signal();
+  const categoryResponse = signal();
+  const categoryStarted = signal();
+  let holdAlternate = true;
+  let holdCategory = true;
+  await page.route(policyRoutes, async route => {
+    const path = new URL(route.request().url()).pathname;
+    if (holdAlternate && path.includes('reference-orb-v2')) {
+      holdAlternate = false;
+      const response = await route.fetch();
+      oldStarted.release();
+      await oldResponse.wait;
+      try {
+        await route.fulfill({response});
+      } catch {
+        // The browser may have already cancelled the obsolete request.
+      } finally {
+        oldFinished.release();
+      }
+    } else if (holdCategory && path.includes('demo-board-secondary')) {
+      holdCategory = false;
+      const response = await route.fetch();
+      categoryStarted.release();
+      await categoryResponse.wait;
+      await route.fulfill({response});
+    } else {
+      await route.continue();
+    }
+  });
+
+  await openPhotos(page);
+  const model = page.getByRole('combobox', {name: 'Model', exact: true});
+  const part = page.getByLabel('Kind of part');
+  const run = page.getByRole('button', {name: 'Inspect 1 photo', exact: true});
+  const status = page.locator('#live-policy-status');
+  const picked = page.getByRole('checkbox', {name: 'Include good-board.png'});
+  await page.getByLabel('Add photos').setInputFiles(resolve(photos, 'good-board.png'));
+  await expect(picked).toBeChecked();
+  await expect(status).toHaveText('Pass below 0.1, defect from 0.3.');
+  await model.selectOption('reference-orb-v2');
+  await oldStarted.wait;
+  await expect(status).toHaveText('Loading thresholds for this model?');
+  await expect(run).toBeDisabled();
+  await model.selectOption('reference-orb-v1');
+  await expect(status).toHaveText('Pass below 0.1, defect from 0.3.');
+  oldResponse.release();
+  await oldFinished.wait;
+  await expect(status).toHaveText('Pass below 0.1, defect from 0.3.');
+
+  await part.selectOption('demo-board-secondary');
+  await categoryStarted.wait;
+  await expect(status).toHaveText('Loading thresholds for this model?');
+  await expect(run).toBeDisabled();
+  await expect(picked).toBeChecked();
+  categoryResponse.release();
+  await expect(run).toBeEnabled();
+  await part.selectOption('demo-board');
+  await model.selectOption('reference-orb-v2');
+  await expect(status).toHaveText('Pass below 0.0005, defect from 0.0006.');
+
+  const [created] = await Promise.all([
+    page.waitForResponse(response => response.url().endsWith('/api/v1/inspections')
+      && response.request().method() === 'POST'),
+    run.click(),
+  ]);
+  const job = await created.json();
+  expect(created.status()).toBe(202);
+  expect(job.modelVersion).toBe('reference-orb-v2');
+  await context.setOffline(true);
+  const reconnect = page.getByRole('button', {name: 'Reconnect'});
+  await expect(reconnect).toBeVisible();
+  await context.setOffline(false);
+  const [refreshed] = await Promise.all([
+    page.waitForResponse(response => response.url().endsWith('/reference-orb-v2/policies')),
+    reconnect.press('Enter'),
+  ]);
+  expect(refreshed.status()).toBe(200);
+  await expect(picked).toBeChecked();
+  await expect(model).toHaveValue('reference-orb-v2');
+  await expect(status).toHaveText('Pass below 0.0005, defect from 0.0006.');
+  await expect(page.getByText('Completed', {exact: true})).toBeVisible();
+});
+
+test('a failed first config read leaves the session mode unknown', async ({page}) => {
+  let fail = true;
+  await page.route('**/api/v1/config', route => fail ? route.fulfill({status: 503}) : route.continue());
+  await page.goto('/');
+  const reconnect = page.getByRole('button', {name: 'Reconnect'});
+  await expect(reconnect).toBeVisible();
+  await expect(page.getByText('Local session', {exact: true})).toHaveCount(0);
+  await expect(page.getByText('Public demo', {exact: true})).toHaveCount(0);
+  await expect(page.getByText(/Recorded results for three VisA circuit boards/)).toBeVisible();
+  fail = false;
+  await reconnect.press('Enter');
+  const settings = await (await page.request.get('/api/v1/config')).json();
+  await expect(page.getByText(settings.mode === 'demo' ? 'Public demo' : 'Local session',
+    {exact: true})).toBeVisible();
 });

@@ -1,6 +1,6 @@
 # Quality Bench
 
-[![CI for v3/fixes](https://github.com/computer-vision-apps/defect-inspection/actions/workflows/ci.yml/badge.svg?branch=v3%2Ffixes)](https://github.com/computer-vision-apps/defect-inspection/actions?query=branch%3Av3%2Ffixes)
+[![CI for main](https://github.com/computer-vision-apps/defect-inspection/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/computer-vision-apps/defect-inspection/actions?query=branch%3Amain)
 
 Quality Bench helps you inspect photos of manufactured parts. It highlights unusual regions, suggests pass, review
 or defect, and lets you record the final call.
@@ -23,13 +23,13 @@ alongside it.*
 
 ## Quick start
 
-You need Python 3.13 and Node 22.12 or newer. The commands below pin the reviewed revision, which includes the saved real-photo playback.
+You need Python 3.13 and Node 22.12 or newer. The clone uses published main. The optional pin reproduces the published review baseline.
 On Linux or macOS, replace `.venv/Scripts/python` with `.venv/bin/python`.
 
 ```sh
-git clone --branch v3/fixes https://github.com/computer-vision-apps/defect-inspection.git
+git clone --branch main https://github.com/computer-vision-apps/defect-inspection.git
 cd defect-inspection
-git switch --detach 893817b3d996b2e09bb37c76cc445c3b1d6a61ad
+# Optional baseline: git switch --detach 79daf6370e3a155a0bb51bf411121e25466a5ce5
 python -m venv .venv
 .venv/Scripts/python -m pip install --require-hashes -r backend/requirements.lock.txt
 .venv/Scripts/python -m tools.experiment generate     # computer-generated tray photos, no download
@@ -38,11 +38,13 @@ npm run build
 .venv/Scripts/python -m backend.serve                  # then open http://127.0.0.1:8060/
 ```
 
-If you already have this revision checked out, start at `python -m venv .venv`. Open **Inspect photos → Real photo
-playback** for three saved VisA cases, a correctly flagged board, a missed defect and a normal board flagged in error,
-with their recorded scores and heat maps. They are recorded results, so they work without a fitted model; live
-inspection of your own photos stays unavailable until you
-[prepare a fitted model](docs/user-guide.md#fit-a-model-for-live-inspection).
+If you already have the repository checked out, start at `python -m venv .venv`. Open **Inspect photos → Inspect sample**
+for three saved VisA cases with scores and heat maps. When the workspace has no usable model, the examples open
+automatically. To inspect new photos, [fit or restore and verify a model](docs/user-guide.md#fit-a-model-for-live-inspection),
+restart the local server, then choose **Reload workspace**. The photo workspace enables **Inspect** when
+the selected model's threshold version and both values are visible. If the list is empty or cannot be loaded,
+choose **Retry thresholds**. Your uploaded photos and selections are kept while you retry. If workspace settings
+cannot be verified, use **Reconnect**. The recorded circuit-board cases remain available.
 
 ## How it works
 

@@ -53,6 +53,8 @@ p { line-height: 1.5; }
 .panel { padding: 19px; }
 .panel.spaced { margin: 14px 0; }
 .setup { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin-bottom: 14px; }
+.policy-field { flex: 1 1 16rem; min-width: 0; display: grid; gap: 5px; }
+.policy-field p { overflow-wrap: anywhere; }
 .setup-context { flex: 1; align-self: center; display: grid; gap: 3px; }
 .setup-context strong { font-size: 1.09rem; }
 .setup-context span { color: var(--muted); }
@@ -175,7 +177,7 @@ th { font-weight: 690; }
   .dataset-grid { grid-template-columns: 1fr; }
   .annotation { max-width: 620px; }
 }
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .evidence-grid, .work-grid { grid-template-columns: 1fr; }
   .mast-inner { flex-wrap: wrap; align-items: center; gap: 4px 14px; min-height: auto; padding-top: 4px; }
   .mast-inner nav { order: 3; width: 100%; flex-wrap: wrap; }

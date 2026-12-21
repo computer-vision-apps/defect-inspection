@@ -114,7 +114,18 @@ export const api = {
     request<Job>('/inspections', 'POST', {assetIds, modelVersion, requestKey}),
   submitReal: (category: string, assetIds: string[], modelVersion: string, policyVersion: number, requestKey: string) =>
     request<Job>('/inspections', 'POST', {category, assetIds, modelVersion, policyVersion, requestKey}),
-  config: (signal?: AbortSignal) => request<AppConfig>('/config', 'GET', undefined, signal),
+  async config(signal?: AbortSignal): Promise<AppConfig> {
+    const config = await request<AppConfig | null>('/config', 'GET', undefined, signal);
+    if (!config || (config.mode !== 'local' && config.mode !== 'demo')
+      || !Number.isSafeInteger(config.maxUploadBytes) || config.maxUploadBytes < 1
+      || !Number.isSafeInteger(config.itemsPerJob) || config.itemsPerJob < 1 || config.itemsPerJob > 24
+      || (config.mode === 'local' ? config.ttlMinutes !== null
+        : config.ttlMinutes === null || !Number.isSafeInteger(config.ttlMinutes)
+          || config.ttlMinutes < 1 || config.ttlMinutes > 30)) {
+      throw new ApiError(502, 'config_unverified');
+    }
+    return config;
+  },
   categories: (signal?: AbortSignal) => request<Category[]>('/categories', 'GET', undefined, signal),
   samples: (category: string, signal?: AbortSignal) =>
     request<Sample[]>('/categories/' + category + '/samples', 'GET', undefined, signal),

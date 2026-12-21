@@ -274,12 +274,14 @@ nothing about real parts.
 
 **How to use it.**
 
-1. Open **Inspect photos** and expand **Real photo playback**. With a keyboard, focus the summary and press Enter.
+1. Open **Inspect photos**. **Inspect sample** is open when no usable model is selected. Focus the summary and press
+   Enter to open or close it with the keyboard.
 2. Compare **Defect flagged**, **Defect missed** and **Good board flagged**. Read their scores and the two thresholds.
 3. Try the [review exercise](../exercises/README.md#review-three-circuit-boards).
 
 **What you see.** The flagged defect scored 23.73, the missed defect 10.37, and the false alarm 17.16. PaDiM passes
 below 10.87 and flags from 14.08. The heat maps show where it found unusual patches. VisA supplies the photo labels.
+During live inspection, the reviewer verifies the evidence and records a final disposition.
 
 ![The recorded miss and false alarm alongside the flagged board](images/playback.png)
 

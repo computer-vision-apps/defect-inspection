@@ -16,7 +16,6 @@ const selectionMax = 24;
 
 function App() {
   const [screen, setScreen] = useState<Screen>('photos');
-  const [ready, setReady] = useState(false);
   const [config, setConfig] = useState<AppConfig>();
   const [prefill, setPrefill] = useState<Prefill>();
   const [catalog, setCatalog] = useState<Dataset>();
@@ -38,8 +37,9 @@ function App() {
     void (async () => {
       try {
         await api.session(stop.signal);
-        setConfig(await api.config(stop.signal));
-        setReady(true);
+        const settings = await api.config(stop.signal);
+        if (stop.signal.aborted) return;
+        setConfig(settings);
         const [data, history] = await Promise.all([api.dataset(stop.signal), api.jobs(stop.signal)]);
         const latest = history[0] ? await api.job(history[0].id, stop.signal) : undefined;
         if (stop.signal.aborted) return;
@@ -88,6 +88,14 @@ function App() {
   }, [jobId, isActive, busy, offline]);
 
   const goOffline = useCallback(() => setOffline(true), []);
+  const clearPrefill = useCallback(() => setPrefill(undefined), []);
+
+  function reconnect() {
+    setConfig(undefined);
+    setError('');
+    setOffline(false);
+    setStart(value => value + 1);
+  }
 
   function go(next: Screen) {
     setScreen(next);
@@ -148,19 +156,19 @@ function App() {
           {SCREENS.map(item => <button key={item} aria-current={screen === item ? 'page' : undefined}
             onClick={() => go(item)}>{t(item)}</button>)}
         </nav>
-        <span className="local"><i aria-hidden="true"/>{t(config?.mode === 'demo' ? 'demoLabel' : 'local')}</span>
+        {config && <span className="local"><i aria-hidden="true"/>{t(config.mode === 'demo' ? 'demoLabel' : 'local')}</span>}
       </div>
     </header>
     {config?.ttlMinutes != null && <p className="demo-banner" role="note">{t('demoBanner', {minutes: config.ttlMinutes})}</p>}
     <main id="workspace" ref={heading} tabIndex={-1}>
       {offline && <div className="notice" role="status">{t('offline')} <button className="button"
-        onClick={() => { setOffline(false); setStart(value => value + 1); }}>{t('reconnect')}</button></div>}
+        onClick={reconnect}>{t('reconnect')}</button></div>}
       {error && <p className="notice error" role="alert">{error}</p>}
-      {!ready && !error && <p role="status">{t('load')}</p>}
-      {ready && screen === 'photos' && <PhotosScreen reconnect={start} onOffline={goOffline} prefill={prefill}
-        onPrefillUsed={() => setPrefill(undefined)}/>}
-      {ready && screen === 'thresholds' && <ThresholdsScreen reconnect={start}/>}
-      {ready && screen === 'evaluation' && <ResultsScreen reconnect={start}
+      {!config && !offline && screen !== 'photos' && <p role="status">{t('load')}</p>}
+      {screen === 'photos' && <PhotosScreen config={config} reconnect={start} offline={offline}
+        onOffline={goOffline} prefill={prefill} onPrefillUsed={clearPrefill}/>}
+      {config && screen === 'thresholds' && <ThresholdsScreen reconnect={start}/>}
+      {config && screen === 'evaluation' && <ResultsScreen reconnect={start}
         onInspect={pick => { setPrefill(pick); go('photos'); }}>
         {catalog && <EvaluationScreen embedded reconnect={start} onExample={showAsset}/>}</ResultsScreen>}
       {catalog && screen === 'inspection' && <Inspection job={job} jobs={jobs} selected={selected} model={model}
