@@ -8,6 +8,7 @@ threshold explorer something to show.
 """
 import sys
 from pathlib import Path
+from typing import Any
 
 import cv2 as cv
 import numpy as np
@@ -19,6 +20,7 @@ from backend.inspection.detection.detectors import golden_to_arrays
 from backend.inspection.detection.reference import make_golden
 
 CATEGORY, MODEL = "demo-board", "reference-orb-v1"
+ALTERNATE = "reference-orb-v2"
 GOOD_SCORES = [0.02, 0.03, 0.05, 0.04]
 BAD_SCORES = [0.40, 0.50, 0.60]
 LOW, HIGH = 0.10, 0.30
@@ -52,9 +54,9 @@ def encoded(image: np.ndarray, extension: str = ".png") -> bytes:
     return bytes(data)
 
 
-def build_dataset(data_root: Path, license_text: str = "CC BY 4.0") -> str:
+def build_dataset(data_root: Path, license_text: str = "CC BY 4.0", *, part: str = "board") -> str:
     """A prepared dataset with one good and one damaged test photo and one training photo. Returns its hash."""
-    folder = data_root / "prepared" / "visa" / "board"
+    folder = data_root / "prepared" / "visa" / part
     (folder / "images").mkdir(parents=True, exist_ok=True)
     items = []
     for name, split, label, image in (("t0", "test", "good", moved(board())),
@@ -65,18 +67,19 @@ def build_dataset(data_root: Path, license_text: str = "CC BY 4.0") -> str:
         items.append({"id": name, "split": split, "label": label, "defectTypes": [] if label == "good" else ["hole"],
                       "primaryDefect": None if label == "good" else "hole", "image": f"images/{name}.png",
                       "mask": None, "sha256": digest(raw), "width": 640, "height": 480})
-    manifest = json_bytes({"schemaVersion": 1, "dataset": "visa", "category": "board", "license": license_text,
+    manifest = json_bytes({"schemaVersion": 1, "dataset": "visa", "category": part, "license": license_text,
                            "items": items})
     (folder / "manifest.json").write_bytes(manifest)
     return digest(manifest)
 
 
-def build_artifacts(root: Path, data_hash: str, license_text: str = "CC BY 4.0") -> Path:
-    folder = root / CATEGORY
+def build_artifacts(root: Path, data_hash: str, license_text: str = "CC BY 4.0", *,
+                    category: str = CATEGORY, part: str = "board", alternate: bool = False) -> Path:
+    folder = root / category
     model_hash = save_arrays(folder / "ref.npz", golden_to_arrays(make_golden(board())), {})
     zero = "0" * 64
-    manifest = {
-        "schemaVersion": 1, "category": CATEGORY, "dataset": "visa", "datasetCategory": "board",
+    manifest: dict[str, Any] = {
+        "schemaVersion": 1, "category": category, "dataset": "visa", "datasetCategory": part,
         "license": license_text, "dataManifestSha256": data_hash, "trainImages": 1,
         "backbone": {"file": "none.onnx", "sha256": zero},
         "models": {MODEL: {"family": "reference", "file": "ref.npz", "sha256": model_hash, "config": {}}},
@@ -86,21 +89,32 @@ def build_artifacts(root: Path, data_hash: str, license_text: str = "CC BY 4.0")
                      "defectType": None if name.startswith("good") else "hole"} for name in scores}
     flags = [images[name]["label"] == "defect" for name in scores]
     counts = policy.count(list(scores.values()), flags, LOW, HIGH).as_dict()
-    validation = {"schemaVersion": 1, "category": CATEGORY, "split": "val", "dataManifestSha256": data_hash,
-                  "images": images, "models": {MODEL: {"scores": scores, "default": {
-                      "low": LOW, "high": HIGH, "costs": [6, 3, 1], "counts": counts}}}}
+    validation: dict[str, Any] = {
+        "schemaVersion": 1, "category": category, "split": "val", "dataManifestSha256": data_hash,
+        "images": images, "models": {MODEL: {"scores": scores, "default": {
+            "low": LOW, "high": HIGH, "costs": [6, 3, 1], "counts": counts}}}}
+    if alternate:
+        # A second version of the same fitted reference isolates threshold changes during a model switch.
+        low, high = 0.0005, 0.0006
+        strict = policy.count(list(scores.values()), flags, low, high).as_dict()
+        manifest["models"][ALTERNATE] = manifest["models"][MODEL]
+        validation["models"][ALTERNATE] = {"scores": scores, "default": {
+            "low": low, "high": high, "costs": [6, 3, 1], "counts": strict}}
     (folder / "manifest.json").write_bytes(json_bytes(manifest))
     (folder / "validation.json").write_bytes(json_bytes(validation))
     return root
 
 
-def write_all(out: Path) -> None:
+def write_all(out: Path, *, alternates: bool = False) -> None:
     data_hash = build_dataset(out / "data")
-    build_artifacts(out / "artifacts", data_hash)
+    build_artifacts(out / "artifacts", data_hash, alternate=alternates)
+    if alternates:
+        secondary = build_dataset(out / "data", part="board-secondary")
+        build_artifacts(out / "artifacts", secondary, category="demo-board-secondary", part="board-secondary")
     (out / "photos").mkdir(parents=True, exist_ok=True)
     (out / "photos" / "good-board.png").write_bytes(encoded(moved(board())))
     (out / "photos" / "damaged-board.png").write_bytes(encoded(scratched(moved(board()))))
 
 
 if __name__ == "__main__":
-    write_all(Path(sys.argv[1]))
+    write_all(Path(sys.argv[1]), alternates="--alternates" in sys.argv[2:])

@@ -58,7 +58,12 @@ retention limits and request limits. See [deployment](#10-deployment).
 | Synthetic tray | The original anchor-based pipeline and generated fixtures | [`synthetic/`](../backend/inspection/synthetic/) |
 | Tools | Data download, fitting, calibration, evaluation, result table | [`tools/`](../tools/) |
 | Web | React app, one screen per feature | [`web/`](../web/), text in [`public/defect-inspection.model.json`](../public/defect-inspection.model.json) |
-| Playback | Static, precomputed VisA PCB1 cases with source, split, model and output hashes | [`playback.tsx`](../web/playback.tsx), [`record_playback.py`](../tools/record_playback.py) |
+| Playback | The photo workspace opens **Inspect sample** without a usable model. Static VisA PCB1 cases show the score, thresholds, heat map and dataset label. Live inspections let the reviewer record a decision. | [`playback.tsx`](../web/playback.tsx), [`record_playback.py`](../tools/record_playback.py) |
+
+At startup the artifact catalog checks the model and backbone digests with bounded reads. Damaged or missing
+model files are omitted from the live catalog. An unreadable category manifest or validation policy leaves
+the tray and recorded cases available. Restore or fit the assets, verify them with `tools.evaluate`, restart
+the server and reload the workspace. Model parsing and inference remain lazy.
 
 Modules depend downwards: routes use the store and inspector, the inspector uses categories and detectors, detectors
 use only NumPy, OpenCV and ONNX Runtime. Detectors do not import the web layer or the store.
@@ -70,15 +75,23 @@ use only NumPy, OpenCV and ONNX Runtime. Detectors do not import the web layer o
 2. It uploads photos (`POST /uploads`). The boundary rejects a wrong content type or an oversized body from the
    headers, then streams the body against the byte cap. The upload module reads the image size from the file header
    before decoding, rejects anything outside 32 to 16 million pixels, then stores the bytes.
-3. It starts a batch (`POST /inspections`) naming a category, model, photos and a threshold version. The server
-   resolves the version to its two numbers and **copies them into the job**, along with the model file's hash. A
-   repeated request key returns the same job.
-4. The worker claims the job and, for each photo not yet finished: loads it, runs the detector, takes the maximum of
+3. The photo workspace verifies the policy list for the current part, model and connection. The live submit
+   control requires a selected version with both threshold values shown. Changing the part or model, retrying
+   the list, or reconnecting invalidates the previous response. Slow, empty and failed lists keep submission
+   disabled. The in-place retry keeps the selected uploads and ignores late responses.
+4. It starts a batch (`POST /inspections`) naming a category, model, photos and the verified threshold version.
+   The server resolves that version for the session, part and model and copies the version and its two numbers
+   into the job, along with the model file's hash. A repeated request key returns the same job.
+5. The worker claims the job and, for each photo not yet finished: loads it, runs the detector, takes the maximum of
    the anomaly map as the score, classifies it with the job's thresholds, draws the overlay and saves the finding
    in one transaction that also checks the job is still running at this attempt.
-5. The browser polls the job. Cancel and retry change the attempt, which makes a late write from the old attempt fail.
-6. The reviewer saves a decision (`PATCH /review`). It is appended as a new version, guarded by the version the
+6. The browser polls the job. Cancel and retry change the attempt, which makes a late write from the old attempt fail.
+7. The reviewer saves a decision (`PATCH /review`). It is appended as a new version, guarded by the version the
    reviewer last saw.
+
+The shell verifies `GET /api/v1/config` before showing a session mode or demo retention notice. Reconnect
+clears the verification until fresh settings arrive. Recorded PCB1 playback can open while the settings or live
+policies are unavailable.
 
 Failure behaviour: if a model file's hash differs from the job's, the job fails with `model_changed`. A server restart
 marks running jobs failed (`worker_interrupted`), and retry resumes them. The worker never retries on its own.
@@ -359,3 +372,38 @@ Coverage is below 90% for the full Python suite. Fitting, download preparation a
 largest gaps. The scoring module covers 100% of statements and 93.75% of branches in the Windows suite. The recorded
 replay uses existing fitted files. Physical screen-reader and phone checks, untuned
 production data, fitting from a private photo folder and hosted HTTPS remain unverified.
+
+### 13 December 2026
+
+Published `main` at `79daf63` includes the reviewed `38876e8` and the bundled PCB1 playback. Local verification
+used Windows 11, Python 3.13.15 and Node 22.13.1.
+
+| Check | Evidence |
+| --- | --- |
+| Synthetic tray and API | `python -m tools.experiment generate` and `python -m pytest --cov --cov-fail-under=65` passed. 132 tests passed at 70.62% combined coverage, including missing weights and corrupt model, manifest and policy files in isolated copies. |
+| Web and accessibility | `npm run lint`, `npm run build` and all 13 Edge tests passed. Recorded playback and a fitted workspace were also exercised in fresh Chromium at desktop, 320 CSS px and native 200% zoom. The header wraps at the zoomed width. |
+| Recorded replay | With an empty model directory, the photo and heat map loaded with the saved scores 23.73, 10.37 and 17.16, the 10.87 / 14.08 thresholds and the corresponding dataset labels. |
+| Live inference | A fitted PaDiM model scored a local upload of the public VisA PCB1 photo. The overlay rendered, a Hold disposition survived reload, and removing the upload preserved the saved disposition. No external requests or unexpected browser errors were observed. |
+
+Physical inspection accuracy, screen-reader workflows, model fitting from scratch and hosted release checks remain unverified for this change.
+
+
+#### Policy and reconnect verification
+
+At the same `79daf63` base with the updated working tree, the demo browser initially completed a fitted
+inspection after a policy-list 503 and displayed **Local session** after a configuration 503. Both regression
+tests failed before the fix. The updated app kept the batch disabled during failed, empty and slow policy loads
+at 320 CSS px. Keyboard retry preserved the selected upload. The browser then submitted version 2, and the
+completed finding retained the displayed 0.0005 / 0.0006 thresholds after version 3 was saved and the page
+reloaded. Tests also switched between fitted reference versions and parts, delivered a late response, and
+reconnected during a running batch. Reconnect reloaded the part, model and policies and resumed polling.
+
+| Check | Result |
+| --- | --- |
+| `python -m tools.experiment generate` then `python -m pytest --cov --cov-fail-under=65` | 132 passed, 21 learner exercises deselected, 70.46% combined coverage |
+| `npm run lint`, `npm run build`, `npm run test:e2e` | 16 local Edge tests passed, including the three recorded cases, fitted review, 320 px keyboard and reflow, and upload deletion across reload |
+| Targeted Edge with `DEFECT_MODE=demo` at `127.0.0.1:18060` | All three policy and configuration fault tests passed using the real fitted demo-board API and fresh browser profiles |
+
+The fitted reference variants used the same synthetic board with different validation thresholds. These
+checks verify the workspace and recorded evidence. Hosted deployment and independent industrial accuracy
+were outside this verification.
